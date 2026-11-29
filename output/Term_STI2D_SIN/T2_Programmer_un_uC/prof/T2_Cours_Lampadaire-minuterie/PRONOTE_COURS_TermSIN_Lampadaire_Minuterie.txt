@@ -1,0 +1,13 @@
+﻿=== TSTI2D3 (mardi 1er décembre) ===
+Titre de la séance :
+T2 Traiter l'information par programme — Séance : la minuterie du lampadaire (temporisation non bloquante, Wokwi)
+
+Description :
+T2, fin de séquence : 15 min de cours au tableau (compter le temps avec time.time(), pourquoi sleep bloque la carte), puis 30 min : exécuter la minuterie à la main, tournoi des bugs, programmer et tester la minuterie sur Wokwi. Fiche notée /20, avec visas du professeur.
+
+=== TSTI2D1 (vendredi 4 décembre, 12 h) ===
+Titre de la séance :
+T2 Traiter l'information par programme — Séance : la minuterie du lampadaire (temporisation non bloquante, Wokwi)
+
+Description :
+T2, fin de séquence : 15 min de cours au tableau (compter le temps avec time.time(), pourquoi sleep bloque la carte), puis 30 min : exécuter la minuterie à la main, tournoi des bugs, programmer et tester la minuterie sur Wokwi. Fiche notée /20, avec visas du professeur.

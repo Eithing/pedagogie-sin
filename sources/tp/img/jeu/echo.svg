@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="Calibri, Arial, sans-serif" font-size="14">
+  <rect width="640" height="300" fill="#ffffff"/>
+  <text x="320" y="26" text-anchor="middle" font-size="18" font-weight="bold">Écho : le jeu répète, vous répétez, la suite s'allonge</text>
+
+  <!-- le jeu : quatre quarts de cercle -->
+  <g transform="translate(130,160)">
+    <path d="M0,0 L0,-100 A100,100 0 0,1 100,0 Z" fill="#dc2626" stroke="#fff" stroke-width="6"/>
+    <path d="M0,0 L-100,0 A100,100 0 0,1 0,-100 Z" fill="#16a34a" stroke="#fff" stroke-width="6"/>
+    <path d="M0,0 L0,100 A100,100 0 0,1 -100,0 Z" fill="#eab308" stroke="#fff" stroke-width="6"/>
+    <path d="M0,0 L100,0 A100,100 0 0,1 0,100 Z" fill="#2563eb" stroke="#fff" stroke-width="6"/>
+    <circle r="34" fill="#1f2937"/>
+    <text y="5" text-anchor="middle" fill="#fff" font-weight="bold">ESP32</text>
+    <text x="-52" y="-44" text-anchor="middle" fill="#fff" font-weight="bold">0</text>
+    <text x="52" y="-44" text-anchor="middle" fill="#fff" font-weight="bold">1</text>
+    <text x="52" y="56" text-anchor="middle" fill="#fff" font-weight="bold">2</text>
+    <text x="-52" y="56" text-anchor="middle" fill="#fff" font-weight="bold">3</text>
+  </g>
+
+  <!-- la liste en memoire -->
+  <text x="300" y="80" font-weight="bold">Dans la mémoire du programme : une liste</text>
+  <g font-size="15" text-anchor="middle">
+    <text x="300" y="118" text-anchor="start">Manche 1</text>
+    <rect x="380" y="100" width="40" height="28" fill="#2563eb"/><text x="400" y="120" fill="#fff">2</text>
+    <text x="300" y="158" text-anchor="start">Manche 2</text>
+    <rect x="380" y="140" width="40" height="28" fill="#2563eb"/><text x="400" y="160" fill="#fff">2</text>
+    <rect x="424" y="140" width="40" height="28" fill="#16a34a"/><text x="444" y="160" fill="#fff">0</text>
+    <text x="300" y="198" text-anchor="start">Manche 3</text>
+    <rect x="380" y="180" width="40" height="28" fill="#2563eb"/><text x="400" y="200" fill="#fff">2</text>
+    <rect x="424" y="180" width="40" height="28" fill="#16a34a"/><text x="444" y="200" fill="#fff">0</text>
+    <rect x="468" y="180" width="40" height="28" fill="#dc2626"/><text x="488" y="200" fill="#fff">1</text>
+  </g>
+  <text x="300" y="240" font-family="Consolas, monospace" font-size="14">sequence.append(random.randint(0, 3))</text>
+  <text x="300" y="262">à chaque manche : une case de plus, au bout</text>
+  <text x="300" y="284" font-family="Consolas, monospace" font-size="14">for couleur in sequence:</text>
+</svg>

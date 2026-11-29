@@ -2,6 +2,20 @@
 
 Ce fichier remplace la mémoire de conversation entre les postes (PC fixe, portable du lycée). Claude le lit au démarrage (voir `CLAUDE.md`) et le met à jour en fin de session : décisions prises, travail fait, questions en attente.
 
+## 29 novembre 2026 (suite) : la semaine du 1er décembre, hors interrogation de 2nde
+
+- **Bilan de l'enseignant (27 novembre)** :
+  - D2, TP « jeu des réflexes » : pas mal, on continue dans ce genre (pas besoin d'une heure de cours avant) ;
+  - D1, « panne dans l'allée » : pas mal non plus ; D1 refait la même séance que D3 le mardi ;
+  - D2 + D3 : certains ont fini très vite, il faut de la différenciation sans décourager les autres.
+- **Mardi 1er décembre (D3) et vendredi 4 décembre, 12 h (D1)** : nouveau `COURS_TermSIN_Lampadaire_Minuterie`, « le piéton dans le noir ». Même format que « Panne » : 15 min de cours (le ticket de parking : `time.time()` et soustraction ; `sleep` bloquant), puis 30 min en trois étapes avec visas (minuterie à la main, tournoi des bugs, Wokwi). Q6 « compte à rebours » (moniteur série) pour les rapides. Noté /20. Clôt T2. Nouveau fichier `lampadaire_minuterie.py` ; circuit `circuit_lampadaire_jour_nuitv2.json` réutilisé. Nouvelle figure `img/lampadaire/minuterie.svg`. Logique testée le 29 avec Python 3 et un faux `machine` : 100 % de 205 à 216 s, 30 % à 217 s (pas lancé dans Wokwi).
+- **Vendredi 4 décembre, heure commune D2 + D3** : nouveau `COURS_TermSIN_Reseau_Config`, « le parking s'agrandit » : note de fin de C1, **sur table**, cadre du 27 (seul, silence, bleu / vert). Trois missions (adresse libre, fiche de configuration, trois tickets de panne) et un quiz. **Différenciation** : un défi ★ à la fin des missions 1 à 3, plus une mission expert (troisième rue) ; +0,5 par défi, jusqu'à +2, note plafonnée à 20 ; la fiche est sur 20 sans eux.
+- **Vendredi 4 décembre, D2, 3 h** : nouveau `TP_TermSIN_Python_Memoire`, « Écho », jeu de mémoire à 4 couleurs (le nom « Simon » est évité : c'est une marque). 15 min au tableau (l'« Écho humain » : liste, `append`, `for`), puis 6 missions notées /20, et des défis non notés. Fichiers `diagram_jeu_memoire.json` (4 LED 23/22/21/19, 4 boutons 13/12/14/27, buzzer 5) et `jeu_memoire.py`. Test du 29 : dans Wokwi, une manche réelle (« Bravo ! ») ; la partie complète avec Python 3 et un faux `machine` (score 5 sur une erreur à la manche 6). Le panneau du navigateur était masqué : Wokwi tournait à 3 %, test complet impossible.
+- **Vendredi 4 décembre, 8 h, TP 2nde (groupe 1 ; groupe 2 le 11)** : l'enseignant refuse un TP de révision qu'un seul groupe aurait eu. Nouveau `TP_SNT_RS_Suggestions`, premier TP de S3 : « Vous connaissez peut-être… » (graphe de 8 lycéens : degré, distance, amis d'amis, puis le programme Python des suggestions sur Basthon : boucle sur les prénoms, ajout de Sam, pourquoi Lea n'est jamais proposée). Noté /20. Fichier `reseau_amis_classe.py`, figure `img/reseaux_sociaux/graphe-amis.svg`. Programme et solution testés avec Python 3 ; **Basthon pas ouvert : vérifier `console.basthon.fr` sur un poste du labo**.
+- Quatre fiches contexte (présentation, plan de bataille, anecdotes vraies, blocages, solution) : `CONTEXTE_TermSIN_Lampadaire_Minuterie`, `CONTEXTE_TermSIN_Reseau_Config`, `CONTEXTE_TermSIN_Python_Memoire`, `CONTEXTE_SNT_RS_Suggestions`.
+- Progressions : journal du 29 novembre dans les quatre, ressources ajoutées (catalogue pour C1).
+- **À demander à l'enseignant** : comment se sont passées les séances de la semaine ; taux de rendu ; si la note de C1 du 4 décembre et celle de la minuterie suffisent avant Noël pour D1 et D3.
+
 ## 29 novembre 2026 : plus de trous dans les cadres « À retenir »
 
 - **Décision de l'enseignant** : on garde le cadre « À retenir » sur les fiches élèves, mais **sans trous** : les élèves n'écrivent rien dedans, c'est une aide pour relire.

@@ -1,22 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" font-family="Inter, Segoe UI, sans-serif">
-  <defs>
-    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-      <path d="M0 0 L10 5 L0 10z" fill="#334155"/>
-    </marker>
-  </defs>
-  <rect width="560" height="220" fill="#ffffff"/>
-  <text x="280" y="22" font-size="14" font-weight="800" fill="#0f172a" text-anchor="middle">Exemple : la minuterie de l'escalier du bâtiment B</text>
-  <circle cx="34" cy="112" r="9" fill="#0f172a"/>
-  <path d="M43 112 L86 112" stroke="#334155" stroke-width="2" marker-end="url(#p)"/>
-  <rect x="88" y="80" width="150" height="66" rx="18" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/>
-  <text x="163" y="108" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">Éteinte</text>
-  <text x="163" y="130" font-size="12" fill="#334155" text-anchor="middle">lampe = 0</text>
-  <rect x="370" y="80" width="150" height="66" rx="18" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5"/>
-  <text x="445" y="108" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">Allumée</text>
-  <text x="445" y="130" font-size="12" fill="#334155" text-anchor="middle">lampe = 1</text>
-  <path d="M238 96 C 280 60, 330 60, 370 96" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#p)"/>
-  <text x="304" y="56" font-size="12.5" fill="#c2410c" text-anchor="middle">appui sur le bouton</text>
-  <path d="M370 132 C 330 168, 280 168, 238 132" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#p)"/>
-  <text x="304" y="184" font-size="12.5" fill="#c2410c" text-anchor="middle">après 3 min</text>
-  <text x="280" y="210" font-size="12" fill="#475569" text-anchor="middle">état = rectangle arrondi · transition = flèche + événement qui la déclenche</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="Calibri, Arial, sans-serif" font-size="14">
+  <rect x="0" y="0" width="720" height="300" fill="#ffffff"/>
+  <text x="360" y="24" text-anchor="middle" font-size="17" font-weight="bold">La minuterie : la lampe reste à 100 % pendant 10 s après le passage</text>
+
+  <!-- detecteur de presence -->
+  <text x="20" y="78" font-weight="bold">Présence</text>
+  <line x1="110" y1="90" x2="690" y2="90" stroke="#999" stroke-dasharray="3 3"/>
+  <polyline points="110,90 250,90 250,60 290,60 290,90 690,90" fill="none" stroke="#2563eb" stroke-width="3"/>
+  <text x="270" y="52" text-anchor="middle" fill="#2563eb">piéton</text>
+
+  <!-- lampe -->
+  <text x="20" y="150" font-weight="bold">Lampe</text>
+  <text x="20" y="168" font-size="12">(nuit)</text>
+  <line x1="110" y1="200" x2="690" y2="200" stroke="#999" stroke-dasharray="3 3"/>
+  <polyline points="110,175 250,175 250,125 490,125 490,175 690,175" fill="none" stroke="#ea580c" stroke-width="3"/>
+  <text x="180" y="170" text-anchor="middle" fill="#ea580c">30 %</text>
+  <text x="370" y="118" text-anchor="middle" fill="#ea580c">100 %</text>
+  <text x="610" y="170" text-anchor="middle" fill="#ea580c">30 %</text>
+
+  <!-- axe du temps -->
+  <line x1="110" y1="235" x2="700" y2="235" stroke="#000" stroke-width="1.5"/>
+  <polygon points="700,235 690,230 690,240" fill="#000"/>
+  <text x="705" y="255" text-anchor="end">temps (s)</text>
+  <g font-size="13" text-anchor="middle">
+    <line x1="150" y1="230" x2="150" y2="240" stroke="#000"/><text x="150" y="255">200</text>
+    <line x1="250" y1="230" x2="250" y2="240" stroke="#000"/><text x="250" y="255">205</text>
+    <line x1="290" y1="230" x2="290" y2="240" stroke="#000"/><text x="290" y="255">207</text>
+    <line x1="490" y1="230" x2="490" y2="240" stroke="#000"/><text x="490" y="255">217</text>
+    <line x1="650" y1="230" x2="650" y2="240" stroke="#000"/><text x="650" y="255">225</text>
+  </g>
+
+  <!-- duree -->
+  <line x1="290" y1="210" x2="490" y2="210" stroke="#16a34a" stroke-width="2"/>
+  <polygon points="290,210 300,205 300,215" fill="#16a34a"/>
+  <polygon points="490,210 480,205 480,215" fill="#16a34a"/>
+  <text x="390" y="205" text-anchor="middle" fill="#16a34a" font-size="13">DUREE = 10 s après le dernier passage</text>
+
+  <text x="360" y="285" text-anchor="middle" font-size="14">À chaque tour : si présence, <tspan font-weight="bold">t_passage = maintenant</tspan> ; lampe à 100 % tant que <tspan font-weight="bold">maintenant − t_passage &lt; DUREE</tspan></text>
 </svg>

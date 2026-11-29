@@ -37,7 +37,7 @@ sequences:
     etat: fait
     debut: 2026-11-06
     fin: 2026-11-13
-    ressources: [TP_TermSIN_Lampadaire_Wokwi, AUTO_TermSIN_Lampadaire_Wokwi, AUTO_TermSIN_Lampadaire_Pieton, COURS_TermSIN_Python_Jeu, TP_TermSIN_Python_Reflexes]
+    ressources: [TP_TermSIN_Lampadaire_Wokwi, AUTO_TermSIN_Lampadaire_Wokwi, AUTO_TermSIN_Lampadaire_Pieton, COURS_TermSIN_Python_Jeu, TP_TermSIN_Python_Reflexes, TP_TermSIN_Python_Memoire]
   - ref: T3
     semaines: 6
     etat: en-cours
@@ -81,3 +81,5 @@ journal:
 - **L'heure commune du vendredi midi** (avec D3, 26 élèves en labo, 1 poste pour 2) suit un fil propre : réseaux, client/serveur, objets connectés. Ce fil ne dépend pas de l'avancement de chaque classe.
 - **Partage du programme SIN et du projet avec l'équipe : proposition à confirmer.**
 - **Démarche** : séquences problématisées sur les thèmes de la ressource Éduscol, progression spiralaire, simulation systématique (Wokwi, Filius, Packet Tracer).
+  - date: 2026-11-29
+    texte: "Bilan du 27 novembre : le TP « jeu des réflexes » était correct ; on continue dans ce genre, sans heure de cours avant. Bloc de 3 h du 4 décembre : 15 min au tableau sur les listes (l'« Écho humain »), puis TP noté « Écho, un jeu de mémoire » sur Wokwi (listes, append, boucle for, break). Heure commune : « le parking s'agrandit », note de fin de C1, sur table, avec des défis bonus pour ceux qui finissent vite."

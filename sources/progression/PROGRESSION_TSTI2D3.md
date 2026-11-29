@@ -31,7 +31,7 @@ sequences:
     etat: en-cours
     debut: 2026-11-03
     fin: 2026-12-04
-    ressources: [COURS_TermSIN_Lampadaire_Etats, AUTO_TermSIN_Lampadaire_Programme, COURS_TermSIN_Lampadaire_PasAPas]
+    ressources: [COURS_TermSIN_Lampadaire_Etats, AUTO_TermSIN_Lampadaire_Programme, COURS_TermSIN_Lampadaire_PasAPas, COURS_TermSIN_Lampadaire_Minuterie]
   - { ref: T3, semaines: 6 }
   - { ref: T4, semaines: 5 }
   - { ref: T5, semaines: fin }
@@ -75,3 +75,5 @@ journal:
 - **Profondeur** : l'essentiel (cours, TD, simulations courtes) ; D2 approfondit les mêmes séquences en TP longs.
 - **Partage du programme SIN avec l'équipe : proposition à confirmer.**
 - **Démarche** : séquences problématisées sur les thèmes de la ressource Éduscol, progression spiralaire, simulation systématique (Wokwi, Filius, Packet Tracer).
+  - date: 2026-11-29
+    texte: "Mardi 1er décembre : « le piéton dans le noir », la minuterie du lampadaire, au format qui a marché avec les D1 le 27 (15 min de cours, 30 min d'activité, visas), fiche notée /20 ; les D1 font la même séance le vendredi. Elle clôt T2 ; T3 commence le 8 décembre. Heure commune du 4 décembre : « le parking s'agrandit », note de fin de C1, sur table, avec des défis bonus pour ceux qui finissent vite (certains avaient fini très tôt le 27)."

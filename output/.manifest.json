@@ -362,5 +362,47 @@
   "sources/revision/REVISION_SNT_Web_Essentiel.md": [
     "Eval/2nde/REVISION_SNT_Web_Essentiel.pdf",
     "Eval/2nde/PRONOTE_REVISION_SNT_Web_Essentiel.txt"
+  ],
+  "sources/cours/COURS_TermSIN_Lampadaire_Minuterie.md": [
+    "Term_STI2D_SIN/T2_Programmer_un_uC/eleve/T2_Cours_Lampadaire-minuterie/ELEVE_COURS_TermSIN_Lampadaire_Minuterie.pdf",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/prof/T2_Cours_Lampadaire-minuterie/PROF_COURS_TermSIN_Lampadaire_Minuterie.pdf",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/prof/T2_Cours_Lampadaire-minuterie/DEROULE_COURS_TermSIN_Lampadaire_Minuterie.pdf",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/slides/T2_Cours_Lampadaire-minuterie/COURS_TermSIN_Lampadaire_Minuterie.html",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/slides/T2_Cours_Lampadaire-minuterie/SLIDES_COURS_TermSIN_Lampadaire_Minuterie.pdf",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/prof/T2_Cours_Lampadaire-minuterie/PRONOTE_COURS_TermSIN_Lampadaire_Minuterie.txt",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/eleve/T2_Cours_Lampadaire-minuterie/lampadaire_minuterie.py"
+  ],
+  "sources/cours/COURS_TermSIN_Reseau_Config.md": [
+    "Term_STI2D_SIN/C1_Reseau_local/eleve/C1_Cours_Configurer-le-parking/ELEVE_COURS_TermSIN_Reseau_Config.pdf",
+    "Term_STI2D_SIN/C1_Reseau_local/prof/C1_Cours_Configurer-le-parking/PROF_COURS_TermSIN_Reseau_Config.pdf",
+    "Term_STI2D_SIN/C1_Reseau_local/prof/C1_Cours_Configurer-le-parking/DEROULE_COURS_TermSIN_Reseau_Config.pdf",
+    "Term_STI2D_SIN/C1_Reseau_local/slides/C1_Cours_Configurer-le-parking/COURS_TermSIN_Reseau_Config.html",
+    "Term_STI2D_SIN/C1_Reseau_local/slides/C1_Cours_Configurer-le-parking/SLIDES_COURS_TermSIN_Reseau_Config.pdf",
+    "Term_STI2D_SIN/C1_Reseau_local/prof/C1_Cours_Configurer-le-parking/PRONOTE_COURS_TermSIN_Reseau_Config.txt"
+  ],
+  "sources/tp/TP_TermSIN_Python_Memoire.md": [
+    "Term_STI2D_SIN/T2_Programmer_un_uC/eleve/T2_TP_Jeu-de-memoire/ELEVE_TP_TermSIN_Python_Memoire.pdf",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/prof/T2_TP_Jeu-de-memoire/PROF_TP_TermSIN_Python_Memoire.pdf",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/prof/T2_TP_Jeu-de-memoire/PRONOTE_TP_TermSIN_Python_Memoire.txt",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/eleve/T2_TP_Jeu-de-memoire/diagram_jeu_memoire.json",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/eleve/T2_TP_Jeu-de-memoire/jeu_memoire.py"
+  ],
+  "sources/tp/TP_SNT_RS_Suggestions.md": [
+    "2nde_SNT/S3_Reseaux_sociaux/eleve/S3_TP_Suggestions-d-amis/ELEVE_TP_SNT_RS_Suggestions.pdf",
+    "2nde_SNT/S3_Reseaux_sociaux/prof/S3_TP_Suggestions-d-amis/PROF_TP_SNT_RS_Suggestions.pdf",
+    "2nde_SNT/S3_Reseaux_sociaux/prof/S3_TP_Suggestions-d-amis/PRONOTE_TP_SNT_RS_Suggestions.txt",
+    "2nde_SNT/S3_Reseaux_sociaux/eleve/S3_TP_Suggestions-d-amis/reseau_amis_classe.py"
+  ],
+  "sources/contexte/CONTEXTE_SNT_RS_Suggestions.md": [
+    "2nde_SNT/S3_Reseaux_sociaux/prof/S3_Contexte_Suggestions-d-amis/CONTEXTE_SNT_RS_Suggestions.pdf"
+  ],
+  "sources/contexte/CONTEXTE_TermSIN_Lampadaire_Minuterie.md": [
+    "Term_STI2D_SIN/T2_Programmer_un_uC/prof/T2_Contexte_Lampadaire-minuterie/CONTEXTE_TermSIN_Lampadaire_Minuterie.pdf"
+  ],
+  "sources/contexte/CONTEXTE_TermSIN_Python_Memoire.md": [
+    "Term_STI2D_SIN/T2_Programmer_un_uC/prof/T2_Contexte_Jeu-de-memoire/CONTEXTE_TermSIN_Python_Memoire.pdf"
+  ],
+  "sources/contexte/CONTEXTE_TermSIN_Reseau_Config.md": [
+    "Term_STI2D_SIN/C1_Reseau_local/prof/C1_Contexte_Configurer-le-parking/CONTEXTE_TermSIN_Reseau_Config.pdf"
   ]
 }

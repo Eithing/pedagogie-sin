@@ -1,0 +1,6 @@
+﻿=== TSTI2D2 (vendredi 4 décembre, bloc de 3 h) ===
+Titre de la séance :
+T2 Traiter l'information par programme — TP : Écho, programmer un jeu de mémoire sur ESP32 (listes et boucles for, Wokwi)
+
+Description :
+T2, sur Wokwi en MicroPython, suite du jeu des réflexes : un jeu de mémoire à quatre couleurs (LED, boutons, buzzer), complété mission par mission : listes, append, boucle for, vérification de la réponse, score, vitesse, amélioration personnelle. Noté /20.

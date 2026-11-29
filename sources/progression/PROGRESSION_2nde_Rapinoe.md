@@ -72,6 +72,7 @@ sequences:
       - "Cyberviolence : article 222-33-2-2 du code pénal et ressources d'aide"
     outils: [Python (Thonny ou Basthon), activités débranchées]
     evaluation: "Évaluation écrite : caractéristiques d'un graphe simple et analyse d'une situation de cyberviolence."
+    ressources: [TP_SNT_RS_Suggestions]
     semaines: 4
 
   - id: S4
@@ -188,3 +189,5 @@ journal:
 - **Python** est travaillé tout au long de l'année, surtout en TP de demi-groupe (notions transversales du programme).
 - **Démarche** : séances rythmées (exposés courts, activités, trace écrite), activités débranchées et simulations. Pas de matériel physique pour l'instant.
 - **Évaluation** : quiz de sortie formatifs, une évaluation sommative par thème, mini-projet final.
+  - date: 2026-11-29
+    texte: "Le TP de 8 h du 4 décembre ouvre le thème « Réseaux sociaux » (et non une révision du Web, qu'un seul demi-groupe aurait eue) : « Vous connaissez peut-être… », graphe d'un réseau d'amis (degré, distance, amis d'amis) puis programme Python des suggestions sur Basthon, noté /20. Le 2e groupe le fait le 11 décembre. L'interrogation Web reste à 9 h ; elle a été simplifiée et rendue plus visuelle (2 pages, questions de compréhension, peu de QCM)."

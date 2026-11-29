@@ -29,7 +29,7 @@ sequences:
     etat: en-cours
     debut: 2026-11-06
     fin: 2026-12-04
-    ressources: [COURS_TermSIN_Lampadaire_Etats, AUTO_TermSIN_Lampadaire_Etats, AUTO_TermSIN_Lampadaire_Programme, COURS_TermSIN_Lampadaire_Programme, COURS_TermSIN_Lampadaire_PasAPas, COURS_TermSIN_Lampadaire_Panne]
+    ressources: [COURS_TermSIN_Lampadaire_Etats, AUTO_TermSIN_Lampadaire_Etats, AUTO_TermSIN_Lampadaire_Programme, COURS_TermSIN_Lampadaire_Programme, COURS_TermSIN_Lampadaire_PasAPas, COURS_TermSIN_Lampadaire_Panne, COURS_TermSIN_Lampadaire_Minuterie]
   - { ref: T3, semaines: 6 }
   - { ref: T4, semaines: 5 }
   - { ref: T5, semaines: fin }
@@ -63,6 +63,8 @@ journal:
     texte: "La reprise du 27 novembre devient une enquête par équipes, « panne dans l'allée » (diagnostic à la main, tournoi des bugs, réparation sur Wokwi, défi du crépuscule), fiche notée /20, à la place du lampadaire pas à pas."
   - date: 2026-11-26
     texte: "Bilan du 20 novembre : la classe a un peu travaillé, mais seulement 9 fiches rendues sur 14 présents (1 absent). La séance du 27 novembre est réorganisée : présentation au tableau, 15 min de cours (variable, if / else), puis 30 min d'activité en trois étapes validées chacune par un visa du professeur ; fiches nominatives posées sur les tables, ramassage à la porte. Notée /20, la meilleure des deux notes compte."
+  - date: 2026-11-29
+    texte: "Bilan du 27 novembre : la séance « panne dans l'allée » (15 min de cours, 30 min d'activité, visas) s'est plutôt bien passée ; on garde ce format. Vendredi 4 décembre, 12 h : « le piéton dans le noir », la minuterie du lampadaire (temporisation non bloquante, mise au point par le moniteur série), même séance que les D3 le mardi, fiche notée /20 avec visas. Elle clôt T2 ; T3 commence le 11 décembre."
 ---
 
 ## Organisation

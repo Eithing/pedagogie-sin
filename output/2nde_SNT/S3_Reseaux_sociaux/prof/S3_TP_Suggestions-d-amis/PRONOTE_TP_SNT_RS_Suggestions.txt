@@ -1,0 +1,13 @@
+﻿=== 2nde, TP du 1er demi-groupe (vendredi 4 décembre, 8 h) ===
+Titre de la séance :
+Les réseaux sociaux — TP : « Vous connaissez peut-être… », le graphe d'un réseau d'amis (Python)
+
+Description :
+S3 Les réseaux sociaux, TP en demi-groupe : lire le graphe d'un réseau d'amis (nombre d'amis, distance, amis d'amis), puis le programme Python qui fait les suggestions d'amis, et le modifier sur Basthon. Noté /20.
+
+=== 2nde, TP du 2e demi-groupe (vendredi 11 décembre, 8 h) ===
+Titre de la séance :
+Les réseaux sociaux — TP : « Vous connaissez peut-être… », le graphe d'un réseau d'amis (Python)
+
+Description :
+S3 Les réseaux sociaux, TP en demi-groupe : lire le graphe d'un réseau d'amis (nombre d'amis, distance, amis d'amis), puis le programme Python qui fait les suggestions d'amis, et le modifier sur Basthon. Noté /20.
