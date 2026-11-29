@@ -13,100 +13,95 @@ bareme: 20
 variantes: [A, B]
 competences: [WEB.2, WEB.3, WEB.4, WEB.5, WEB.7, WEB.8, WEB.9]
 consignes:
-  - "Durée : 30 minutes (45 minutes avec tiers-temps). Répondre directement sur le sujet."
-  - "Questions à cocher : une seule case par item."
+  - "Répondre directement sur le sujet."
+  - "Question 1 : une seule case par ligne. Ailleurs, répondre en une ou deux phrases."
 ---
 
 ::: prof
-**Date** : vendredi 4 décembre, 9 h, classe entière. Version du 29 novembre, à la demande de l'enseignant :
+**Date** : vendredi 4 décembre, 9 h, classe entière, 30 minutes (45 avec tiers-temps ; la durée n'est pas écrite sur le sujet). Version finale du 29 novembre, à la demande de l'enseignant :
 
-- **aucune date ni aucun nom à retenir** : uniquement des questions de compréhension, posées sur une petite situation ;
-- **plus visuel**, pour l'élève qui a un PAI : peu de texte, un tableau des licences à lire (question 2), un tableau client / serveur à remplir (question 5), jamais plus de deux lignes à écrire ;
-- **16 points faciles** (questions 1 à 5) et **4 points plus exigeants** (questions 6 et 7, une explication en deux étapes). Moyenne visée : 15 à 16.
+- **aucune date ni aucun nom à retenir** : uniquement de la compréhension, sur de petites situations ;
+- **peu de QCM** (question 1, 4 points) et **surtout des réponses rédigées** courtes (une ou deux phrases) ;
+- **visuel** pour l'élève qui a un PAI : tableau des licences donné, tableaux de réponse, mots à utiliser donnés en question 5 ;
+- **un recto-verso** (2 pages).
 
-**Révision** : fiche `REVISION_SNT_Web_Essentiel` (même dossier). Chaque question correspond à un encadré de la fiche. Le tableau des licences y figure aussi : les élèves l'ont déjà vu, mais ils n'ont pas à l'apprendre, il est donné dans le sujet.
+Questions faciles : 1 à 4 (12 points). Questions qui demandent d'expliquer : 5 à 8 (8 points). Moyenne visée : 14 à 15. Pour les questions rédigées, accepter toute formulation juste, même maladroite ; la moitié des points si l'idée est là mais incomplète.
 
-**Mise en œuvre** : distribuer les sujets A et B en alternance selon les rangs. Même structure, même difficulté, même barème ; seuls les exemples changent.
+**Révision** : fiche `REVISION_SNT_Web_Essentiel` (même dossier). Le tableau des licences y figure aussi, mais il est donné dans le sujet.
+
+**Mise en œuvre** : sujets A et B en alternance selon les rangs. Même structure, même difficulté, même barème.
 :::
 
-## Partie 1 — Je comprends
-
-:::: question 1 [5 pt]
-Cocher la bonne réponse.
+:::: question 1 [4 pt]
+Coche la bonne réponse.
 
 ::: variante A
-**a)** Léo envoie un courriel à sa grand-mère. Il utilise…
+**a)** Léo envoie un courriel. Il utilise…
 
 - [ ] le Web
 - [x] Internet, mais pas le Web
-- [ ] ni Internet, ni le Web
+- [ ] ni l'un ni l'autre
+{.ligne}
 
-**b)** Une page s'affiche : tout le texte est là, mais **sans couleurs ni mise en forme**. Quel fichier n'a pas été chargé ?
+**b)** Une page s'affiche **sans couleurs ni mise en forme**. Quel fichier manque ?
 
-- [ ] le fichier HTML
-- [x] le fichier CSS
-- [ ] l'adresse URL
+- [ ] HTML
+- [x] CSS
+- [ ] URL
+{.ligne}
 
-**c)** Tu tapes une adresse et le serveur répond **404**. Que s'est-il passé ?
+**c)** Le serveur répond **404**. Cela veut dire…
 
-- [ ] la page s'est affichée normalement
-- [x] la page demandée n'existe pas sur le serveur
-- [ ] ton ordinateur n'a plus Internet
+- [ ] tout va bien
+- [x] la page n'existe pas
+- [ ] le site est dangereux
+{.ligne}
 
-**d)** Ce matin, la recherche « chaussures » donne en premier un site marqué **« Sponsorisé »**. Pourquoi est-il en premier ?
+**d)** Un résultat **« Sponsorisé »** est…
 
-- [ ] c'est le site le plus fiable
-- [x] le site a payé pour être là
-- [ ] c'est le site le plus visité
-
-**e)** Tu utilises la **navigation privée** sur un ordinateur du lycée. Le lycée peut-il voir les sites visités ?
-
-- [x] oui : la navigation privée n'efface que ce qui est gardé sur l'ordinateur
-- [ ] non : en navigation privée, on est invisible
-- [ ] non : Internet est coupé
+- [ ] le plus fiable
+- [x] une publicité payée
+- [ ] le plus visité
+{.ligne}
 :::
 
 ::: variante B
-**a)** Sarah joue à un jeu en ligne avec ses amis. Elle utilise…
+**a)** Sarah joue à un jeu en ligne. Elle utilise…
 
 - [ ] le Web
 - [x] Internet, mais pas le Web
-- [ ] ni Internet, ni le Web
+- [ ] ni l'un ni l'autre
+{.ligne}
 
-**b)** On veut mettre **tous les titres en vert** sur un site. Quel fichier faut-il modifier ?
+**b)** Pour mettre **tous les titres en vert**, on modifie le fichier…
 
-- [ ] le fichier HTML
-- [x] le fichier CSS
-- [ ] l'adresse URL
+- [ ] HTML
+- [x] CSS
+- [ ] URL
+{.ligne}
 
-**c)** Tu cliques sur un lien et le serveur répond **200 OK**. Que s'est-il passé ?
+**c)** Le serveur répond **200 OK**. Cela veut dire…
 
-- [x] tout va bien : la page est envoyée
-- [ ] la page demandée n'existe pas
+- [x] tout va bien
+- [ ] la page n'existe pas
 - [ ] le site est dangereux
+{.ligne}
 
-**d)** Deux élèves cherchent le même mot, l'un avec Google, l'autre avec Qwant. Les résultats…
+**d)** Le panier d'un site se souvient de ton jean le lendemain grâce à…
 
-- [ ] sont forcément les mêmes
-- [x] peuvent être différents : chaque moteur a son index et son classement
-- [ ] sont différents seulement le week-end
-
-**e)** Tu mets un jean dans ton panier, tu fermes le site, tu reviens le lendemain : **le jean est toujours dans le panier**. Grâce à…
-
-- [x] un cookie déposé par le site
+- [x] un cookie
 - [ ] un virus
 - [ ] la navigation privée
+{.ligne}
 :::
 ::::
 
 ::: reponse 0
-1 point par item. {{a) Internet sans le Web (le courriel n'est pas une page web) ; b) CSS ; c) page introuvable ; d) publicité payée ; e) oui, le lycée peut voir.|a) Internet sans le Web (un jeu en ligne n'est pas une page web) ; b) CSS ; c) tout va bien ; d) peuvent être différents ; e) un cookie.}}
+1 point par ligne. {{a) Internet sans le Web ; b) CSS ; c) page introuvable ; d) publicité payée.|a) Internet sans le Web ; b) CSS ; c) tout va bien ; d) un cookie.}}
 :::
 
-## Partie 2 — Je lis un document
-
-:::: question 2 [4 pt]
-Lis le tableau, puis coche **Oui** ou **Non** pour chaque situation.
+:::: question 2 [3 pt]
+Lis le tableau des licences, puis réponds pour chaque situation : **Oui** ou **Non**, et **quelle règle** du tableau le dit.
 
 | Licence | Citer l'auteur | Usage commercial (pub, vente) | Modifier (recadrer, recolorier) |
 | :---: | :---: | :---: | :---: |
@@ -116,55 +111,38 @@ Lis le tableau, puis coche **Oui** ou **Non** pour chaque situation.
 | **CC BY-NC-ND** | obligatoire | ✘ interdit | ✘ interdit |
 
 ::: variante A
-**a)** Photo **CC BY-NC**. Je la mets dans mon exposé de SNT, en citant l'auteur.
-
-- [x] Oui, j'ai le droit
-- [ ] Non
-
-**b)** Dessin **CC BY-ND**. Je le recolorie en bleu pour mon affiche.
-
-- [ ] Oui, j'ai le droit
-- [x] Non
-
-**c)** Photo **CC BY-NC-ND**. Une boulangerie la met sur sa publicité.
-
-- [ ] Oui, elle a le droit
-- [x] Non
-
-**d)** Musique **CC BY**. Je la mets dans une vidéo qui me rapporte de l'argent, en citant l'auteur.
-
-- [x] Oui, j'ai le droit
-- [ ] Non
+| Situation | A-t-on le droit ? | Quelle règle ? |
+| :--- | :---: | :--- |
+| Photo **CC BY-NC** dans mon exposé de SNT, auteur cité | <span style="display:inline-block;width:1.6cm;height:0.75cm"></span> | <span style="display:inline-block;width:6cm;height:0.75cm"></span> |
+| Dessin **CC BY-ND** recolorié pour mon affiche | <span style="display:inline-block;width:1.6cm;height:0.75cm"></span> | <span style="display:inline-block;width:6cm;height:0.75cm"></span> |
+| Photo **CC BY-NC-ND** sur la publicité d'une boulangerie | <span style="display:inline-block;width:1.6cm;height:0.75cm"></span> | <span style="display:inline-block;width:6cm;height:0.75cm"></span> |
 :::
 
 ::: variante B
-**a)** Photo **CC BY**. Je la recadre pour mon exposé, en citant l'auteur.
-
-- [x] Oui, j'ai le droit
-- [ ] Non
-
-**b)** Image **CC BY-NC**. Un magasin la met sur ses prospectus.
-
-- [ ] Oui, il a le droit
-- [x] Non
-
-**c)** Logo **CC BY-NC-ND**. Je change ses couleurs pour le journal du lycée.
-
-- [ ] Oui, j'ai le droit
-- [x] Non
-
-**d)** Photo **CC BY-ND**. Un site d'actualité la publie sans la modifier, en citant l'auteur.
-
-- [x] Oui, il a le droit
-- [ ] Non
+| Situation | A-t-on le droit ? | Quelle règle ? |
+| :--- | :---: | :--- |
+| Photo **CC BY** recadrée pour mon exposé, auteur cité | <span style="display:inline-block;width:1.6cm;height:0.75cm"></span> | <span style="display:inline-block;width:6cm;height:0.75cm"></span> |
+| Image **CC BY-NC** sur les prospectus d'un magasin | <span style="display:inline-block;width:1.6cm;height:0.75cm"></span> | <span style="display:inline-block;width:6cm;height:0.75cm"></span> |
+| Logo **CC BY-NC-ND** recolorié pour le journal du lycée | <span style="display:inline-block;width:1.6cm;height:0.75cm"></span> | <span style="display:inline-block;width:6cm;height:0.75cm"></span> |
 :::
 ::::
 
 ::: reponse 0
-1 point par situation. {{a) Oui (BY respecté, exposé non commercial) ; b) Non (ND : pas de modification) ; c) Non (NC : pas de pub) ; d) Oui (CC BY permet l'usage commercial).|a) Oui (CC BY permet de modifier) ; b) Non (NC : pas d'usage commercial) ; c) Non (ND : pas de modification) ; d) Oui (pas de modification, auteur cité).}}
+1 point par ligne (0,5 la réponse, 0,5 la règle). {{Oui (exposé non commercial, auteur cité) ; Non (ND : pas de modification) ; Non (NC : pas d'usage commercial).|Oui (CC BY permet de modifier) ; Non (NC : pas d'usage commercial) ; Non (ND : pas de modification).}}
 :::
 
-:::: question 3 [3 pt]
+:::: question 3 [2 pt]
+Adresse : `{{https://www.piscine-exemple.fr/horaires|http://www.jeux-exemple.fr/gagner}}`. Quel est le **nom de domaine** ? Cette page est-elle **sécurisée** ? Justifie.
+
+::: zone 2
+:::
+::::
+
+::: reponse 0
+`{{www.piscine-exemple.fr|www.jeux-exemple.fr}}` (1 pt). {{**Oui** : `https`, les échanges sont chiffrés|**Non** : `http` sans « s », rien n'est chiffré}} (1 pt, réponse et justification).
+:::
+
+:::: question 4 [3 pt]
 Voici le code d'une page :
 
 ```html
@@ -175,76 +153,52 @@ Voici le code d'une page :
 
 | Je cherche… | Ma réponse |
 | :--- | :--- |
-| le **titre** de la page | <span style="display:inline-block;width:9cm;height:0.9cm"></span> |
-| le **texte du lien** (ce qu'on voit, sur quoi on clique) | <span style="display:inline-block;width:9cm;height:0.9cm"></span> |
-| l'**adresse** où mène le lien | <span style="display:inline-block;width:9cm;height:0.9cm"></span> |
+| le **titre** de la page | <span style="display:inline-block;width:7cm;height:0.75cm"></span> |
+| le **texte du lien** (ce sur quoi on clique) | <span style="display:inline-block;width:7cm;height:0.75cm"></span> |
+| l'**adresse** où mène le lien | <span style="display:inline-block;width:7cm;height:0.75cm"></span> |
 ::::
 
 ::: reponse 0
 1 point par case. Titre : « {{Le club photo|Le foyer du lycée}} » (`<h1>`). Texte du lien : « {{Voir nos photos|Le menu du jour}} » (`<a>`). Adresse : `{{https://www.photo-exemple.fr|https://www.foyer-exemple.fr}}` (`href`).
 :::
 
-:::: question 4 [2 pt]
-Voici une adresse : `{{https://www.piscine-exemple.fr/horaires|http://www.jeux-exemple.fr/gagner}}`
-
-**a)** Le **nom de domaine** (le nom du serveur) est :
-
-::: zone 1
-:::
-
-**b)** Cette page est-elle sécurisée ?
-
-- [{{x| }}] Oui, car l'adresse commence par `https`
-- [{{ |x}}] Non, car l'adresse commence par `http` sans « s »
-::::
-
-::: reponse 0
-**a)** `{{www.piscine-exemple.fr|www.jeux-exemple.fr}}` (1 pt). **b)** {{Oui : `https`, les échanges sont chiffrés|Non : `http` sans « s », rien n'est chiffré}} (1 pt).
-:::
-
 :::: question 5 [2 pt]
-Qui fait quoi ? Écris **C** pour le **client** (le navigateur) ou **S** pour le **serveur**.
+{{Tu cliques sur un lien.|Tu tapes une adresse et tu appuies sur Entrée.}} Explique en **deux étapes** ce qui se passe entre ton navigateur et le serveur. Mots à utiliser : *requête*, *serveur*, *page*, *afficher*.
 
-::: variante A
-| Action | C ou S |
-| :--- | :---: |
-| Afficher la page à l'écran | <span style="display:inline-block;width:1.5cm;height:0.8cm"></span> |
-| Garder les fichiers de la page | <span style="display:inline-block;width:1.5cm;height:0.8cm"></span> |
-| Demander la page quand je clique | <span style="display:inline-block;width:1.5cm;height:0.8cm"></span> |
-| Répondre « 404 » si la page n'existe pas | <span style="display:inline-block;width:1.5cm;height:0.8cm"></span> |
-:::
-
-::: variante B
-| Action | C ou S |
-| :--- | :---: |
-| Envoyer la page demandée | <span style="display:inline-block;width:1.5cm;height:0.8cm"></span> |
-| Afficher les couleurs et les images | <span style="display:inline-block;width:1.5cm;height:0.8cm"></span> |
-| Fabriquer la page des notes de l'élève | <span style="display:inline-block;width:1.5cm;height:0.8cm"></span> |
-| Demander la page quand je tape l'adresse | <span style="display:inline-block;width:1.5cm;height:0.8cm"></span> |
+::: zone 2
 :::
 ::::
 
 ::: reponse 0
-0,5 point par ligne. {{C, S, C, S.|S, C, S, C.}}
+1\. Le navigateur (client) envoie une **requête** au **serveur** pour demander la page (1 pt). 2. Le serveur **envoie la page** (code HTML, CSS, images) et le navigateur l'**affiche** (1 pt).
 :::
-
-## Partie 3 — J'explique
 
 :::: question 6 [2 pt]
-{{Noé a regardé un vélo sur un site de sport. Le lendemain, sur un site de recettes, il voit **une publicité pour ce vélo**. Explique en **deux étapes** comment c'est possible.|Inès a regardé des baskets sur un site de sport. Le soir, sur un site de jeux, elle voit **une publicité pour ces baskets**. Explique en **deux étapes** comment c'est possible.}}
+{{Sur le site du cinéma, la page « Mes réservations » de Léa n'est pas la même que celle de Tom.|Sur l'ENT, la page « Mes notes » n'est pas la même pour toi et pour ton voisin.}} **Qui** fabrique cette page, et **pourquoi** n'est-elle pas la même pour tout le monde ?
 
-::: zone 3
+::: zone 2
 :::
 ::::
 
 ::: reponse 0
-**Étape 1** : sur le site de sport, une régie publicitaire a déposé un **cookie** (cookie tiers, publicitaire) dans le navigateur (1 pt). **Étape 2** : sur le site {{de recettes|de jeux}}, la même régie **relit ce cookie**, reconnaît le navigateur et affiche une pub ciblée (1 pt). Accepter « un cookie qui suit la navigation d'un site à l'autre » pour les 2 points.
+C'est le **serveur** qui la fabrique (1 pt), **au moment de la demande**, avec les informations de la personne connectée : ses {{réservations|notes}} (1 pt). Accepter « elle dépend de qui est connecté ».
 :::
 
 :::: question 7 [2 pt]
-{{Tu tapes « tarte aux pommes » : le moteur de recherche répond en **0,3 seconde**, parmi des milliards de pages. Comment fait-il pour aller si vite ?|Une page créée **ce matin** n'apparaît pas encore dans les résultats d'un moteur de recherche. Pourquoi ?}}
+{{Noé a regardé un vélo sur un site de sport. Le lendemain, sur un site de recettes, il voit **une publicité pour ce vélo**.|Inès a regardé des baskets sur un site de sport. Le soir, sur un site de jeux, elle voit **une publicité pour ces baskets**.}} Explique comment c'est possible.
 
 ::: zone 3
+:::
+::::
+
+::: reponse 0
+Sur le site de sport, une régie publicitaire a déposé un **cookie** (publicitaire, tiers) dans le navigateur (1 pt). Sur le site {{de recettes|de jeux}}, la même régie **relit ce cookie**, reconnaît le navigateur et affiche une pub ciblée (1 pt). Accepter « un cookie qui suit la navigation d'un site à l'autre » pour les 2 points.
+:::
+
+:::: question 8 [2 pt]
+{{Tu tapes « tarte aux pommes » : le moteur de recherche répond en **0,3 seconde**, parmi des milliards de pages. Comment fait-il pour aller si vite ?|Une page créée **ce matin** n'apparaît pas encore dans les résultats d'un moteur de recherche. Pourquoi ?}}
+
+::: zone 2
 :::
 ::::
 

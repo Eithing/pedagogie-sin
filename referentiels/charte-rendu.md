@@ -54,6 +54,7 @@ Utiliser les verbes d'action adaptés à la taxonomie de Bloom selon le niveau, 
 | `::: question N [x pt]` | Question numérotée 1, 2, 3… sans trou ; points obligatoires en TP / TD et dans une séance notée (`bareme:`), absents sinon en cours | affichée | affichée |
 | `::: reponse L` | Corrigé de la question qui précède ; `L` = lignes de la zone élève (défaut 6, **0** pour un QCM) | `L` lignes vides | encadré vert « Corrigé » |
 | `- [ ] choix` / `- [x] bon choix` | QCM (dans une question) | cases vides | bonne réponse cochée |
+| `{.ligne}` sous la liste | QCM aux choix tous sur une ligne (gain de place) | cases en ligne | idem |
 | `[[mot]]` | Mot clé d'un cadre « À retenir » | **en gras** (rien à compléter) | mot surligné |
 | `::: prof` | Note réservée à l'enseignant | supprimée | encadré violet |
 
