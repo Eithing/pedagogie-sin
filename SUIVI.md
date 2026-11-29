@@ -10,7 +10,7 @@ Ce fichier remplace la mémoire de conversation entre les postes (PC fixe, porta
   - le document réponse `REPONSES_….docx` n'a plus de section « Bilan à compléter ».
   - Tout a été régénéré, y compris les anciennes fiches.
 - La charte et les commandes `/cours`, `/tp`, `/td` et `/autonomie` sont mises à jour. Dans les `::: dire`, on écrit « lire et commenter la trace écrite », jamais « la compléter ».
-- **Interrogation Web des 2nde** : l'enseignant l'a redemandée le 29 novembre, mais la version facile existe déjà (27 novembre, voir ci-dessous) : `EVAL_SNT_Web` (sujets A / B) et `REVISION_SNT_Web_Essentiel`, dans `output/Eval/2nde/`. Elle n'a pas été refaite.
+- **Interrogation Web des 2nde, révisée le 29 novembre** à la demande de l'enseignant : `EVAL_SNT_Web` ne demande plus aucune date ni aucun nom (Tim Berners-Lee, 1989 retirés), seulement de la compréhension sur des situations. Il est plus visuel pour l'élève qui a un PAI : tableau des licences CC donné, à lire (Q2), tableau client / serveur C ou S (Q5), tableau de réponses en Q3. Barème : Q1 5 cases (5), Q2 licences (4), Q3 HTML (3), Q4 URL (2), Q5 client / serveur (2), puis deux questions plus exigeantes, Q6 cookies tiers en deux étapes (2) et Q7 index des moteurs (2). Soit 16 points faciles, moyenne visée 15 à 16. `REVISION_SNT_Web_Essentiel` : encadré « interrogation… cases à cocher » supprimé, plus de date ni de nom, tableau des licences (« à savoir lire, pas à apprendre ») et tableau client / serveur ajoutés.
 
 ## 27 novembre 2026 : interrogation Web des 2nde (4 décembre) refaite en très simple
 

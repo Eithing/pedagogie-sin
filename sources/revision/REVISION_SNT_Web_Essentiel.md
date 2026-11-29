@@ -11,15 +11,10 @@ type: revision
 competences: [WEB.1, WEB.2, WEB.3, WEB.4, WEB.5, WEB.6, WEB.7, WEB.8, WEB.9]
 ---
 
-::: info Interrogation du vendredi 4 décembre : 30 minutes, surtout des cases à cocher
-Tout ce qui est demandé est sur cette fiche. Apprends les 7 encadrés, puis fais le petit test à la fin **sans regarder**, et corrige-toi.
-:::
-
 ## 1. Internet ou le Web ?
 
 - **Internet** = le **réseau** mondial (câbles, box, routeurs) qui transporte les données.
 - Le **Web** = **un service** qui utilise Internet : des **pages** reliées par des **liens**. Le courriel ou les jeux en ligne utilisent aussi Internet, mais ne sont pas le Web.
-- Le Web a été inventé en **1989** au **CERN** (en Suisse) par **Tim Berners-Lee**.
 
 ## 2. HTML et CSS
 
@@ -46,22 +41,36 @@ Tout ce qui est demandé est sur cette fiche. Apprends les 7 encadrés, puis fai
 - Le **serveur** **stocke** ou **fabrique** la page, puis l'**envoie**.
 - Le serveur répond par un code : **200** = tout va bien ; **404** = page introuvable.
 
+| Le client (navigateur) | Le serveur |
+| :--- | :--- |
+| **demande** la page (clic, adresse tapée) | **garde** ou **fabrique** la page |
+| **affiche** la page, ses couleurs, ses images | **envoie** la page, ou répond « 404 » |
+
 ## 5. Le droit d'auteur
 
 - Une photo, un texte, une musique trouvés sur Internet sont **protégés** : on n'en fait pas ce qu'on veut.
-- Une **licence Creative Commons** dit ce qui est permis : **BY** = citer l'auteur ; **NC** = pas d'usage commercial (pas de pub, pas de vente) ; **ND** = pas de modification.
-- Exemple : une image **CC BY-NC** va dans un exposé si on cite l'auteur ; **pas** sur l'affiche d'une boutique.
+- Une **licence Creative Commons** dit ce qui est permis. Ce tableau sera **donné** à l'interrogation : il faut savoir le **lire**, pas l'apprendre.
+
+| Licence | Citer l'auteur | Usage commercial (pub, vente) | Modifier (recadrer, recolorier) |
+| :---: | :---: | :---: | :---: |
+| **CC BY** | obligatoire | ✔ permis | ✔ permis |
+| **CC BY-NC** | obligatoire | ✘ interdit | ✔ permis |
+| **CC BY-ND** | obligatoire | ✔ permis | ✘ interdit |
+| **CC BY-NC-ND** | obligatoire | ✘ interdit | ✘ interdit |
+
+- Exemple : une image **CC BY-NC** va dans un exposé si on cite l'auteur ; **pas** sur l'affiche d'une boutique (c'est commercial).
 
 ## 6. Les moteurs de recherche
 
-- Des **robots** parcourent le Web de lien en lien ; ils rangent les mots dans un **index** ; à chaque recherche, le moteur **classe** les pages.
+- Des **robots** parcourent le Web de lien en lien, **à l'avance** ; ils rangent les mots dans un **index** ; à chaque recherche, le moteur cherche **dans l'index** (c'est pour ça qu'il est rapide) et **classe** les pages.
+- Une page toute neuve n'apparaît pas tout de suite : les robots ne sont pas encore passés, elle n'est pas encore dans l'index.
 - « **Sponsorisé** » = une **publicité** payée, pas forcément le meilleur site. Deux moteurs ne donnent pas les mêmes résultats.
 
 ## 7. Les cookies
 
 - Un **cookie** = un petit fichier déposé par un site pour te **reconnaître** (panier, connexion).
-- Les **cookies publicitaires** (cookies tiers) **suivent** ta navigation pour te montrer des pubs ciblées. Pour les éviter : **refuser** dans la bannière, bloquer les cookies tiers.
-- **Navigation privée** : l'historique et les cookies ne sont pas gardés **sur ton appareil**, mais tu n'es **pas invisible**.
+- Les **cookies publicitaires** (cookies tiers) **suivent** ta navigation : déposés par une régie publicitaire sur un site, ils sont **relus** sur un autre site où la même régie affiche ses pubs, qui sont donc ciblées. Pour les éviter : **refuser** dans la bannière, bloquer les cookies tiers.
+- **Navigation privée** : l'historique et les cookies ne sont pas gardés **sur ton appareil**, mais tu n'es **pas invisible** (le lycée, la box, les sites voient toujours ce que tu visites).
 
 ## Teste-toi (sans regarder)
 

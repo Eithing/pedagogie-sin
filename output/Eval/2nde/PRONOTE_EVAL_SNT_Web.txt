@@ -2,4 +2,4 @@
 S2 Le Web — Interrogation : l'essentiel du thème
 
 Description :
-S2 Le Web : interrogation courte de 30 min (45 min avec tiers-temps), sujets A et B, surtout des questions à cocher : Internet et Web, histoire, licences, HTML et CSS, URL, client / serveur, moteurs, cookies. Notée.
+S2 Le Web : interrogation courte de 30 min (45 min avec tiers-temps), sujets A et B, questions de compréhension : Internet et Web, HTML, URL, client / serveur, licences (lecture d'un tableau), moteurs, cookies. Notée.
