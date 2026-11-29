@@ -5,7 +5,7 @@ Génère un **travail en autonomie** pour les séances à distance (blocus, abse
 ## Principe
 - **Une fiche autosuffisante** : personne n'est là pour expliquer. Apports courts et clairs (`::: contexte`, `::: doc DRn | Titre`, `::: retenir`), schémas SVG, consignes pas à pas.
 - **Un plan de travail à cocher** : le corps est découpé en `## Étape N — Titre (x min)` ; la chaîne en tire automatiquement l'encadré « Mon plan de travail », avec « À déposer sur l'ENT » (`rendu:`) et « Besoin d'aide ? » (`aide:`).
-- **Toujours actif** : défi de départ, lecture puis questions, manipulation (navigateur, simulateur, éditeur), bilan à trous, dépôt.
+- **Toujours actif** : défi de départ, lecture puis questions, manipulation (navigateur, simulateur, éditeur), bilan « À retenir » complet (mots clés en gras), dépôt.
 - **Ne noter que ce qui ne se copie pas** : production personnelle (sujet choisi par l'élève, parcours propre à chacun), évaluée sur une grille avec un coefficient réduit. Les connaissances s'évaluent sur table, au retour en classe (`/td` ou évaluation à sujets A/B).
 - **Tout sur ordinateur, rien à imprimer** : une étape par page (automatique), `document_reponse: true` pour fournir un document réponse .docx. Laisser le choix « document numérique ou photos du cahier » et écrire les conditions de rendu dans l'encadré « Comment répondre et rendre ton travail ». Ne jamais parler de feuille ni de stylo.
 - **Outils sans compte** : rien qui exige Capytale (indisponible dans l'académie de Lille). Pour HTML/CSS : `sources/autonomie/fichiers/editeur_web.html`. Prévoir le cas « l'élève n'a qu'un téléphone ».

@@ -2,6 +2,16 @@
 
 Ce fichier remplace la mémoire de conversation entre les postes (PC fixe, portable du lycée). Claude le lit au démarrage (voir `CLAUDE.md`) et le met à jour en fin de session : décisions prises, travail fait, questions en attente.
 
+## 29 novembre 2026 : plus de trous dans les cadres « À retenir »
+
+- **Décision de l'enseignant** : on garde le cadre « À retenir » sur les fiches élèves, mais **sans trous** : les élèves n'écrivent rien dedans, c'est une aide pour relire.
+- **Chaîne** :
+  - les `[[mot]]` s'affichent **en gras** sur la version élève, PDF et Word (`scripts/lib/markdown.mjs`, `docx.mjs`) ; ils restent surlignés sur la version prof et sur les diapos ;
+  - le document réponse `REPONSES_….docx` n'a plus de section « Bilan à compléter ».
+  - Tout a été régénéré, y compris les anciennes fiches.
+- La charte et les commandes `/cours`, `/tp`, `/td` et `/autonomie` sont mises à jour. Dans les `::: dire`, on écrit « lire et commenter la trace écrite », jamais « la compléter ».
+- **Interrogation Web des 2nde** : l'enseignant l'a redemandée le 29 novembre, mais la version facile existe déjà (27 novembre, voir ci-dessous) : `EVAL_SNT_Web` (sujets A / B) et `REVISION_SNT_Web_Essentiel`, dans `output/Eval/2nde/`. Elle n'a pas été refaite.
+
 ## 27 novembre 2026 : interrogation Web des 2nde (4 décembre) refaite en très simple
 
 - **Demande de l'enseignant** : une interrogation « très simple » pour la semaine prochaine, et une fiche de révision.

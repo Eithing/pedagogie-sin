@@ -18,7 +18,8 @@ export function argsBloc(info, nom) {
 
 const ENCADRES = { info: 'Information', attention: 'Attention', rappel: 'Rappel' };
 
-// Texte à trous : [[mot]] -> ligne vide (élève) ou mot surligné (prof, diapos)
+// Mots clés des cadres « À retenir » : [[mot]] -> en gras (élève : plus de trous à remplir,
+// décision de l'enseignant du 29 novembre 2026) ou surligné (prof, diapos)
 function trous(md) {
   md.inline.ruler.before('link', 'trou', (state, silent) => {
     const s = state.src;
@@ -33,7 +34,7 @@ function trous(md) {
   md.renderer.rules.trou = (tokens, idx, _o, env) => {
     const mot = tokens[idx].content;
     return env.cible === 'eleve'
-      ? `<span class="trou" style="--car:${Math.max(mot.length, 4)}"></span>`
+      ? `<strong class="mot-cle">${esc(mot)}</strong>`
       : `<mark class="trou-rempli">${esc(mot)}</mark>`;
   };
 }

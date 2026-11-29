@@ -299,5 +299,5 @@ Geste par geste au début, **mains levées** quand le circuit est chargé. Au bo
 :::
 
 ::: dire
-Compléter la trace écrite avec eux (3 min), puis **se placer à la porte** : chacun sort en donnant sa fiche (2 min). Cocher « Fiche rendue » sur la grille au fur et à mesure. « La prochaine fois, le lampadaire **compte le temps** : il reste allumé après le passage du piéton. »
+Lire et commenter la trace écrite avec eux (3 min ; elle est déjà complète sur leur fiche), puis **se placer à la porte** : chacun sort en donnant sa fiche (2 min). Cocher « Fiche rendue » sur la grille au fur et à mesure. « La prochaine fois, le lampadaire **compte le temps** : il reste allumé après le passage du piéton. »
 :::

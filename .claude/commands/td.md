@@ -7,7 +7,7 @@ Génère un Travail Dirigé (TD) problématisé pour la spécialité SIN (STI2D 
 2. **Mise en situation technique :** étude de cas sur un sous-système réel (ex. trame réseau, bus CAN, numérisation, conversion d'énergie), dans un bloc `::: contexte` illustré, suivi d'un `::: problematique`. Données techniques en `::: doc DRn | Titre`.
 3. **Questions découpées :** Utilise obligatoirement les balises `::: question N [x pt]` et `::: reponse L` (voir la charte), avec une progression du plus simple (identifier) au plus complexe (analyser, justifier). Varier les formats : calcul, QCM (`- [ ]` / `- [x]`), tableau à compléter, schéma à annoter.
 4. **Formules et calculs :** Utilise la notation LaTeX pour toutes les équations et variables.
-5. **Bilan :** `::: retenir` à trous, puis barème.
+5. **Bilan :** `::: retenir` complet (mots clés en `[[mot]]`), puis barème.
 
 ## Procédure (obligatoire)
 1. Lire `referentiels/charte-rendu.md`, le référentiel du niveau concerné dans `referentiels/`.

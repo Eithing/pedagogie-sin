@@ -4,7 +4,7 @@
 //   ## Phase                         -> intercalaire (diapo de section)
 //   ::: slide 3 min | Titre | fiche  -> exposé projeté (« fiche » : recopié sur la fiche élève)
 //   ::: activite 8 min | Titre | binome | projeter
-//   ::: retenir 5 min                -> trace écrite (à trous côté élève)
+//   ::: retenir 5 min                -> trace écrite (complète, mots clés en gras côté élève)
 //   ::: tableau Titre | fiche        -> résumé projeté pendant l'activité qui précède, à la place de la
 //                                       consigne et des questions (« fiche » : recopié sur la fiche élève)
 //   ::: tableau Titre | papier       -> imprimé sur la fiche seulement, après un slide ou une activité

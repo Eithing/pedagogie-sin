@@ -1,6 +1,6 @@
 // Document réponse .docx (travail en autonomie, champ « document_reponse: true ») :
 // l'élève répond à l'ordinateur, sous Word ou LibreOffice, puis dépose le fichier sur l'ENT.
-// Une section par question (énoncé rappelé en gris, zone « Ma réponse »), puis les bilans à trous.
+// Une section par question (énoncé rappelé en gris, zone « Ma réponse »).
 import fs from 'node:fs';
 import path from 'node:path';
 import { Document, Packer, Paragraph, TextRun, HeadingLevel, BorderStyle, Table, TableRow, TableCell, WidthType, ImageRun, AlignmentType } from 'docx';
@@ -33,7 +33,7 @@ function morceaux(ligne) {
   return ligne
     .replace(/\$\$([^$]+)\$\$|\$([^$]+)\$/g, (_, a, b) => texteMath(a ?? b))
     .replace(/!\[[^\]]*\]\([^)]*\)(\{[^}]*\})?/g, '')
-    .replace(/\[\[([^\]]+)\]\]/g, '……………')
+    .replace(/\[\[([^\]]+)\]\]/g, '**$1**')
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
     .split(/(\*\*[^*]+\*\*|`[^`]+`)/)
     .filter(Boolean)
@@ -119,12 +119,7 @@ export async function genererDocx(doc, cheminSortie) {
     enfants.push(...paragraphes(texte, { couleur: GRIS, italique: true }), ...zoneReponse());
   }
 
-  const bilans = blocs.filter((b) => b.nom === 'retenir' && interieur(b).some((l) => l.includes('[[')));
-  if (bilans.length) {
-    enfants.push(new Paragraph({ heading: HeadingLevel.HEADING_2, children: [new TextRun({ text: 'Bilan à compléter', font: POLICE, size: 26, bold: true, color: '15803D' })], spacing: { before: 320, after: 80 } }));
-    enfants.push(new Paragraph({ children: runs('Remplace chaque …………… par le mot qui manque.', { couleur: GRIS, italique: true }), spacing: { after: 120 } }));
-    for (const b of bilans) enfants.push(...paragraphes(interieur(b)));
-  }
+  // Les cadres « À retenir » ne sont plus à compléter (29 novembre 2026) : ils restent sur la fiche, pas dans le document réponse.
 
   const document = new Document({
     creator: 'SNT', title: `Document réponse — ${doc.meta.titre}`,
@@ -138,7 +133,7 @@ export async function genererDocx(doc, cheminSortie) {
 
 // ---------------------------------------------------------------------------
 // Fiche élève éditable (champ « fiche_docx: true ») : ELEVE_<nom>.docx, même contenu que le PDF élève
-// (titres, consignes, questions, lignes de réponse, trace écrite à trous, schémas en images PNG).
+// (titres, consignes, questions, lignes de réponse, cadres « À retenir » complets, schémas en images PNG).
 // L'enseignant peut la retoucher sous Word ou LibreOffice. Les points ne sont pas affichés.
 // ---------------------------------------------------------------------------
 

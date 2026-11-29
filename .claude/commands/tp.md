@@ -6,7 +6,7 @@ Génère une activité de Travaux Pratiques complète pour la spécialité SIN (
 1. **En-tête pédagogique :** Classe, Durée, Matériel requis, Compétences exactes du référentiel.
 2. **Mise en situation :** système pluritechnologique réel et incarné (lieu, acteurs, chiffres, incident déclencheur) dans un bloc `::: contexte` illustré, suivi d'un bloc `::: problematique`. Synoptique en `::: figure`, documents ressources en `::: doc DRn | Titre`.
 3. **Travail demandé :** Questions problématisées découpées impérativement avec les balises `::: question N [x pt]` et `::: reponse L` (voir la charte), regroupées en parties avec une durée indicative.
-4. **Bilan :** synthèse à trous dans un `::: retenir` + tableau d'auto-évaluation.
+4. **Bilan :** synthèse complète dans un `::: retenir` (mots clés en `[[mot]]`) + tableau d'auto-évaluation.
 5. **Barème & Grille d'évaluation :** Tableau critérié par compétences (`templates/grille-evaluation.md`).
 
 Inclus systématiquement le code C/C++ ou Python de départ pour l'élève et la solution fonctionnelle complète dans la partie réponse.

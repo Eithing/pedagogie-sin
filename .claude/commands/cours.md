@@ -6,7 +6,7 @@ Génère une **séance de cours rythmée** (SNT / 1ère STI2D / Term STI2D SIN) 
 Un cours n'est **jamais descendant**. La séance alterne :
 - des **exposés courts** (`::: slide`, 2 à 5 min chacun, jamais plus de 10 min cumulées sans activité) ;
 - des **activités élèves** variées (`::: activite`) : quiz projeté de démarrage, jeu de rôle débranché, exercice en binôme, simulation, mise en commun, quiz de sortie — au moins 40 % du temps ;
-- une **trace écrite** à trous (`::: retenir`) construite avec les élèves.
+- une **trace écrite** complète (`::: retenir`, mots clés en `[[mot]]`, affichés en gras), lue et commentée avec les élèves : rien à compléter.
 
 Structure type d'une séance de 55 min : accroche + hypothèses → quiz « ce que je sais déjà » → découverte par l'activité → institutionnalisation (slide) → entraînement → trace écrite → quiz de sortie.
 

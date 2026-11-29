@@ -54,7 +54,7 @@ Utiliser les verbes d'action adaptés à la taxonomie de Bloom selon le niveau, 
 | `::: question N [x pt]` | Question numérotée 1, 2, 3… sans trou ; points obligatoires en TP / TD et dans une séance notée (`bareme:`), absents sinon en cours | affichée | affichée |
 | `::: reponse L` | Corrigé de la question qui précède ; `L` = lignes de la zone élève (défaut 6, **0** pour un QCM) | `L` lignes vides | encadré vert « Corrigé » |
 | `- [ ] choix` / `- [x] bon choix` | QCM (dans une question) | cases vides | bonne réponse cochée |
-| `[[mot]]` | Texte à trous (traces écrites, bilans) | trait à compléter | mot surligné |
+| `[[mot]]` | Mot clé d'un cadre « À retenir » | **en gras** (rien à compléter) | mot surligné |
 | `::: prof` | Note réservée à l'enseignant | supprimée | encadré violet |
 
 ### 4.2 Mise en page et personnalisation (tous types)
@@ -65,7 +65,7 @@ Utiliser les verbes d'action adaptés à la taxonomie de Bloom selon le niveau, 
 | `::: problematique` | La question technique à résoudre, mise en valeur |
 | `::: doc DR1 \| Titre` | Document ressource numéroté (datasheet, extrait de norme, chronogramme…) |
 | `::: figure Légende` | Figure numérotée automatiquement (« Figure 1 — … ») |
-| `::: retenir` | Encadré « À retenir » (peut contenir des `[[trous]]`) |
+| `::: retenir` | Encadré « À retenir », complet ; mots clés en `[[mot]]`. **Décision du 29 novembre 2026 : plus aucun trou à compléter pour les élèves**, le cadre est une aide à relire |
 | `::: info` / `::: rappel` / `::: attention` | Encadrés ; titre personnalisable : `::: rappel Loi d'Ohm` |
 
 Front matter facultatif pour personnaliser le cartouche : `illustration:` (image affichée à droite du titre, et sur la couverture des diapos) et `accroche:` (une phrase d'accroche).
@@ -132,7 +132,7 @@ accroche: [une phrase]
 ## 3. Bilan & Synthèse des Acquis
 
 ::: retenir
-[Synthèse avec [[trous]] : complétée automatiquement dans la version prof]
+[Synthèse complète, mots clés en [[gras]] : aide à relire, rien à compléter]
 :::
 
 ## 4. Barème & Grille d'Évaluation
@@ -153,7 +153,7 @@ Un cours n'est **jamais descendant** : c'est une séance qui alterne exposés co
 | `::: slide 4 min \| Titre` | Exposé projeté (contenu de la diapo) | 1 diapo | horaire + titre | — (sauf drapeau `fiche`) |
 | `::: activite 8 min \| Titre \| binome` | Activité élève : consigne | diapo avec minuteur | « ▶ LANCER » + consigne + réponses attendues | section « Activité N » |
 | `::: question N` / `::: reponse L` | Questions de l'activité qui précède | 1 diapo par question si `projeter` | réponses attendues | questions + zones |
-| `::: retenir 5 min` | Trace écrite à `[[trous]]` | diapo complétée | texte complété | texte à trous |
+| `::: retenir 5 min` | Trace écrite, mots clés en `[[mot]]` | diapo, mots surlignés | texte complet | texte complet, mots clés en gras |
 | `::: dire` | Ce que l'enseignant dit / fait à cette étape | — | sous l'étape | — |
 | `::: tableau Titre \| fiche` | Résumé qui reste projeté pendant l'activité qui précède : ni consigne ni questions à l'écran | remplace le contenu de la diapo d'activité (plusieurs blocs : une diapo chacun, même minuteur ; drapeau `papier` au lieu de `fiche` : imprimé sur la fiche seulement, jamais projeté, possible aussi après un slide) | — | avant l'activité si `fiche` |
 | `::: prof` | Note de préparation ou de vigilance | — | encadré « Note » | — |
@@ -213,7 +213,7 @@ Pour les périodes à distance : l'élève travaille seul pendant l'heure, l'ens
 - Front matter : `type: autonomie`, `rendu:` (obligatoire : quoi déposer, où, pour quand), `aide:` (comment joindre l'enseignant), `fichiers:` (outils ou données à donner aux élèves, copiés dans `eleve/`). `bareme:` seulement si le travail est noté : les points sont alors vérifiés comme pour un TP.
 - Corps : une suite d'étapes `## Étape N — Titre (x min)`, qui forment le **plan de travail à cocher** en tête de fiche. **Chaque étape commence sur une nouvelle page.** Ailleurs, et pour tous les types, une ligne `
 ewpage` force un saut de page.
-- **Tout se fait sur ordinateur** : l'élève n'imprime pas. Jamais de « feuille », de « stylo » ni de « au crayon ». Mettre `document_reponse: true` : la chaîne produit `eleve/REPONSES_<nom>.docx` (Word / LibreOffice), qui reprend chaque question avec une zone « Ma réponse » et les bilans à trous. Toujours laisser aussi le choix de photos du cahier, et écrire les conditions de rendu dans un encadré `::: info Comment répondre et rendre ton travail` placé avant l'étape 1 : format, nom du fichier, numéro des questions, réponses avec ses propres mots. Des apports courts et autosuffisants (`::: contexte`, `::: doc`, `::: retenir`), car personne n'est là pour expliquer. Les questions utilisent `::: reponse 0`, puisque l'élève répond sur une feuille ou dans un fichier.
+- **Tout se fait sur ordinateur** : l'élève n'imprime pas. Jamais de « feuille », de « stylo » ni de « au crayon ». Mettre `document_reponse: true` : la chaîne produit `eleve/REPONSES_<nom>.docx` (Word / LibreOffice), qui reprend chaque question avec une zone « Ma réponse ». Toujours laisser aussi le choix de photos du cahier, et écrire les conditions de rendu dans un encadré `::: info Comment répondre et rendre ton travail` placé avant l'étape 1 : format, nom du fichier, numéro des questions, réponses avec ses propres mots. Des apports courts et autosuffisants (`::: contexte`, `::: doc`, `::: retenir`), car personne n'est là pour expliquer. Les questions utilisent `::: reponse 0`, puisque l'élève répond sur une feuille ou dans un fichier.
 - **Notes à distance** : ne noter que ce qui ne se copie pas, c'est-à-dire une production personnelle (sujet choisi par l'élève, parcours propre à chacun) évaluée sur une grille, avec un coefficient réduit. Les connaissances s'évaluent sur table, au retour en classe.
 - Pas de Capytale (indisponible dans l'académie de Lille) : utiliser des outils sans compte, comme l'éditeur web `sources/autonomie/fichiers/editeur_web.html`.
 
