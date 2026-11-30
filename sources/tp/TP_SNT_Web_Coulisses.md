@@ -59,16 +59,16 @@ Que se passe-t-il réellement entre votre navigateur et les serveurs quand une p
 
 Ouvrez la page `https://fr.wikipedia.org/wiki/World_Wide_Web`, puis son **code source** (Ctrl + U). Cherchez dans le code avec **Ctrl + F**.
 
-::: question 1 [2 pt]
+::: question 1 [4 pt]
 **a)** Recopiez le texte placé entre les balises `<title>` et `</title>`. Où ce texte apparaît-il dans le navigateur ?
 
 **b)** Trouvez une balise `<a href="…">` de votre choix : recopiez l'adresse indiquée après `href=` et le texte du lien. À quoi sert cette balise ?
 :::
 
 ::: reponse 4
-a) « World Wide Web — Wikipédia » (le tiret peut varier) : c'est le **titre de l'onglet** du navigateur. (1 pt)
+a) « World Wide Web — Wikipédia » (le tiret peut varier) : c'est le **titre de l'onglet** du navigateur. (2 pt : texte 1 pt, onglet 1 pt)
 
-b) Une adresse et un texte de lien cohérents ; la balise `<a>` crée un **lien hypertexte** vers l'adresse indiquée dans `href`. (1 pt)
+b) Une adresse et un texte de lien cohérents (1 pt) ; la balise `<a>` crée un **lien hypertexte** vers l'adresse indiquée dans `href` (1 pt).
 :::
 
 ### Étape 2 — Modifier la page… chez soi seulement (12 min)
@@ -78,47 +78,47 @@ Sur la même page, ouvrez les outils (**F12**), onglet **Éléments** (Firefox :
 1. **Double-cliquez sur le texte** du titre dans le code et remplacez-le par votre prénom, puis Entrée.
 2. Dans le panneau **Styles** (Firefox : **Règles**), sur la règle de ce titre, ajoutez la propriété `color: red;`.
 
-::: question 2 [2 pt]
+::: question 2 [4 pt]
 Quelle balise contient le grand titre ? Qu'avez-vous modifié en HTML, et qu'avez-vous modifié en CSS ?
 
 ☐ Validé par le professeur sur l'écran : le titre affiche votre prénom, en rouge.
 :::
 
 ::: reponse 4
-Balise `<h1>` (ou `<span>` dans un `<h1>`) ; en HTML, le **contenu** (le texte du titre) ; en CSS, le **style** (la couleur). (1 pt) Validé à l'écran (1 pt).
+Balise `<h1>` (ou `<span>` dans un `<h1>`) ; en HTML, le **contenu** (le texte du titre) ; en CSS, le **style** (la couleur). (2 pt : balise 1 pt, HTML et CSS 1 pt) Validé à l'écran (2 pt : prénom 1 pt, rouge 1 pt).
 :::
 
-::: question 3 [2 pt]
+::: question 3 [4 pt]
 Rechargez la page (**F5**). Que devient votre modification ? **Expliquer** pourquoi, avec les mots **client** et **serveur**. Avez-vous « piraté » Wikipédia ?
 :::
 
 ::: reponse 4
-La modification **disparaît** : on n'a modifié que la copie de la page affichée par **notre navigateur** (le client). Au rechargement, le **serveur** renvoie la page d'origine, qui n'a jamais changé. (1,5 pt) Ce n'est donc pas du piratage : seul notre écran a été modifié. (0,5 pt)
+La modification **disparaît** (1 pt) : on n'a modifié que la copie de la page affichée par **notre navigateur** (le client). Au rechargement, le **serveur** renvoie la page d'origine, qui n'a jamais changé. (2 pt : client 1 pt, serveur 1 pt) Ce n'est donc pas du piratage : seul notre écran a été modifié. (1 pt)
 :::
 
 ### Étape 3 — Observer les requêtes HTTP (13 min)
 
 Gardez les outils ouverts, onglet **Réseau**. Rechargez la page Wikipédia (**F5**).
 
-::: question 4 [2 pt]
+::: question 4 [4 pt]
 Cliquez sur la **première** ligne de la liste (le document `World_Wide_Web`). Relevez : la **méthode** de la requête, le **code d'état** de la réponse et le **nom de domaine** du serveur. Combien de requêtes en tout la page a-t-elle déclenchées (nombre affiché en bas du panneau) ? Pourquoi autant ?
 :::
 
 ::: reponse 4
-Méthode `GET`, code `200` (OK), domaine `fr.wikipedia.org` (1 pt). Plusieurs dizaines de requêtes (le nombre varie) : chaque **image**, chaque feuille **CSS**, chaque programme **JavaScript** est demandé séparément au serveur (1 pt).
+Méthode `GET`, code `200` (OK), domaine `fr.wikipedia.org` (1 pt chacun, 3 pt). Plusieurs dizaines de requêtes (le nombre varie) : chaque **image**, chaque feuille **CSS**, chaque programme **JavaScript** est demandé séparément au serveur (1 pt : nombre relevé 0,5 pt, explication 0,5 pt).
 :::
 
-::: question 5 [3 pt]
+::: question 5 [4 pt]
 Ouvrez un moteur de recherche (onglet Réseau toujours ouvert) et faites une recherche **de votre choix**. Recopiez l'**URL** de la page de résultats. **Repérez** le ou les **paramètres** envoyés au serveur : lequel contient votre recherche ?
 :::
 
 ::: reponse 4
-URL propre à chaque élève, par exemple `https://duckduckgo.com/?q=recette+crepes&ia=web` (1 pt). Paramètres après le `?`, sous la forme `nom=valeur`, séparés par `&` (1 pt) ; la recherche est dans le paramètre `q` (pour Google, Bing, DuckDuckGo, Qwant) (1 pt). Accepter tout paramètre juste.
+URL propre à chaque élève, par exemple `https://duckduckgo.com/?q=recette+crepes&ia=web` (1 pt). Paramètres après le `?`, sous la forme `nom=valeur`, séparés par `&` (1,5 pt) ; la recherche est dans le paramètre `q` (pour Google, Bing, DuckDuckGo, Qwant) (1,5 pt). Accepter tout paramètre juste.
 :::
 
 ### Étape 4 — L'adresse et le cadenas (8 min)
 
-::: question 6 [3 pt]
+::: question 6 [0 pt]
 **a)** Décomposez l'URL de la question 5 : protocole, nom de domaine, chemin, paramètres.
 
 **b)** Cliquez sur le **cadenas** (ou l'icône de réglages) à gauche de l'adresse, puis sur « La connexion est sécurisée » et sur les informations du **certificat**. Par quel organisme le certificat a-t-il été **émis** ? Que garantit le cadenas, et que ne garantit-il pas ?
@@ -134,7 +134,7 @@ b) Un organisme de certification (par exemple Let's Encrypt, DigiCert, Google Tr
 
 Ouvrez le site d'un **journal**, d'une **boutique** ou d'un **club** de votre choix. Si une bannière de cookies apparaît, notez les choix proposés, puis cliquez sur **« Refuser »** ou **« Continuer sans accepter »** si le bouton existe. Ouvrez ensuite les outils, onglet **Application → Cookies** (Firefox : **Stockage → Cookies**).
 
-::: question 7 [3 pt]
+::: question 7 [0 pt]
 Nom du site choisi. Combien de cookies voyez-vous ? Relevez le **nom** et le **domaine** de deux d'entre eux. Certains viennent-ils d'un **autre domaine** que celui du site ? Comment appelle-t-on ces cookies, et à quoi servent-ils ?
 :::
 
@@ -142,7 +142,7 @@ Nom du site choisi. Combien de cookies voyez-vous ? Relevez le **nom** et le **d
 Réponse propre à chaque élève : nom du site et nombre de cookies (1 pt) ; deux cookies relevés avec leur domaine (1 pt). Les cookies d'un autre domaine sont des **cookies tiers**, souvent déposés par des régies publicitaires ou de mesure d'audience pour **suivre** la navigation d'un site à l'autre (1 pt). S'il n'y en a pas (refus de la bannière), l'élève doit le dire et expliquer que c'est l'effet du refus.
 :::
 
-::: question 8 [2 pt]
+::: question 8 [0 pt]
 Dans les **paramètres** du navigateur (menu ⋮ ou ☰ → Paramètres → **Confidentialité et sécurité**), trouvez le réglage qui **bloque les cookies tiers**. Écrivez le chemin suivi, puis expliquez pourquoi ce réglage protège votre vie privée.
 :::
 
@@ -152,7 +152,7 @@ Chemin cohérent avec le navigateur (Chrome : Paramètres → Confidentialité e
 
 ### Étape 6 — Bilan (2 min)
 
-::: question 9 [1 pt]
+::: question 9 [0 pt]
 En une phrase : pendant ce TP, qu'a fait le **serveur**, et qu'a fait votre **navigateur** ?
 :::
 
@@ -174,9 +174,14 @@ Le serveur a **envoyé** la page (code HTML, CSS, images) et des cookies, en ré
 
 | Compétence | Questions | Critères | Points |
 | :--- | :--- | :--- | :---: |
-| **WEB.4** — Étudier et modifier une page HTML | Q1, Q2 | Balises repérées, contenu et style modifiés (validé à l'écran) | 4 |
-| **WEB.7** — Client et serveur | Q3, Q9 | Modification locale expliquée, rôles du client et du serveur | 3 |
-| **WEB.6** — Requête HTTP | Q4, Q5 | Méthode, code et domaine relevés ; paramètres de sa recherche identifiés | 5 |
-| **WEB.5** — URL et page sécurisée | Q6 | URL décomposée, certificat lu, portée du cadenas | 3 |
-| **WEB.9** — Cookies et réglages du navigateur | Q7, Q8 | Cookies observés sur un site choisi, cookies tiers expliqués, réglage trouvé | 5 |
+::: prof
+**Barème refait après la séance** : les élèves ne sont pas allés plus loin que la question 5. Le TP est noté sur les **questions 1 à 5 seulement**, 4 pt chacune ; les questions 6 à 9 ne sont pas notées (0 pt), on les reprend en cours.
+:::
+
+| Compétence | Questions | Critères | Points |
+| :--- | :--- | :--- | :---: |
+| **WEB.4** — Étudier et modifier une page HTML | Q1, Q2 | Balises repérées, contenu et style modifiés (validé à l'écran) | 8 |
+| **WEB.7** — Client et serveur | Q3 | Modification locale expliquée, rôles du client et du serveur | 4 |
+| **WEB.6** — Requête HTTP | Q4, Q5 | Méthode, code et domaine relevés ; paramètres de sa recherche identifiés | 8 |
+| WEB.5, WEB.9 — URL, cadenas, cookies | Q6 à Q9 | Non noté | 0 |
 | **Total** | | | **20** |

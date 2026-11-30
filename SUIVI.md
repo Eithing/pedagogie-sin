@@ -2,6 +2,12 @@
 
 Ce fichier remplace la mémoire de conversation entre les postes (PC fixe, portable du lycée). Claude le lit au démarrage (voir `CLAUDE.md`) et le met à jour en fin de session : décisions prises, travail fait, questions en attente.
 
+## 30 novembre 2026 : barème du TP « coulisses » (2nde) refait
+
+- **Bilan de l'enseignant** : les élèves ne sont pas allés plus loin que la question 5 de `TP_SNT_Web_Coulisses`.
+- Barème refait sur les **questions 1 à 5 seulement**, 4 pt chacune (= 20), avec le détail des points dans chaque réponse. Les questions 6 à 9 (URL et cadenas, cookies, réglages, bilan) restent sur la fiche mais à 0 pt, non notées. Grille : WEB.4 8 pt, WEB.7 4 pt, WEB.6 8 pt. PDF prof régénéré.
+- **À voir** : WEB.5 et WEB.9 (cadenas, cookies tiers) n'ont pas été pratiqués en TP ; ils restent à l'interrogation du 4 décembre, à revoir avec la fiche de révision.
+
 ## 29 novembre 2026 (suite) : la semaine du 1er décembre, hors interrogation de 2nde
 
 - **Bilan de l'enseignant (27 novembre)** :
