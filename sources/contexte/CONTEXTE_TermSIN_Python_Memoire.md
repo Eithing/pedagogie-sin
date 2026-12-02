@@ -1,48 +1,48 @@
 ---
-titre: "Amener la séance : Écho, le jeu de mémoire (D2, bloc de 3 h)"
+titre: "Amener la séance : fin des réflexes, puis Écho, le jeu de mémoire (D2, bloc de 3 h)"
 niveau: Term STI2D SIN
 sequence: T2
 court: Jeu de memoire
 type: contexte
 competences: [CO5.8-SIN2, 2.4.3b, 4.3.5a, 4.3.5b, 4.3.5c]
-accroche: "TSTI2D2, vendredi 4 décembre, bloc de 3 h. Pas d'heure de cours : 15 minutes au tableau sur les listes, puis le TP noté. À lire avant : le démarrage « Écho humain », le plan de bataille pour les 3 heures, et de quoi raconter."
+accroche: "TSTI2D2, vendredi 4 décembre, bloc de 3 h : une heure pour finir le jeu des réflexes, puis 10 minutes au tableau sur les listes et Écho en 2 h. À lire avant : le plan de bataille pour les 3 heures, le démarrage « Écho humain », et de quoi raconter."
 ---
 
 ::: info En une phrase, pour les élèves
 « La semaine dernière, votre jeu mesurait un temps. Aujourd'hui, il doit se souvenir d'une suite qui s'allonge à chaque manche : pour ça, il faut un nouvel outil, la liste. Et le record de la classe sera au tableau. »
 :::
 
-### Le démarrage au tableau : l'« Écho humain » (15 minutes)
+### Le démarrage au tableau : l'« Écho humain » (10 minutes, au début de la 2e heure)
 
 Pas d'heure de cours cette fois : un démarrage court, **debout, sans écran**, qui donne le seul outil nouveau du TP, la liste.
 
-1. **Le jeu (5 min).** Quatre volontaires reçoivent chacun une couleur (vert 0, rouge 1, bleu 2, jaune 3) et se mettent devant le tableau. Je montre du doigt une couleur : la classe la répète en chœur. Puis deux, puis trois, puis quatre. À cinq ou six, ça se trompe : rires garantis.
-2. **La liste (4 min).** « Comment le programme se souvient-il ? » J'écris au tableau, manche après manche :
+1. **Le jeu (3 min).** Quatre volontaires reçoivent chacun une couleur (vert 0, rouge 1, bleu 2, jaune 3) et se mettent devant le tableau. Je montre du doigt une couleur : la classe la répète en chœur. Puis deux, puis trois, puis quatre. À cinq ou six, ça se trompe : rires garantis.
+2. **La liste (3 min).** « Comment le programme se souvient-il ? » J'écris au tableau, manche après manche :
 
    `sequence = []` → `[2]` → `[2, 0]` → `[2, 0, 1]`
 
    « À chaque manche, on **colle** une couleur **au bout** : c'est `sequence.append(...)`. Les cases sont numérotées à partir de **0** : `sequence[0]` vaut 2. »
-3. **La boucle `for` (4 min).** « Pour rejouer la suite, on ne sait pas d'avance combien elle a de couleurs. » J'écris :
+3. **La boucle `for` (3 min).** « Pour rejouer la suite, on ne sait pas d'avance combien elle a de couleurs. » J'écris :
 
    `for couleur in sequence:` / `    allumer(couleur, 600)`
 
    et je fais « exécuter » la boucle par la classe : à chaque tour, `couleur` prend la valeur suivante, et un volontaire lève son bras.
-4. **Le défi (2 min).** « Le jeu est à moitié écrit. Vous avez 2 h 30 pour le finir. Le meilleur score de la classe gagne la finale, à la fin, sur le vidéoprojecteur. »
+4. **Le défi (1 min).** « Le jeu est à moitié écrit. Vous avez 1 h 30 pour le finir. Le meilleur score de la classe gagne la finale, à la fin, sur le vidéoprojecteur. »
 
 ### Le plan de bataille pour les 3 heures
 
 | Moment | Ce que je fais |
 | :--- | :--- |
-| **0 h 00 à 0 h 15 : l'Écho humain** | Debout, écrans éteints (ci-dessus). |
-| **0 h 15 à 0 h 30 : mission 0, tous ensemble** | Geste par geste, **mains levées** à chaque étape (« Main levée quand vous voyez les quatre LED »). Personne ne part devant. Je fais une partie au vidéoprojecteur. |
-| **0 h 30 à 1 h 25 : missions 1 à 3** | Un binôme par poste, une fiche chacun. Chaque mission **se valide à l'écran** : je coche la fiche et ma liste. Je ne reste jamais plus d'une minute à un poste. |
-| **Pause** | Pendant la pause, je note au tableau, pour chaque binôme, un trait par mission validée. |
-| **1 h 30 à 2 h 50 : missions 4 à 6** | La mission 4 est la plus dure : je passe d'abord chez ceux qui n'ont pas commencé, avec la carte indice 3. Dès qu'un binôme a fini la mission 4, il écrit son meilleur score au tableau des records. |
+| **0 h 00 à 0 h 05 : on reprend** | Je rends à chacun sa fiche des réflexes du 27 (notée sur 20). Ceux qui ont perdu leur programme, ou qui ne sont pas allés au bout de la mission 4, chargent `jeu_reflexes_reprise_mission5.py` (missions 2 à 4 faites). |
+| **0 h 05 à 0 h 55 : réflexes, missions 5 et 6** | Chaque mission se valide à l'écran. Ceux qui ont fini avant prennent la fiche Écho et commencent seuls la mission 0 (le tableau DR1 suffit). |
+| **0 h 55 à 1 h 05 : pause, puis l'Écho humain** | Fiches des réflexes ramassées. Debout, écrans éteints (ci-dessus). |
+| **1 h 05 à 1 h 20 : Écho, mission 0, tous ensemble** | Geste par geste, **mains levées** à chaque étape (« Main levée quand vous voyez les quatre LED »). Ceux qui sont déjà plus loin continuent. |
+| **1 h 20 à 2 h 50 : missions 1 à 4** | Un binôme par poste, une fiche chacun. Chaque mission **se valide à l'écran** : je coche la fiche et ma liste. La mission 4 est la plus dure : je passe d'abord chez ceux qui n'ont pas commencé, avec la carte indice 3. Dès qu'un binôme a fini la mission 4, il écrit son meilleur score au tableau des records. |
 | **2 h 50 à 3 h 00 : la finale** | Les trois meilleurs scores rejouent sur le poste projeté, la classe compte les manches à voix haute. Puis ramassage des fiches **à la porte**. |
 
 **Pour les relancer sans menacer** (ils travaillent quand on passe, mais il faut passer souvent) : toutes les 10 minutes, à chaque poste, la même question : « Tu en es à quelle mission ? Montre-moi. » Les traits au tableau font le reste.
 
-**Pour les rapides** : la mission 6 (amélioration personnelle, notée sur grille), puis les défis ★ de la fin de la fiche (deux joueurs, binaire, suite à l'envers), non notés mais affichés au tableau des records.
+**Pour les rapides** : les deux missions bonus (score et vitesse, puis amélioration personnelle : +1 point chacune, note plafonnée à 20), puis les défis ★ de la fin de la fiche (deux joueurs, binaire, suite à l'envers), non notés mais affichés au tableau des records.
 
 ### Anecdotes vraies, à placer au bon moment
 

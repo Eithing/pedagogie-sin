@@ -4,11 +4,11 @@ niveau: Term STI2D SIN
 sequence: T2
 court: Jeu de memoire
 pronote:
-  pour: "TSTI2D2 (vendredi 4 décembre, bloc de 3 h)"
+  pour: "TSTI2D2 (vendredi 4 décembre, 2 h, après l'heure de fin du jeu des réflexes)"
   titre: "T2 Traiter l'information par programme — TP : Écho, programmer un jeu de mémoire sur ESP32 (listes et boucles for, Wokwi)"
-  description: "T2, sur Wokwi en MicroPython, suite du jeu des réflexes : un jeu de mémoire à quatre couleurs (LED, boutons, buzzer), complété mission par mission : listes, append, boucle for, vérification de la réponse, score, vitesse, amélioration personnelle. Noté /20."
+  description: "T2, sur Wokwi en MicroPython, suite du jeu des réflexes : un jeu de mémoire à quatre couleurs (LED, boutons, buzzer), complété mission par mission : listes, append, boucle for, vérification de la réponse ; score, vitesse et amélioration personnelle en bonus. Noté /20."
 type: tp
-duree: 3 h 00 min
+duree: 2 h 00 min
 bareme: 20
 illustration: img/jeu/echo.svg
 accroche: "Quatre couleurs, quatre notes. Le jeu joue une suite, vous la répétez ; à chaque manche, une couleur de plus. Jusqu'où irez-vous ? Pour le savoir, il faut d'abord finir le programme."
@@ -18,11 +18,11 @@ fichiers: [fichiers/jeu_memoire/diagram_jeu_memoire.json, fichiers/jeu_memoire/j
 ---
 
 ::: prof
-**Mise en œuvre (TSTI2D2, vendredi 4 décembre, bloc de 3 h)** : dans la continuité du jeu des réflexes (27 novembre), **sans heure de cours** avant : un démarrage de **15 minutes au tableau** sur les listes (l'« Écho humain », voir la fiche contexte), puis le TP. En binôme sur un poste, **une fiche chacun** (notée). Chaque mission se **valide à l'écran** : vous cochez la fiche et votre liste.
+**Mise en œuvre (TSTI2D2, vendredi 4 décembre, 2 h)** : la **1re heure** du bloc sert à finir le jeu des réflexes (missions 5 et 6). Puis, **2 heures** pour Écho, ramené à 5 missions notées (le 2 décembre, à la demande de l'enseignant : un TP plus léger) : un démarrage de **10 minutes au tableau** sur les listes (l'« Écho humain », voir la fiche contexte), puis le TP. Les binômes qui ont fini les réflexes avant l'heure commencent Écho tout de suite, sans attendre le démarrage au tableau : la mission 0 et le tableau DR1 suffisent. En binôme sur un poste, **une fiche chacun** (notée). Chaque mission se **valide à l'écran** : vous cochez la fiche et votre liste.
 
 **Nouveau par rapport aux réflexes** : la **liste** (une boîte à cases numérotées à partir de 0), `append`, `len`, et la boucle **`for`** (« pour chaque couleur de la liste »). Le reste est connu : variables, `if / elif / else`, `while`, hasard.
 
-**Pour les relancer** : le **tableau des records** au tableau. Dès qu'un binôme a fini la mission 4, il vient écrire son meilleur score. La finale (10 dernières minutes) se joue entre les trois meilleurs scores, sur le poste projeté. **Pour les rapides** : la mission 6 (amélioration personnelle, grille) et les défis ★ de la fin.
+**Pour les relancer** : le **tableau des records** au tableau. Dès qu'un binôme a fini la mission 4, il vient écrire son meilleur score (la longueur de la suite réussie). La finale (10 dernières minutes) se joue entre les trois meilleurs scores, sur le poste projeté. **Pour les rapides** : deux **missions bonus** (score et vitesse, puis amélioration personnelle) : **+1 point chacune**, la note ne dépasse pas 20 ; on peut avoir 20 sans elles. Puis les défis ★, non notés, pour le tableau des records.
 
 **Cartes indices** (à donner à l'oral, sans pénalité) :
 
@@ -69,7 +69,7 @@ Comment un programme peut-il retenir une suite de couleurs qui s'allonge, la rej
 
 ## 2. Activité / Travail Demandé
 
-### Mission 0 — Lancer le jeu (15 min)
+### Mission 0 — Lancer le jeu (10 min)
 
 ::: info Démarrer, tous ensemble
 1. Barre d'adresse : `wokwi.com/projects/new/micropython-esp32`. Pas de compte.
@@ -88,7 +88,7 @@ Jouez une partie. **a)** Quelle couleur le jeu montre-t-il à chaque manche ? **
 a) Toujours le vert, une seule couleur (la case 0 de `[0, 1, 2]`) ; b) rien : le jeu ne vérifie pas, il affiche juste le bouton appuyé ; c) 3 manches, puis game over quoi qu'on fasse (0,5 pt chacune, 0,5 pt pour la validation).
 :::
 
-### Mission 1 — Lire le code (15 min)
+### Mission 1 — Lire le code (10 min)
 
 ::: question 2 [3 pt]
 Répondez en citant les lignes du programme.
@@ -106,7 +106,7 @@ a) `"ROUGE"` ; 523 (Hz) (1 pt). b) Broche 21, la LED bleue : `leds[2]` est la 3e
 
 ### Mission 2 — La séquence grandit (20 min)
 
-::: question 3 [3 pt]
+::: question 3 [4 pt]
 **a)** Remplacez `sequence = [0, 1, 2]` par une liste **vide**. **b)** À la place de `# TODO mission 2`, ajoutez au bout de la liste une couleur tirée au hasard, puis affichez la liste avec `print(sequence)`. **c)** Lancez : recopiez la liste affichée aux manches 1, 2 et 3.
 
 ☐ Validé par le professeur sur l'écran : la liste s'allonge d'une couleur à chaque manche.
@@ -119,12 +119,12 @@ sequence = []
     sequence.append(random.randint(0, 3))
     print(sequence)
 ```
-Liste vide (0,5 pt) ; `append` et `randint(0, 3)` (1,5 pt) ; c) trois listes de 1, 2 puis 3 couleurs, chacune commençant comme la précédente, par exemple `[2]`, `[2, 0]`, `[2, 0, 3]` (0,5 pt) ; validé à l'écran (0,5 pt).
+Liste vide (1 pt) ; `append` et `randint(0, 3)` (2 pt) ; c) trois listes de 1, 2 puis 3 couleurs, chacune commençant comme la précédente, par exemple `[2]`, `[2, 0]`, `[2, 0, 3]` (0,5 pt) ; validé à l'écran (0,5 pt).
 :::
 
 ### Mission 3 — Montrer toute la séquence (25 min)
 
-::: question 4 [4 pt]
+::: question 4 [5 pt]
 Pour l'instant, le jeu ne montre que `sequence[0]`. Remplacez la ligne `allumer(sequence[0], VITESSE)` par une **boucle `for`** qui allume **chaque** couleur de la séquence, dans l'ordre. **Recopiez** vos lignes, puis **expliquez** pourquoi on ne peut pas écrire une ligne `allumer` par couleur.
 
 ☐ Validé par le professeur sur l'écran : à la manche 3, trois couleurs s'allument l'une après l'autre.
@@ -135,12 +135,12 @@ Pour l'instant, le jeu ne montre que `sequence[0]`. Remplacez la ligne `allumer(
     for couleur in sequence:
         allumer(couleur, VITESSE)
 ```
-Boucle `for` juste, deux-points et décalage (2 pt). On ne sait pas à l'avance combien de couleurs aura la séquence : elle grandit à chaque manche ; la boucle s'adapte toute seule à la longueur de la liste (1 pt). Validé à l'écran (1 pt).
+Boucle `for` juste, deux-points et décalage (2 pt). On ne sait pas à l'avance combien de couleurs aura la séquence : elle grandit à chaque manche ; la boucle s'adapte toute seule à la longueur de la liste (1 pt). Validé à l'écran (2 pt).
 :::
 
 ### Mission 4 — Vérifier le joueur (35 min)
 
-::: question 5 [4 pt]
+::: question 5 [6 pt]
 Remplacez les lignes de `# TODO mission 4` (la lecture d'un seul appui, et les deux lignes `if manche > 3` à supprimer). Pour **chaque** couleur de la séquence : on lit l'appui du joueur ; s'il est **différent** de la couleur attendue, on affiche `Rate ! Il fallait` et le nom de la bonne couleur, on appelle `perdu()`, on met `en_jeu = False` et on sort de la boucle avec `break`. **Recopiez** vos lignes.
 
 ☐ Validé par le professeur sur l'écran : une erreur déclenche le game over ; une suite juste passe à la manche suivante.
@@ -156,18 +156,32 @@ Remplacez les lignes de `# TODO mission 4` (la lecture d'un seul appui, et les d
             en_jeu = False
             break
 ```
-Boucle `for` sur la séquence (1 pt) ; comparaison avec `!=` et message avec `NOMS[couleur]` (1 pt) ; `en_jeu = False` et `break` (1 pt) ; validé à l'écran (1 pt). Accepter un drapeau ou un `while` équivalent s'il fonctionne.
+Boucle `for` sur la séquence (1,5 pt) ; comparaison avec `!=` et message avec `NOMS[couleur]` (1,5 pt) ; `en_jeu = False` et `break` (1,5 pt) ; validé à l'écran (1,5 pt). Accepter un drapeau ou un `while` équivalent s'il fonctionne.
 :::
 
-### Mission 5 — Score et vitesse (20 min)
+### ★ Missions bonus : seulement si la mission 4 est validée
 
-::: question 6 [2 pt]
-**a)** Après `=== GAME OVER ===`, affichez le **score** : le nombre de couleurs de la plus longue suite réussie (pensez à `len`). Puis un commentaire : 8 et plus, `Memoire d'elephant !` ; 4 et plus, `Pas mal !` ; sinon `Poisson rouge...`. **b)** Le jeu doit **accélérer** : à chaque manche réussie, la durée d'allumage diminue de 50 ms, sans descendre sous 200 ms. Recopiez vos lignes.
+::: info Le bonus
+Chaque mission bonus validée à l'écran rapporte **+1 point**. La fiche est sur 20 **sans** elles, et la note ne dépasse pas 20.
+:::
+
+**★ Bonus 1 — Score et vitesse.** **a)** Après `=== GAME OVER ===`, affichez le **score** : le nombre de couleurs de la plus longue suite réussie (pensez à `len`). Puis un commentaire : 8 et plus, `Memoire d'elephant !` ; 4 et plus, `Pas mal !` ; sinon `Poisson rouge...`. **b)** Le jeu doit **accélérer** : à chaque manche réussie, la durée d'allumage diminue de 50 ms, sans descendre sous 200 ms. Recopiez vos lignes.
 
 ☐ Validé par le professeur sur l'écran.
+
+::: zone 7
 :::
 
-::: reponse 8
+**★ Bonus 2 — Votre amélioration.** Améliorez le jeu à votre idée, par exemple : un **meilleur score** gardé sur plusieurs parties ; un **mode difficile** (choisi au départ avec un bouton) où la suite est entièrement nouvelle à chaque manche ; une **mélodie de victoire** tous les 5 niveaux ; un **chronomètre** : perdu si le joueur met plus de 3 secondes à appuyer. **Décrivez** votre amélioration en une phrase et **recopiez** les lignes ajoutées.
+
+☐ Validé par le professeur sur l'écran.
+
+::: zone 5
+:::
+
+::: prof Corrigé des bonus
+**Bonus 1** (+1 si les deux parties marchent à l'écran, +0,5 pour une seule) :
+
 ```python
 score = len(sequence) - 1
 print("Score :", score)
@@ -178,19 +192,9 @@ elif score >= 4:
 else:
     print("Poisson rouge...")
 ```
-Score avec `len(sequence) - 1` (la dernière couleur n'a pas été réussie) et commentaires dans le bon ordre (1 pt). b) Une variable `vitesse = VITESSE` avant la boucle, `allumer(couleur, vitesse)`, et après une manche réussie `vitesse = max(200, vitesse - 50)` ou un `if vitesse > 200:` (1 pt).
-:::
+Score avec `len(sequence) - 1` : la dernière couleur n'a pas été réussie. b) Une variable `vitesse = VITESSE` avant la boucle, `allumer(couleur, vitesse)`, et après une manche réussie `vitesse = max(200, vitesse - 50)` ou un `if vitesse > 200:`.
 
-### Mission 6 — Votre amélioration (20 min)
-
-::: question 7 [2 pt]
-Améliorez le jeu à votre idée, par exemple : un **meilleur score** gardé sur plusieurs parties ; un **mode difficile** (choisi au départ avec un bouton) où la suite est entièrement nouvelle à chaque manche ; une **mélodie de victoire** tous les 5 niveaux ; un **chronomètre** : perdu si le joueur met plus de 3 secondes à appuyer. **Décrivez** votre amélioration en une phrase et **recopiez** les lignes ajoutées.
-
-☐ Validé par le professeur sur l'écran.
-:::
-
-::: reponse 4
-Grille : idée décrite clairement (0,5 pt) ; code juste, lisible et commenté (1 pt) ; amélioration qui fonctionne à l'écran (0,5 pt).
+**Bonus 2** (+1) : une idée décrite clairement et qui fonctionne à l'écran.
 :::
 
 ::: info ★ Défis pour ceux qui ont tout fini (non notés, mais au tableau des records)
@@ -259,15 +263,14 @@ else:
 | :--- | :---: | :---: |
 | 0. Lancer le jeu | Q1 | 2 |
 | 1. Lire le code | Q2 | 3 |
-| 2. La séquence grandit | Q3 | 3 |
-| 3. Montrer la séquence | Q4 | 4 |
-| 4. Vérifier le joueur | Q5 | 4 |
-| 5. Score et vitesse | Q6 | 2 |
-| 6. Votre amélioration | Q7 | 2 |
+| 2. La séquence grandit | Q3 | 4 |
+| 3. Montrer la séquence | Q4 | 5 |
+| 4. Vérifier le joueur | Q5 | 6 |
 | **Total** | | **20** |
+| ★ Bonus 1 et 2 | | +1 chacun, note plafonnée à 20 |
 
 | Critère | Non acquis | En cours | Acquis | Maîtrisé |
 | :--- | :--- | :--- | :--- | :--- |
-| Utiliser une liste | confond l'indice et la valeur | lit une case, sans `append` ni `len` | crée, remplit et parcourt une liste | choisit la liste pour un besoin nouveau (mission 6) |
+| Utiliser une liste | confond l'indice et la valeur | lit une case, sans `append` ni `len` | crée, remplit et parcourt une liste | choisit la liste pour un besoin nouveau (bonus 2) |
 | Écrire une boucle `for` | erreurs de syntaxe bloquantes | boucle juste mais mal placée | boucle juste, au bon endroit | combine `for`, `if` et `break` sans aide |
 | Mettre au point | n'a pas lancé le programme | lance sans lire les messages | corrige grâce au message ou au `print(sequence)` | teste les cas limites (erreur au premier appui, longue suite) |

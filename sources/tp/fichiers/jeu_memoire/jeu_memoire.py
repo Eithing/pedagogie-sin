@@ -80,4 +80,4 @@ while en_jeu:
         en_jeu = False
 
 print("=== GAME OVER ===")
-# TODO mission 5 : afficher le score et un commentaire
+# TODO bonus 1 : afficher le score et un commentaire

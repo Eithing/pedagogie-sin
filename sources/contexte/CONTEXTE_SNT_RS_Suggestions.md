@@ -23,7 +23,7 @@ accroche: "2nde, TP en demi-groupe : groupe 1 le vendredi 4 décembre à 8 h, gr
 | **30 à 50 min : missions** | Chaque question validée **à l'écran**. La question 6 est la plus longue : je la montre au tableau si plus de la moitié bloque. |
 | **50 à 55 min : bilan** | Question 7 à l'oral avec toute la classe, puis lecture de la trace écrite. Fiches ramassées à la porte. |
 
-**Le 4 décembre (groupe 1)** : l'interrogation Web est à 9 h. Ne pas en parler pendant le TP : c'est un autre thème, et ce TP n'a rien à réviser. Les laisser sortir à l'heure.
+**Le 4 décembre (groupe 1)** : la révision du Web est à 9 h (l'interrogation passe au 11). Ne pas en parler pendant le TP : c'est un autre thème. Les laisser sortir à l'heure.
 
 ### La présentation au tableau (4 minutes)
 

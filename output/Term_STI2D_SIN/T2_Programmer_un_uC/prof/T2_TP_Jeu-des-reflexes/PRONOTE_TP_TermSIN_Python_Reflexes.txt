@@ -4,3 +4,10 @@ T2 Traiter l'information par programme — TP : le jeu des réflexes, programmer
 
 Description :
 T2, sur Wokwi en MicroPython : un jeu de réflexes (LED au hasard, bouton, temps de réaction) complété mission par mission : réglages, commentaires avec if / elif / else, anti-triche, meilleur temps et moyenne, amélioration personnelle. Noté /20.
+
+=== TSTI2D2 (vendredi 4 décembre, 1re heure du bloc de 3 h) ===
+Titre de la séance :
+T2 Traiter l'information par programme — TP : le jeu des réflexes, fin (missions 5 et 6)
+
+Description :
+T2, sur Wokwi : fin du jeu des réflexes commencé le 27 novembre (meilleur temps et moyenne, amélioration personnelle), avec un programme de reprise à la mission 5 pour ceux qui l'ont perdu. Noté /20 (même fiche).

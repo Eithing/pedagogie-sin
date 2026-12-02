@@ -21,7 +21,7 @@ fichiers: [fichiers/reseau_amis/reseau_amis_classe.py]
 ---
 
 ::: prof
-**Mise en œuvre** : premier TP du thème « Réseaux sociaux », en demi-groupe, **noté /20**. Le 1er groupe le vendredi 4 décembre à 8 h (juste avant l'interrogation Web de 9 h : ne pas en parler, c'est un autre thème), le 2e groupe le vendredi 11 décembre. Même sujet pour les deux groupes ; il ne demande **aucun cours préalable**.
+**Mise en œuvre** : premier TP du thème « Réseaux sociaux », en demi-groupe, **noté /20**. Le 1er groupe le vendredi 4 décembre à 8 h (juste avant la séance de révision du Web de 9 h ; l'interrogation Web est le 11 décembre), le 2e groupe le vendredi 11 décembre. Même sujet pour les deux groupes ; il ne demande **aucun cours préalable**.
 
 **Déroulé** : partie A sur la fiche, **écrans éteints** (20 min) ; partie B sur Basthon (30 min) ; bilan (5 min). Les cases « validé par le professeur » se donnent sur l'écran de l'élève.
 

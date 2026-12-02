@@ -5,8 +5,8 @@ sequence: S2
 court: Revision Web essentiel
 rangement: Eval/2nde
 pronote:
-  titre: "S2 Le Web — Fiche de révision : l'essentiel pour l'interrogation du 4 décembre"
-  description: "S2 Le Web : fiche de révision recto-verso (7 encadrés avec méthode et exemples de réponses rédigées) pour l'interrogation du vendredi 4 décembre. Non noté."
+  titre: "S2 Le Web — Fiche de révision : l'essentiel pour l'interrogation du 11 décembre"
+  description: "S2 Le Web : fiche de révision recto-verso (7 encadrés avec méthode et exemples de réponses rédigées) pour l'interrogation du vendredi 11 décembre, distribuée sur papier le 4 décembre. Non noté."
 type: revision
 competences: [WEB.2, WEB.3, WEB.4, WEB.5, WEB.6, WEB.7, WEB.8, WEB.9]
 ---

@@ -65,6 +65,8 @@ journal:
     texte: "Bilan du 20 novembre : la classe a un peu travaillé, mais seulement 9 fiches rendues sur 14 présents (1 absent). La séance du 27 novembre est réorganisée : présentation au tableau, 15 min de cours (variable, if / else), puis 30 min d'activité en trois étapes validées chacune par un visa du professeur ; fiches nominatives posées sur les tables, ramassage à la porte. Notée /20, la meilleure des deux notes compte."
   - date: 2026-11-29
     texte: "Bilan du 27 novembre : la séance « panne dans l'allée » (15 min de cours, 30 min d'activité, visas) s'est plutôt bien passée ; on garde ce format. Vendredi 4 décembre, 12 h : « le piéton dans le noir », la minuterie du lampadaire (temporisation non bloquante, mise au point par le moniteur série), fiche notée /20 avec visas. Elle clôt T2 ; T3 commence le 11 décembre."
+  - date: 2026-12-02
+    texte: "Vendredi 4 décembre, 12 h : la « panne dans l'allée » du 27 est corrigée ; la séance prévue, « le piéton dans le noir » (minuterie), est maintenue. Pour un élève beaucoup plus rapide que les autres : trois défis bonus en fin de fiche, non obligatoires (+0,5 chacun, note plafonnée à 20) : un fondu de la lampe, un premier objet en Python (classe Minuterie) et la même décision écrite en C++ sur papier."
 ---
 
 ## Organisation

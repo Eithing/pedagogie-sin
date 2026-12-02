@@ -34,7 +34,7 @@ preparation:
 
 **Contre les fiches qui « disparaissent »** (comme la semaine dernière) : fiche au nom de l'élève posée sur sa table ; visa paraphé sur la fiche **et** coché sur votre grille ; sortie à la porte, fiche dans votre main. Une fiche non rendue garde la moitié des points des étapes visées, rien d'autre.
 
-**Pour les rapides** : la question 6 (afficher le temps qui reste, la vraie « mise au point » par le moniteur série) est faite pour eux. Ceux qui n'y arrivent pas peuvent quand même avoir 17 sur 20.
+**Pour les rapides** : la question 6 (afficher le temps qui reste, la vraie « mise au point » par le moniteur série) est faite pour eux. Ceux qui n'y arrivent pas peuvent quand même avoir 17 sur 20. **Ajouté le 2 décembre pour l'élève très rapide des D1** : trois défis ★ bonus, sur la fiche seulement (jamais projetés), +0,5 chacun, note plafonnée à 20 : le fondu, un premier **objet** en Python (une classe `Minuterie`, dans le même outil que la classe) et la même décision écrite en **C++** sur papier. Corrigé dans le bloc prof qui les suit.
 
 **Programme de la solution testé dans Wokwi** : voir la fin de la fiche contexte (cliquer sur le détecteur de présence pendant la simulation, puis « Simulate motion »).
 :::
@@ -282,7 +282,7 @@ Geste par geste au début, **mains levées** quand le circuit est chargé. Montr
 
 ## Bilan
 
-::: retenir 5 min
+::: retenir 4 min
 - Pour mesurer une durée, on [[note une heure]] (`t_passage = time.time()`), puis on fait une [[soustraction]] : `maintenant - t_passage`.
 - `time.sleep()` est [[bloquant]] : la carte dort et ne voit plus rien.
 - Le chronomètre est [[non bloquant]] : la boucle continue de lire les capteurs et de décider.
@@ -291,4 +291,97 @@ Geste par geste au début, **mains levées** quand le circuit est chargé. Montr
 
 ::: dire
 Lire et commenter la trace écrite avec eux (3 min ; elle est déjà complète sur leur fiche) : « Votre lampadaire est complet : il lit la lumière, il voit les piétons, il compte le temps. C'est la fin de T2. » Puis **se placer à la porte** : chacun sort en donnant sa fiche (2 min). Cocher « Fiche rendue » sur la grille au fur et à mesure.
+:::
+
+::: slide 1 min | ★ Fini en avance ? Les bonus
+- **A.** Le fondu : la lampe descend par paliers.
+- **B.** Votre premier **objet** : une classe `Minuterie`.
+- **C.** Le même programme en **C++**, sur papier.
+
+À la fin de votre fiche. +0,5 point chacun, la note ne dépasse pas 20.
+:::
+
+::: dire
+Cette diapo ne sert qu'aux élèves qui ont fini la question 6 : la laisser affichée pendant que les autres terminent, ou la passer. Le bonus est sur leur fiche, après la trace écrite.
+:::
+
+::: tableau ★ Bonus : seulement si la question 6 est finie | papier
+Trois défis au choix, dans l'ordre que vous voulez, à écrire **au dos de la fiche**. Chacun rapporte **+0,5 point** s'il est juste ; la fiche est sur 20 sans eux, et la note ne dépasse pas 20.
+
+**★ A. Le fondu.** Au lieu de tomber d'un coup de 100 % à 30 %, la lampe descend par paliers pendant 3 secondes : 100, 77, 54, puis 30 %. Modifiez la décision (indice : un `elif` de plus, avec `DUREE + 3`).
+
+**★ B. Votre premier objet.** Un vrai programme a souvent plusieurs minuteries (lampe, porte, alarme). Plutôt que de recopier `t_passage` et le test à chaque fois, on fabrique un **objet** : une boîte qui range ses données **et** ce qu'elle sait faire. Recopiez cette classe au-dessus du `while True:`, puis utilisez-la à la place de `t_passage`. Enfin, ajoutez une méthode `reste(self, maintenant)` qui renvoie le temps restant, et servez-vous-en pour la question 6.
+
+```python
+class Minuterie:
+    def __init__(self, duree):          # fabrique une minuterie
+        self.duree = duree              # chaque objet a SA duree
+        self.t_depart = -1000           # et SON heure de depart
+
+    def declencher(self, maintenant):   # quelqu'un passe
+        self.t_depart = maintenant
+
+    def active(self, maintenant):       # True pendant duree secondes
+        return maintenant - self.t_depart < self.duree
+
+
+minuterie = Minuterie(DUREE)            # on fabrique UN objet
+```
+
+**★ C. Le même programme en C++.** Les cartes Arduino se programment souvent en C++. Les idées sont les mêmes ; l'écriture change : `;` à la fin de chaque ligne, `{ }` au lieu des deux-points et du décalage, `else if` au lieu de `elif`, et l'heure de la carte en **millisecondes** avec `millis()`. Sur papier, écrivez les lignes qui manquent :
+
+```cpp
+const int N_SEUIL = 3413;
+const unsigned long DUREE = 10000;      // 10 s, en millisecondes
+unsigned long t_passage = 0;
+
+void loop() {
+  int n = analogRead(34);
+  int presence = digitalRead(27);
+  unsigned long maintenant = millis();
+  // a completer : le ticket, puis la decision (reglerLampe(0), 100 ou 30)
+
+  delay(200);
+}
+```
+:::
+
+::: prof Corrigé des bonus (+0,5 chacun, note plafonnée à 20)
+**A. Le fondu** (MicroPython sur ESP32 : `time.time()` donne des secondes entières, d'où les paliers) :
+
+```python
+    elif maintenant - t_passage < DUREE:
+        regler_lampe(100)
+    elif maintenant - t_passage < DUREE + 3:
+        regler_lampe(100 - (maintenant - t_passage - DUREE + 1) * 70 // 3)
+    else:
+        regler_lampe(30)
+```
+Écart 10 → 77 %, 11 → 54 %, 12 → 30 %, puis le `else`. Accepter trois `elif` écrits à la main (`== DUREE`, `== DUREE + 1`…) s'ils donnent les bons paliers.
+
+**B. L'objet** : `if presence == 1: minuterie.declencher(maintenant)` et `elif minuterie.active(maintenant):`. La méthode :
+
+```python
+    def reste(self, maintenant):
+        return self.duree - (maintenant - self.t_depart)
+```
+puis `print("reste", minuterie.reste(maintenant), "s")`. À lui demander à l'oral : « Comment feriez-vous une deuxième minuterie de 60 s pour la porte ? » Réponse : `minuterie_porte = Minuterie(60)` ; le code de la classe n'est pas recopié. C'est l'idée de l'objet. (Code relu, **pas lancé dans Wokwi**.)
+
+**C. Le C++** :
+
+```cpp
+  if (presence == 1) {
+    t_passage = maintenant;
+  }
+  if (n < N_SEUIL) {
+    reglerLampe(0);
+  } else if (maintenant - t_passage < DUREE) {
+    reglerLampe(100);
+  } else {
+    reglerLampe(30);
+  }
+```
+Accolades et points-virgules justes, `else if`. Écrit sur papier, **pas compilé** : le programme complet demanderait aussi `setup()` et la fonction `reglerLampe`. S'il en veut encore, il peut le finir et le tester sur Wokwi en Arduino (`wokwi.com/projects/new/esp32`).
+
+**Pour aller plus loin, à la maison** (à lui proposer à l'oral) : les énigmes de l'Advent of Code (une par jour en décembre, adventofcode.com) ; les exercices de France-IOI, en Python puis en C++.
 :::

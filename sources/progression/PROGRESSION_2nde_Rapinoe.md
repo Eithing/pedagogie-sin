@@ -50,12 +50,12 @@ sequences:
       - "Indexer à la main quelques textes puis répondre à une requête ; comparer plusieurs moteurs de recherche"
       - "Régler cookies et confidentialité du navigateur ; visualiser les traqueurs"
     outils: [navigateur (outils de développement), éditeur web maison (fichier HTML, sans compte)]
-    evaluation: "Interrogation simple de 30 min (sujets A / B, 45 min avec tiers-temps, surtout des cases à cocher), vendredi 4 décembre (reportée du 27 novembre). Notes de TP : page web (9 octobre), moteurs de recherche (13 novembre), coulisses d'une page (20 et 27 novembre) ; fiche de synthèse notée (20 novembre)."
-    ressources: [AUTO_SNT_Web_Decouverte, AUTO_SNT_Web_PremierePage, AUTO_SNT_Web_ClicPage, AUTO_SNT_Web_MoteursRecherche, AUTO_SNT_Web_MoteursRecherche_Note, AUTO_SNT_Web_Cookies, COURS_SNT_Web_Reprise, TP_SNT_Web_PagePerso, COURS_SNT_Web_Synthese, TP_SNT_Web_Coulisses, COURS_SNT_Web_Escape, REVISION_SNT_Web, REVISION_SNT_Web_Essentiel, EVAL_SNT_Web]
+    evaluation: "Interrogation de 30 min (sujets A / B, 45 min avec tiers-temps, 2 pages de questions de compréhension), vendredi 11 décembre (reportée du 27 novembre, puis du 4 décembre). Notes de TP : page web (9 octobre), moteurs de recherche (13 novembre), coulisses d'une page (20 et 27 novembre) ; fiche de synthèse notée (20 novembre)."
+    ressources: [AUTO_SNT_Web_Decouverte, AUTO_SNT_Web_PremierePage, AUTO_SNT_Web_ClicPage, AUTO_SNT_Web_MoteursRecherche, AUTO_SNT_Web_MoteursRecherche_Note, AUTO_SNT_Web_Cookies, COURS_SNT_Web_Reprise, TP_SNT_Web_PagePerso, COURS_SNT_Web_Synthese, TP_SNT_Web_Coulisses, COURS_SNT_Web_Escape, COURS_SNT_Web_Revision, REVISION_SNT_Web, REVISION_SNT_Web_Essentiel, EVAL_SNT_Web]
     semaines: 4
     etat: en-cours
     debut: 2026-10-09
-    fin: 2026-12-04
+    fin: 2026-12-11
 
   - id: S3
     titre: Les réseaux sociaux
@@ -182,6 +182,8 @@ journal:
     texte: "L'interrogation Web du 4 décembre est refaite en version très simple, à la demande de l'enseignant : 10 questions à cocher (10 points), puis lire un code HTML, une URL, une licence et une question sur les cookies. Nouvelle fiche de révision courte (7 encadrés et un auto-test corrigé), à déposer sur l'ENT."
   - date: 2026-11-29
     texte: "Le TP de 8 h du 4 décembre ouvre le thème « Réseaux sociaux » (et non une révision du Web, qu'un seul demi-groupe aurait eue) : « Vous connaissez peut-être… », graphe d'un réseau d'amis (degré, distance, amis d'amis) puis programme Python des suggestions sur Basthon, noté /20. Le 2e groupe le fait le 11 décembre. L'interrogation Web reste à 9 h ; elle a été simplifiée et rendue plus visuelle (2 pages, questions de compréhension, peu de QCM)."
+  - date: 2026-12-02
+    texte: "Le cours du 4 décembre apparaît annulé dans Pronote (en attente de l'administration) : la fiche de révision n'a pas pu y être déposée. L'interrogation Web passe au vendredi 11 décembre, 9 h. Le 4 à 9 h : retour sur le TP « coulisses » corrigé et interrogation blanche du même format, corrigée en classe, non notée ; fiche de révision distribuée sur papier. Le TP de 8 h (réseaux sociaux, groupe 1) est maintenu. Les réseaux sociaux prennent une semaine de retard en classe entière."
 ---
 
 ## Intentions pédagogiques

@@ -2,6 +2,34 @@
 
 Ce fichier remplace la mémoire de conversation entre les postes (PC fixe, portable du lycée). Claude le lit au démarrage (voir `CLAUDE.md`) et le met à jour en fin de session : décisions prises, travail fait, questions en attente.
 
+## 2 décembre 2026 : vendredi 4 décembre réorganisé
+
+- **Ce que l'enseignant a dit** :
+  - le cours de 2nde du 4 apparaît annulé dans Pronote (l'administration doit corriger), donc la fiche de révision n'a pas pu être déposée ;
+  - D1 : la « panne dans l'allée » est corrigée ;
+  - D3 : le 1er décembre, ils ont fait « lampadaire pas à pas » jusqu'au crépuscule, pas la minuterie ;
+  - D2 : arrêtés vers les missions 4 et 5 des réflexes le 27 ;
+  - un élève D1 est beaucoup plus rapide que les autres, il lui faut des bonus non obligatoires.
+- **2nde** :
+  - **l'interrogation Web passe au vendredi 11 décembre**, 9 h (prof de `EVAL_SNT_Web` et Pronote de `REVISION_SNT_Web_Essentiel` mis à jour) ;
+  - le 4 à 9 h, nouveau **`COURS_SNT_Web_Revision`**, non noté : rendre les TP « coulisses », diapo des 4 erreurs probables (F12 ne modifie que chez soi, code source = ce que le serveur envoie, cadenas ≠ honnête, cookies), vrai / faux projeté (6 min), méthode de réponse rédigée, **interrogation blanche** de 20 min au format exact de l'interrogation, avec d'autres exemples, correction au vert (13 min), puis fiche de révision **distribuée sur papier** ;
+  - les élèves ne sont pas allés plus loin que la question 5 du TP (voir le 30 novembre) : la diapo de retour reprend les questions 1 à 5 (code source, modification « chez soi », requêtes) et présente le cadenas et les cookies comme **pas vus en TP, mais à l'interrogation** ;
+  - le TP de 8 h (`TP_SNT_RS_Suggestions`, groupe 1) est maintenu ;
+  - progression : S2 finit le 11, journal du 2 décembre ; avertissement « S7 : il manque 1 semaine », accepté (retard voulu).
+- **D1, 12 h** : `COURS_TermSIN_Lampadaire_Minuterie`, maintenu. **Bonus ★** ajoutés en fin de fiche, non obligatoires (+0,5 chacun, plafond 20) :
+  - A, un fondu par paliers (77 / 54 / 30 %) ;
+  - B, une classe Python `Minuterie` (premier objet) ;
+  - C, la même décision en C++ Arduino, sur papier (`millis()`).
+  
+  Une diapo d'1 min les annonce à la fin (trace écrite 5 → 4 min). Corrigé en bloc prof, avec des pistes pour la maison : Advent of Code, France-IOI. **Pas lancé dans Wokwi** (ni A, ni B ; C pas compilé).
+- **D2, bloc de 3 h** :
+  - 1re heure : fin des réflexes, avec **`jeu_reflexes_reprise_mission5.py`** (missions 2 à 4 faites, `TODO` de la mission 5), extrait mot pour mot de la solution testée le 26, pas relancé ; il s'ajoute aux fichiers et au Pronote de `TP_TermSIN_Python_Reflexes` ;
+  - puis **Écho ramené à 2 h** : 5 missions notées (2 / 3 / 4 / 5 / 6 pts), score et vitesse + amélioration devenus **bonus** (+1 chacun, plafond 20), défis ★ inchangés ;
+  - fiche contexte Écho réécrite (plan de bataille des 3 h, Écho humain en 10 min) ; `TODO mission 5` → `TODO bonus 1` dans `jeu_memoire.py`.
+- **D2 + D3, heure commune** : `COURS_TermSIN_Reseau_Config` inchangé (sur table, présentation puis missions, défis ★). L'enseignant ne l'a pas commenté.
+- **D3, mardi 8 décembre** : à préparer, en repartant du crépuscule (« pas à pas »), à la demande de l'enseignant le 2 décembre ; T2 se prolonge donc d'une semaine pour eux (le 30 novembre, T3 était prévu au 8). La minuterie reste réservée aux D1.
+- **Fusion git du 3 décembre** : les commits du 30 novembre et du 1er décembre, faits sur l'autre poste, sont fusionnés avec ceux-ci (journaux remis en ordre dans les progressions, PDF régénérés).
+- **À demander** : si la séance de révision doit être notée ; le contenu du mardi 8 pour les D3.
 ## 1er décembre 2026 : les D3 refont « le lampadaire pas à pas »
 
 - **Décision de l'enseignant** : les D3 avaient peu avancé le 24 novembre ; mardi 1er décembre, ils reprennent **la même fiche** (`COURS_TermSIN_Lampadaire_PasAPas`) au lieu de la minuterie. Les D3 ne font pas la minuterie ; T2 se termine pour eux le 1er décembre, T3 commence le 8 décembre.
@@ -14,7 +42,6 @@ Ce fichier remplace la mémoire de conversation entre les postes (PC fixe, porta
 - **Bilan de l'enseignant** : les élèves ne sont pas allés plus loin que la question 5 de `TP_SNT_Web_Coulisses`.
 - Barème refait sur les **questions 1 à 5 seulement**, 4 pt chacune (= 20), avec le détail des points dans chaque réponse. Les questions 6 à 9 (URL et cadenas, cookies, réglages, bilan) restent sur la fiche mais à 0 pt, non notées. Grille : WEB.4 8 pt, WEB.7 4 pt, WEB.6 8 pt. PDF prof régénéré.
 - **À voir** : WEB.5 et WEB.9 (cadenas, cookies tiers) n'ont pas été pratiqués en TP ; ils restent à l'interrogation du 4 décembre, à revoir avec la fiche de révision.
-
 ## 29 novembre 2026 (suite) : la semaine du 1er décembre, hors interrogation de 2nde
 
 - **Bilan de l'enseignant (27 novembre)** :

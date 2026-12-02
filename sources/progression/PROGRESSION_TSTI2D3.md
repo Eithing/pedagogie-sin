@@ -69,6 +69,8 @@ journal:
     texte: "Mardi 1er décembre : « le piéton dans le noir », la minuterie du lampadaire, au format qui a marché avec les D1 le 27 (15 min de cours, 30 min d'activité, visas), fiche notée /20 ; les D1 font la même séance le vendredi. Elle clôt T2 ; T3 commence le 8 décembre. Heure commune du 4 décembre : « le parking s'agrandit », note de fin de C1, sur table, avec des défis bonus pour ceux qui finissent vite (certains avaient fini très tôt le 27)."
   - date: 2026-11-30
     texte: "Le 24 novembre, les élèves ont peu avancé sur « le lampadaire pas à pas ». Mardi 1er décembre : ils reprennent la même fiche pour la finir, à la place de la minuterie, qui n'est pas faite. Cette séance clôt T2 ; T3 commence le 8 décembre."
+  - date: 2026-12-02
+    texte: "Mardi 1er décembre : les D3 ont repris « le lampadaire pas à pas » (lire, décider, agir) ; presque tous sont arrivés à la dernière étape (le crépuscule), sans la finir. Mardi 8 décembre : repartir de là (séance à préparer) ; T2 se prolonge donc d'une semaine pour les D3. Heure commune du 4 décembre inchangée."
 ---
 
 ## Organisation

@@ -18,7 +18,7 @@ consignes:
 ---
 
 ::: prof
-**Date** : vendredi 4 décembre, 9 h, classe entière, 30 minutes (45 avec tiers-temps ; la durée n'est pas écrite sur le sujet). Version finale du 29 novembre, à la demande de l'enseignant :
+**Date** : vendredi 11 décembre, 9 h, classe entière (reportée du 4 décembre : le cours apparaissait annulé dans Pronote, la fiche de révision n'a pas pu y être déposée ; le 4 sert à réviser, avec `COURS_SNT_Web_Revision`), 30 minutes (45 avec tiers-temps ; la durée n'est pas écrite sur le sujet). Version finale du 29 novembre, à la demande de l'enseignant :
 
 - **aucune date ni aucun nom à retenir** : uniquement de la compréhension, sur de petites situations ;
 - **peu de QCM** (question 1, 4 points) et **surtout des réponses rédigées** courtes (une ou deux phrases) ;

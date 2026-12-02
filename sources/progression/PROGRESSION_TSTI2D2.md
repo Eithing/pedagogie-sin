@@ -73,6 +73,8 @@ journal:
     texte: "Bilan du 20 novembre : heure commune très difficile (bavardages, chamailleries ; 14 copies nominatives et 5 sans nom sur 23 présents) ; bloc de 3 h correct mais à relancer souvent (10 rendus sur 12 présents). Vendredi 27 novembre : heure commune sur table, « le réseau du parking en quatre règles » (une règle montrée, un exercice individuel en silence, quatre fois), notée /20, meilleure des deux notes ; bloc de 3 h : retour sur la programmation, que les élèves maîtrisent mal, avec une heure au tableau « Python, le moteur des jeux vidéo » puis le TP noté « le jeu des réflexes » sur Wokwi. Le TP « chambre froide » et la reprise I2C sont reportés."
   - date: 2026-11-29
     texte: "Bilan du 27 novembre : le TP « jeu des réflexes » était correct ; on continue dans ce genre, sans heure de cours avant. Bloc de 3 h du 4 décembre : 15 min au tableau sur les listes (l'« Écho humain »), puis TP noté « Écho, un jeu de mémoire » sur Wokwi (listes, append, boucle for, break). Heure commune : « le parking s'agrandit », note de fin de C1, sur table, avec des défis bonus pour ceux qui finissent vite."
+  - date: 2026-12-02
+    texte: "Le 27 novembre, les élèves se sont arrêtés vers les missions 4 et 5 du jeu des réflexes. Bloc du 4 décembre : 1re heure pour finir les réflexes (missions 5 et 6), avec un programme de reprise à la mission 5 pour ceux qui ont perdu le leur ; puis « Écho » ramené à 2 h : 5 missions notées /20, score et amélioration en bonus (+1 chacun, note plafonnée à 20), défis non notés pour les plus rapides."
 ---
 
 ## Organisation

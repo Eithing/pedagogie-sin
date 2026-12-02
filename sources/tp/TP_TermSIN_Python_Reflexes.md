@@ -4,9 +4,12 @@ niveau: Term STI2D SIN
 sequence: T2
 court: Jeu des reflexes
 pronote:
-  pour: "TSTI2D2 (vendredi 27 novembre, 2 h, après la séance « Python, le moteur des jeux vidéo »)"
-  titre: "T2 Traiter l'information par programme — TP : le jeu des réflexes, programmer un jeu sur ESP32 (Wokwi)"
-  description: "T2, sur Wokwi en MicroPython : un jeu de réflexes (LED au hasard, bouton, temps de réaction) complété mission par mission : réglages, commentaires avec if / elif / else, anti-triche, meilleur temps et moyenne, amélioration personnelle. Noté /20."
+  - pour: "TSTI2D2 (vendredi 27 novembre, 2 h, après la séance « Python, le moteur des jeux vidéo »)"
+    titre: "T2 Traiter l'information par programme — TP : le jeu des réflexes, programmer un jeu sur ESP32 (Wokwi)"
+    description: "T2, sur Wokwi en MicroPython : un jeu de réflexes (LED au hasard, bouton, temps de réaction) complété mission par mission : réglages, commentaires avec if / elif / else, anti-triche, meilleur temps et moyenne, amélioration personnelle. Noté /20."
+  - pour: "TSTI2D2 (vendredi 4 décembre, 1re heure du bloc de 3 h)"
+    titre: "T2 Traiter l'information par programme — TP : le jeu des réflexes, fin (missions 5 et 6)"
+    description: "T2, sur Wokwi : fin du jeu des réflexes commencé le 27 novembre (meilleur temps et moyenne, amélioration personnelle), avec un programme de reprise à la mission 5 pour ceux qui l'ont perdu. Noté /20 (même fiche)."
 type: tp
 duree: 2 h 00 min
 bareme: 20
@@ -14,7 +17,7 @@ illustration: img/jeu/reflexes.svg
 accroche: "La LED verte s'allume au hasard. Qui, dans la classe, a les meilleurs réflexes ? Pour le savoir, il faut d'abord finir le jeu."
 competences: [CO5.8-SIN2, 2.4.3b, 2.4.5, 4.3.5b, 4.3.5c]
 materiel: [Poste élève avec navigateur, Wokwi en MicroPython sur ESP32 (sans compte), "Fichiers fournis : diagram_jeu_reflexes.json et jeu_reflexes.py"]
-fichiers: [fichiers/jeu_reflexes/diagram_jeu_reflexes.json, fichiers/jeu_reflexes/jeu_reflexes.py]
+fichiers: [fichiers/jeu_reflexes/diagram_jeu_reflexes.json, fichiers/jeu_reflexes/jeu_reflexes.py, fichiers/jeu_reflexes/jeu_reflexes_reprise_mission5.py]
 ---
 
 ::: prof
@@ -25,6 +28,8 @@ fichiers: [fichiers/jeu_reflexes/diagram_jeu_reflexes.json, fichiers/jeu_reflexe
 **Solution testée dans Wokwi le 26 novembre** (circuit fourni, MicroPython 1.28) : cinq manches, commentaires justes, la triche allume la LED rouge et ajoute 2 000 ms, meilleur temps et moyenne affichés en fin de partie. On appuie sur le bouton en cliquant dessus ; avec un clic à 300 ms, le jeu mesure 250 à 300 ms (simulateur à 83 % de la vitesse réelle). Si le simulateur est lent sur un poste, les temps sont plus grands : ajuster les seuils de la mission 3. Attention : un élève qui garde le bouton appuyé à la fin d'une manche déclenche la triche à la suivante, c'est normal.
 
 **Pronote** : déposer `diagram_jeu_reflexes.json` et `jeu_reflexes.py` (noms nouveaux).
+
+**Vendredi 4 décembre, 1re heure : on finit.** Le 27, la classe s'est arrêtée vers les missions 4 et 5. **Rendre à chacun sa fiche du 27** (elle reste notée sur 20, les points déjà gagnés comptent). Wokwi sans compte ne garde pas le programme : ceux qui l'ont perdu, ou qui ne sont pas allés au bout de la mission 4, chargent `jeu_reflexes_reprise_mission5.py` (nouveau, déposé dans Pronote ; même circuit). Il contient les missions 2, 3 et 4 faites, et les `TODO` de la mission 5. Les questions 3 à 5 de la fiche ne se gagnent alors que si elles étaient déjà écrites : le programme de reprise ne donne pas de points. Ceux qui finissent avant la fin de l'heure passent directement à « Écho » (même salle, même Wokwi).
 
 **Cartes indices** (à donner à l'oral, sans pénalité) :
 
