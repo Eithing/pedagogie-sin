@@ -29,7 +29,8 @@ Ce fichier remplace la mémoire de conversation entre les postes (PC fixe, porta
 - **D2 + D3, heure commune** : `COURS_TermSIN_Reseau_Config` inchangé (sur table, présentation puis missions, défis ★). L'enseignant ne l'a pas commenté.
 - **D3, mardi 8 décembre** : à préparer, en repartant du crépuscule (« pas à pas »), à la demande de l'enseignant le 2 décembre ; T2 se prolonge donc d'une semaine pour eux (le 30 novembre, T3 était prévu au 8). La minuterie reste réservée aux D1.
 - **Fusion git du 3 décembre** : les commits du 30 novembre et du 1er décembre, faits sur l'autre poste, sont fusionnés avec ceux-ci (journaux remis en ordre dans les progressions, PDF régénérés).
-- **À demander** : si la séance de révision doit être notée ; le contenu du mardi 8 pour les D3.
+- **Confirmé le 3 décembre** : la séance de révision du 4 reste **non notée**.
+- **À demander** : le contenu du mardi 8 pour les D3.
 ## 1er décembre 2026 : les D3 refont « le lampadaire pas à pas »
 
 - **Décision de l'enseignant** : les D3 avaient peu avancé le 24 novembre ; mardi 1er décembre, ils reprennent **la même fiche** (`COURS_TermSIN_Lampadaire_PasAPas`) au lieu de la minuterie. Les D3 ne font pas la minuterie ; T2 se termine pour eux le 1er décembre, T3 commence le 8 décembre.
