@@ -7,6 +7,9 @@ pronote:
   - pour: "TSTI2D3 (mardi 24 novembre)"
     titre: "T2 Traiter l'information par programme — Séance : le lampadaire pas à pas, lire, décider, agir (Wokwi)"
     description: "T2, séance très guidée : exécuter un programme à la main, repérer les erreurs de syntaxe, puis programmer ensemble le lampadaire jour / nuit sur Wokwi, puis ajouter un cas au programme (if / elif / else). Fiche d'activités notée /20."
+  - pour: "TSTI2D3 (mardi 1er décembre, suite)"
+    titre: "T2 Traiter l'information par programme — Séance : le lampadaire pas à pas, suite et fin (Wokwi)"
+    description: "T2, suite de la séance du 24 novembre sur la même fiche : finir le programme jour / nuit sur Wokwi, puis ajouter un cas (if / elif / else). Fiche notée /20, ramassée en fin d'heure."
 type: cours
 duree: 55 min
 bareme: 20
@@ -35,6 +38,8 @@ preparation:
 1. **sans ordinateur** : on joue le microcontrôleur sur papier (activité 1), on chasse les erreurs (activité 2) ;
 2. **tous ensemble** sur Wokwi : le professeur projette et fait chaque geste, la classe le refait **au même moment** (« je fais, vous faites ») ; on n'avance que quand toutes les mains sont levées ;
 3. **seuls** : une variante du programme (le crépuscule), d'abord écrite sur la fiche, puis testée.
+
+**D3, mardi 1er décembre** : les élèves avaient peu avancé le 24 novembre. Ils reprennent **la même fiche** (la leur, redistribuée, ou une neuve) là où ils s'étaient arrêtés. La séance clôt T2 pour les D3 : la minuterie n'est pas faite.
 
 **D1** : les élèves ont déjà la fiche du 20 novembre. La note de cette séance peut **remplacer** celle du 20 si elle est meilleure : à annoncer en début d'heure, c'est motivant.
 

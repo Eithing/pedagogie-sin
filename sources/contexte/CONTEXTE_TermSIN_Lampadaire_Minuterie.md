@@ -1,11 +1,11 @@
 ---
-titre: "Amener la séance : le piéton dans le noir, la minuterie (D3 mardi, D1 vendredi)"
+titre: "Amener la séance : le piéton dans le noir, la minuterie (D1 vendredi)"
 niveau: Term STI2D SIN
 sequence: T2
 court: Lampadaire minuterie
 type: contexte
 competences: [CO5.8-SIN2, 2.4.3b, 4.3.5a, 4.3.5c]
-accroche: "TSTI2D3, mardi 1er décembre, et TSTI2D1, vendredi 4 décembre, 12 h. Même séance, même format que « Panne dans l'allée ». À lire avant : la présentation au tableau, le plan de bataille, de quoi raconter, et le programme testé."
+accroche: "TSTI2D1, vendredi 4 décembre, 12 h. Même format que « Panne dans l'allée ». À lire avant : la présentation au tableau, le plan de bataille, de quoi raconter, et le programme testé."
 ---
 
 ::: info En une phrase, pour les élèves

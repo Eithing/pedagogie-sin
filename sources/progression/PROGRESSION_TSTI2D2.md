@@ -71,6 +71,8 @@ journal:
     texte: "L'heure commune du 27 novembre devient une enquête par équipes, « panne au parking » (jeu des enveloppes, puis cinq indices pour trouver deux erreurs de passerelle), sur papier, fiche notée /20. Bloc de 3 h : 20 min de rappel de code, bus I2C joué et nombres négatifs (55 min en tout), puis TP noté de 2 h « sauver la chambre froide » en quatre missions sur Wokwi, qui reprend en plus guidé les étapes 4 à 6 du TP du 20 novembre."
   - date: 2026-11-26
     texte: "Bilan du 20 novembre : heure commune très difficile (bavardages, chamailleries ; 14 copies nominatives et 5 sans nom sur 23 présents) ; bloc de 3 h correct mais à relancer souvent (10 rendus sur 12 présents). Vendredi 27 novembre : heure commune sur table, « le réseau du parking en quatre règles » (une règle montrée, un exercice individuel en silence, quatre fois), notée /20, meilleure des deux notes ; bloc de 3 h : retour sur la programmation, que les élèves maîtrisent mal, avec une heure au tableau « Python, le moteur des jeux vidéo » puis le TP noté « le jeu des réflexes » sur Wokwi. Le TP « chambre froide » et la reprise I2C sont reportés."
+  - date: 2026-11-29
+    texte: "Bilan du 27 novembre : le TP « jeu des réflexes » était correct ; on continue dans ce genre, sans heure de cours avant. Bloc de 3 h du 4 décembre : 15 min au tableau sur les listes (l'« Écho humain »), puis TP noté « Écho, un jeu de mémoire » sur Wokwi (listes, append, boucle for, break). Heure commune : « le parking s'agrandit », note de fin de C1, sur table, avec des défis bonus pour ceux qui finissent vite."
 ---
 
 ## Organisation
@@ -81,5 +83,3 @@ journal:
 - **L'heure commune du vendredi midi** (avec D3, 26 élèves en labo, 1 poste pour 2) suit un fil propre : réseaux, client/serveur, objets connectés. Ce fil ne dépend pas de l'avancement de chaque classe.
 - **Partage du programme SIN et du projet avec l'équipe : proposition à confirmer.**
 - **Démarche** : séquences problématisées sur les thèmes de la ressource Éduscol, progression spiralaire, simulation systématique (Wokwi, Filius, Packet Tracer).
-  - date: 2026-11-29
-    texte: "Bilan du 27 novembre : le TP « jeu des réflexes » était correct ; on continue dans ce genre, sans heure de cours avant. Bloc de 3 h du 4 décembre : 15 min au tableau sur les listes (l'« Écho humain »), puis TP noté « Écho, un jeu de mémoire » sur Wokwi (listes, append, boucle for, break). Heure commune : « le parking s'agrandit », note de fin de C1, sur table, avec des défis bonus pour ceux qui finissent vite."

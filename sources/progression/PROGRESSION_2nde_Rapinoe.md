@@ -180,6 +180,8 @@ journal:
     texte: "Bilan du 20 novembre : le TP « coulisses » s'est bien passé ; la synthèse a couvert tout le contenu, mais trop vite, et les élèves ne sont pas prêts pour l'interrogation. L'escape game du 27 novembre est confirmé comme séance de révision, notée ; l'interrogation reste le 4 décembre."
   - date: 2026-11-27
     texte: "L'interrogation Web du 4 décembre est refaite en version très simple, à la demande de l'enseignant : 10 questions à cocher (10 points), puis lire un code HTML, une URL, une licence et une question sur les cookies. Nouvelle fiche de révision courte (7 encadrés et un auto-test corrigé), à déposer sur l'ENT."
+  - date: 2026-11-29
+    texte: "Le TP de 8 h du 4 décembre ouvre le thème « Réseaux sociaux » (et non une révision du Web, qu'un seul demi-groupe aurait eue) : « Vous connaissez peut-être… », graphe d'un réseau d'amis (degré, distance, amis d'amis) puis programme Python des suggestions sur Basthon, noté /20. Le 2e groupe le fait le 11 décembre. L'interrogation Web reste à 9 h ; elle a été simplifiée et rendue plus visuelle (2 pages, questions de compréhension, peu de QCM)."
 ---
 
 ## Intentions pédagogiques
@@ -189,5 +191,3 @@ journal:
 - **Python** est travaillé tout au long de l'année, surtout en TP de demi-groupe (notions transversales du programme).
 - **Démarche** : séances rythmées (exposés courts, activités, trace écrite), activités débranchées et simulations. Pas de matériel physique pour l'instant.
 - **Évaluation** : quiz de sortie formatifs, une évaluation sommative par thème, mini-projet final.
-  - date: 2026-11-29
-    texte: "Le TP de 8 h du 4 décembre ouvre le thème « Réseaux sociaux » (et non une révision du Web, qu'un seul demi-groupe aurait eue) : « Vous connaissez peut-être… », graphe d'un réseau d'amis (degré, distance, amis d'amis) puis programme Python des suggestions sur Basthon, noté /20. Le 2e groupe le fait le 11 décembre. L'interrogation Web reste à 9 h ; elle a été simplifiée et rendue plus visuelle (2 pages, questions de compréhension, peu de QCM)."

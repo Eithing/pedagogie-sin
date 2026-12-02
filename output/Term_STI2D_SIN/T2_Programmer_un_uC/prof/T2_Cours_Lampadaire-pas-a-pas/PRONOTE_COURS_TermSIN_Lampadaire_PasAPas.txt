@@ -4,3 +4,10 @@ T2 Traiter l'information par programme — Séance : le lampadaire pas à pas, l
 
 Description :
 T2, séance très guidée : exécuter un programme à la main, repérer les erreurs de syntaxe, puis programmer ensemble le lampadaire jour / nuit sur Wokwi, puis ajouter un cas au programme (if / elif / else). Fiche d'activités notée /20.
+
+=== TSTI2D3 (mardi 1er décembre, suite) ===
+Titre de la séance :
+T2 Traiter l'information par programme — Séance : le lampadaire pas à pas, suite et fin (Wokwi)
+
+Description :
+T2, suite de la séance du 24 novembre sur la même fiche : finir le programme jour / nuit sur Wokwi, puis ajouter un cas (if / elif / else). Fiche notée /20, ramassée en fin d'heure.

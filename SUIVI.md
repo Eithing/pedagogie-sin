@@ -2,6 +2,13 @@
 
 Ce fichier remplace la mémoire de conversation entre les postes (PC fixe, portable du lycée). Claude le lit au démarrage (voir `CLAUDE.md`) et le met à jour en fin de session : décisions prises, travail fait, questions en attente.
 
+## 1er décembre 2026 : les D3 refont « le lampadaire pas à pas »
+
+- **Décision de l'enseignant** : les D3 avaient peu avancé le 24 novembre ; mardi 1er décembre, ils reprennent **la même fiche** (`COURS_TermSIN_Lampadaire_PasAPas`) au lieu de la minuterie. Les D3 ne font pas la minuterie ; T2 se termine pour eux le 1er décembre, T3 commence le 8 décembre.
+- `COURS_TermSIN_Lampadaire_PasAPas` : nouvelle entrée Pronote « TSTI2D3 (mardi 1er décembre, suite) » et note pour le professeur. `COURS_TermSIN_Lampadaire_Minuterie` et sa fiche contexte : uniquement pour les D1 (vendredi 4 décembre).
+- Progressions : journal du 30 novembre pour D3 (la minuterie est retirée de ses ressources) ; D1 ne mentionne plus « même séance que les D3 ».
+- **Correction** : dans les progressions 2nde, D2 et D3, la ligne de journal du 29 novembre avait été ajoutée après le front matter, hors du journal ; elle a été remise à sa place.
+
 ## 30 novembre 2026 : barème du TP « coulisses » (2nde) refait
 
 - **Bilan de l'enseignant** : les élèves ne sont pas allés plus loin que la question 5 de `TP_SNT_Web_Coulisses`.

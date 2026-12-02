@@ -31,7 +31,7 @@ sequences:
     etat: en-cours
     debut: 2026-11-03
     fin: 2026-12-04
-    ressources: [COURS_TermSIN_Lampadaire_Etats, AUTO_TermSIN_Lampadaire_Programme, COURS_TermSIN_Lampadaire_PasAPas, COURS_TermSIN_Lampadaire_Minuterie]
+    ressources: [COURS_TermSIN_Lampadaire_Etats, AUTO_TermSIN_Lampadaire_Programme, COURS_TermSIN_Lampadaire_PasAPas]
   - { ref: T3, semaines: 6 }
   - { ref: T4, semaines: 5 }
   - { ref: T5, semaines: fin }
@@ -65,6 +65,10 @@ journal:
     texte: "L'heure commune du 27 novembre devient une enquête par équipes, « panne au parking » (jeu des enveloppes, puis cinq indices pour trouver deux erreurs de passerelle), sur papier, fiche notée /20."
   - date: 2026-11-26
     texte: "Bilan du 20 novembre : heure commune très difficile (bavardages, chamailleries ; 14 copies nominatives et 5 sans nom sur 23 présents pour D2 + D3). Vendredi 27 novembre : heure commune sur table, « le réseau du parking en quatre règles » (une règle montrée, un exercice individuel en silence, quatre fois), notée /20, la meilleure des deux notes compte."
+  - date: 2026-11-29
+    texte: "Mardi 1er décembre : « le piéton dans le noir », la minuterie du lampadaire, au format qui a marché avec les D1 le 27 (15 min de cours, 30 min d'activité, visas), fiche notée /20 ; les D1 font la même séance le vendredi. Elle clôt T2 ; T3 commence le 8 décembre. Heure commune du 4 décembre : « le parking s'agrandit », note de fin de C1, sur table, avec des défis bonus pour ceux qui finissent vite (certains avaient fini très tôt le 27)."
+  - date: 2026-11-30
+    texte: "Le 24 novembre, les élèves ont peu avancé sur « le lampadaire pas à pas ». Mardi 1er décembre : ils reprennent la même fiche pour la finir, à la place de la minuterie, qui n'est pas faite. Cette séance clôt T2 ; T3 commence le 8 décembre."
 ---
 
 ## Organisation
@@ -75,5 +79,3 @@ journal:
 - **Profondeur** : l'essentiel (cours, TD, simulations courtes) ; D2 approfondit les mêmes séquences en TP longs.
 - **Partage du programme SIN avec l'équipe : proposition à confirmer.**
 - **Démarche** : séquences problématisées sur les thèmes de la ressource Éduscol, progression spiralaire, simulation systématique (Wokwi, Filius, Packet Tracer).
-  - date: 2026-11-29
-    texte: "Mardi 1er décembre : « le piéton dans le noir », la minuterie du lampadaire, au format qui a marché avec les D1 le 27 (15 min de cours, 30 min d'activité, visas), fiche notée /20 ; les D1 font la même séance le vendredi. Elle clôt T2 ; T3 commence le 8 décembre. Heure commune du 4 décembre : « le parking s'agrandit », note de fin de C1, sur table, avec des défis bonus pour ceux qui finissent vite (certains avaient fini très tôt le 27)."

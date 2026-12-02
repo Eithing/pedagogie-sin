@@ -4,9 +4,6 @@ niveau: Term STI2D SIN
 sequence: T2
 court: Lampadaire minuterie
 pronote:
-  - pour: "TSTI2D3 (mardi 1er décembre)"
-    titre: "T2 Traiter l'information par programme — Séance : la minuterie du lampadaire (temporisation non bloquante, Wokwi)"
-    description: "T2, fin de séquence : 15 min de cours au tableau (compter le temps avec time.time(), pourquoi sleep bloque la carte), puis 30 min : exécuter la minuterie à la main, tournoi des bugs, programmer et tester la minuterie sur Wokwi. Fiche notée /20, avec visas du professeur."
   - pour: "TSTI2D1 (vendredi 4 décembre, 12 h)"
     titre: "T2 Traiter l'information par programme — Séance : la minuterie du lampadaire (temporisation non bloquante, Wokwi)"
     description: "T2, fin de séquence : 15 min de cours au tableau (compter le temps avec time.time(), pourquoi sleep bloque la carte), puis 30 min : exécuter la minuterie à la main, tournoi des bugs, programmer et tester la minuterie sur Wokwi. Fiche notée /20, avec visas du professeur."
@@ -33,7 +30,7 @@ preparation:
 ---
 
 ::: prof
-**Pourquoi cette séance.** Elle ferme T2 (fin le 4 décembre) avec ce qui manquait : la **temporisation non bloquante**. Même format que « Panne dans l'allée », qui a bien marché avec les D1 : **15 minutes de cours** au tableau, puis **30 minutes d'activité** en trois étapes, chacune validée par un **visa**. Même séance pour les D3 (mardi 1er décembre) et les D1 (vendredi 4 décembre).
+**Pourquoi cette séance.** Elle ferme T2 (fin le 4 décembre) avec ce qui manquait : la **temporisation non bloquante**. Même format que « Panne dans l'allée », qui a bien marché avec les D1 : **15 minutes de cours** au tableau, puis **30 minutes d'activité** en trois étapes, chacune validée par un **visa**. Séance des D1 (vendredi 4 décembre). Les D3, qui avaient peu avancé le 24 novembre, reprennent « le lampadaire pas à pas » le 1er décembre : ils ne font pas la minuterie.
 
 **Contre les fiches qui « disparaissent »** (comme la semaine dernière) : fiche au nom de l'élève posée sur sa table ; visa paraphé sur la fiche **et** coché sur votre grille ; sortie à la porte, fiche dans votre main. Une fiche non rendue garde la moitié des points des étapes visées, rien d'autre.
 
