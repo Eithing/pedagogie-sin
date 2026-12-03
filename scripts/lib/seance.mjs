@@ -5,6 +5,7 @@
 //   ::: slide 3 min | Titre | fiche  -> exposé projeté (« fiche » : recopié sur la fiche élève)
 //   ::: activite 8 min | Titre | binome | projeter
 //   ::: retenir 5 min                -> trace écrite (complète, mots clés en gras côté élève)
+//   ::: retenir 5 min | projeter     -> trace écrite projetée seulement, pas imprimée sur la fiche élève
 //   ::: tableau Titre | fiche        -> résumé projeté pendant l'activité qui précède, à la place de la
 //                                       consigne et des questions (« fiche » : recopié sur la fiche élève)
 //   ::: tableau Titre | papier       -> imprimé sur la fiche seulement, après un slide ou une activité
@@ -75,7 +76,7 @@ export function decouper(doc) {
         etapes.push(courante);
         break;
       case 'retenir':
-        courante = { ...base, type: 'retenir', titre: a.titre || 'À retenir' };
+        courante = { ...base, type: 'retenir', titre: a.titre || 'À retenir', projetee: a.drapeaux.has('projeter') };
         etapes.push(courante);
         break;
       case 'tableau':
@@ -378,7 +379,7 @@ ${tb.contenu}
       for (const tb of (e.tableaux ?? []).filter((x) => x.fiche)) parts.push(`<section class="bloc-insecable memo-tableau">\n\n### ${tb.titre || "L'essentiel"}\n\n${tb.contenu.replace(/^\|\|\|\s*$/gm, '')}\n\n</section>`);
       parts.push(`<section class="bloc-insecable">\n\n## Activité ${e.numero} : ${e.titre}\n\n<p class="act-meta">${duree}${esc(e.modalite ? MODALITES[e.modalite] : '')}</p>\n\n${e.contenu}\n\n</section>`);
       for (const q of e.questions) parts.push(q.brut + (q.reponse ? `\n\n${q.reponse.brut}` : ''));
-    } else if (e.type === 'retenir') {
+    } else if (e.type === 'retenir' && !e.projetee) {
       parts.push(`:::: retenir\n${e.contenu.replace(/^\|\|\|\s*$/gm, '')}\n::::`);
     }
   }

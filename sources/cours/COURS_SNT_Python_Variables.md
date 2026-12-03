@@ -277,7 +277,7 @@ Affiche `Le compte a 565 abonnés` ((250 + 40) × 2 − 15). Accepter tout nom d
 1\. Il manque les **guillemets** : sans eux, Python cherche une boîte `Salut`, qui n'existe pas → `print("Salut")`. 2. **Faute de frappe** : la boîte s'appelle `abonnes`, avec un s → `print(abonnes)`. 3. **Espace dans le nom** de la variable, interdit → `nb_amis = 3`. **Acquis** : deux sur trois expliquées et corrigées. **En cours** : une seule, ou des corrections sans explication. **Maîtrisé** : les trois.
 :::
 
-::: retenir 4 min
+::: retenir 4 min | projeter
 - `print(...)` [[affiche]]. Entre [[guillemets]] : un texte, affiché tel quel ; sans guillemets : Python calcule, ou affiche le contenu d'une variable.
 - Une [[variable]] est une boîte avec une étiquette. `abonnes = 120` se lit « abonnes [[reçoit]] 120 ».
 - `abonnes = abonnes + 30` : on calcule d'abord à droite avec l'ancienne valeur, puis on range le résultat dans la boîte ; l'ancienne valeur est [[effacée]].
@@ -286,5 +286,5 @@ Affiche `Le compte a 565 abonnés` ((250 + 40) × 2 − 15). Accepter tout nom d
 :::
 
 ::: dire
-Faire lire la trace écrite par trois élèves. Annoncer la suite : « La prochaine fois, une boîte ne suffira plus : pour ranger **tous** vos amis, il faudra une **liste**. » Ramasser les fiches.
+Faire lire la trace écrite **projetée** par trois élèves (elle n'est pas sur la fiche, pour tenir en 4 pages : elle est dans le PDF des diapos, à déposer sur l'ENT). Annoncer la suite : « La prochaine fois, une boîte ne suffira plus : pour ranger **tous** vos amis, il faudra une **liste**. » Ramasser les fiches.
 :::

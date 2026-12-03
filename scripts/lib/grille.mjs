@@ -138,7 +138,7 @@ function feuilleGrille(meta, cs) {
   const rows = [];
   rows.push(ligne(1, [txt('A1', `Compétences par élève — ${meta.titre}`, 2)], 22));
   rows.push(ligne(2, [txt('A2', `${meta.niveau ?? ''}${meta.sequence ? ` — ${meta.sequence}` : ''} — ${meta.type === 'evaluation' ? 'évaluation' : meta.type?.toUpperCase()} noté sur ${meta.bareme ?? 20}`, 1)]));
-  rows.push(ligne(3, [txt('A3', 'Saisir un niveau par compétence : 0 = non acquis, 1 = en cours, 2 = acquis, 3 = maîtrisé (case vide = pas évalué). La note se calcule seule : niveau / 3 × points de la compétence, arrondi au demi-point.', 8)], 30));
+  rows.push(ligne(3, [txt('A3', 'Saisir un niveau par compétence : 0 = non acquis, 1 = en cours, 2 = acquis, 3 = maîtrisé. La note se calcule seule : niveau / 3 × points de la compétence, arrondi au demi-point. Case vide = compétence non évaluée (par exemple, pas eu le temps de la faire en classe) : elle est retirée du calcul et la note est ramenée sur le barème. Un élève qui n\'a pas réussi ou pas répondu a 0, pas une case vide.', 8)], 30));
   rows.push(ligne(4, [txt('A4', 'Nom', 3), txt('B4', 'Prénom', 3),
     ...cs.map((c, i) => txt(`${col(i + 2)}4`, `${c.competence} (${c.questions.map((q) => `Q${q}`).join(', ')})`, 3)),
     txt(`${col(cNote)}4`, `Note /${meta.bareme ?? 20}`, 3), txt(`${col(cAcq)}4`, `Compétences acquises (niveau ≥ 2) /${n}`, 3)], 48));
@@ -147,7 +147,8 @@ function feuilleGrille(meta, cs) {
   for (let r = L1; r <= LN; r++) {
     const plage = `${premiere}${r}:${derniere}${r}`;
     rows.push(ligne(r, [vide(`A${r}`, 4), vide(`B${r}`, 4), ...cs.map((_, i) => vide(`${col(i + 2)}${r}`, 5)),
-      frm(`${col(cNote)}${r}`, `IF(COUNT(${plage})=0,"",ROUND(SUMPRODUCT(${plage},${premiere}$5:${derniere}$5)/3*2,0)/2)`, 6),
+      // Case vide = compétence non évaluée : retirée du total, note ramenée au barème
+      frm(`${col(cNote)}${r}`, `IF(COUNT(${plage})=0,"",ROUND(SUMPRODUCT(${plage},${premiere}$5:${derniere}$5)/3/SUMPRODUCT((${plage}<>"")*${premiere}$5:${derniere}$5)*${meta.bareme ?? 20}*2,0)/2)`, 6),
       frm(`${col(cAcq)}${r}`, `IF(COUNT(${plage})=0,"",COUNTIF(${plage},">=2"))`, 5)]));
   }
   const rBilan = LN + 2;

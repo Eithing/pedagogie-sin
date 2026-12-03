@@ -18,6 +18,8 @@ Ce fichier remplace la mémoire de conversation entre les postes (PC fixe, porta
   - la chaîne insère maintenant la grille aussi dans le barème d'une séance de cours (`::: prof Barème` contenant `<!-- grille -->`) : fiche prof et déroulé ;
   - série « Python pas à pas » proposée dans le journal de la progression : listes (18 décembre / 8 janvier), conditions (15 / 22 janvier), boucles (29 janvier / 5 février), puis `TP_SNT_RS_Suggestions` (date à fixer ; Pronote et fiche contexte mis à jour). **À confirmer par l'enseignant**, ainsi que l'ordre exact des notions et la place du dictionnaire. `club_hand_amis.py` et `img/reseaux_sociaux/python-boites.svg` sont gardés pour la suite.
 
+- **Fiche élève de `COURS_SNT_Python_Variables` ramenée à 4 pages** à la demande de l'enseignant : la trace écrite reste projetée mais n'est plus imprimée (nouveau drapeau `::: retenir N min | projeter`, documenté dans la charte). Tableur `GRILLE_` : une case vide veut maintenant dire « non évaluée » (retirée du calcul, note ramenée sur le barème), vérifié sous LibreOffice ; un élève qui n'a pas réussi a 0.
+
 ## 2 décembre 2026 : vendredi 4 décembre réorganisé
 
 - **Ce que l'enseignant a dit** :
