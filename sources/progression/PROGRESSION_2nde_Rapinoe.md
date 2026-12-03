@@ -72,7 +72,7 @@ sequences:
       - "Cyberviolence : article 222-33-2-2 du code pénal et ressources d'aide"
     outils: [Python (Thonny ou Basthon), activités débranchées]
     evaluation: "Évaluation écrite : caractéristiques d'un graphe simple et analyse d'une situation de cyberviolence."
-    ressources: [TP_SNT_RS_Suggestions]
+    ressources: [TP_SNT_Python_PremiersPas, TP_SNT_RS_Suggestions]
     semaines: 4
 
   - id: S4
@@ -184,6 +184,8 @@ journal:
     texte: "Le TP de 8 h du 4 décembre ouvre le thème « Réseaux sociaux » (et non une révision du Web, qu'un seul demi-groupe aurait eue) : « Vous connaissez peut-être… », graphe d'un réseau d'amis (degré, distance, amis d'amis) puis programme Python des suggestions sur Basthon, noté /20. Le 2e groupe le fait le 11 décembre. L'interrogation Web reste à 9 h ; elle a été simplifiée et rendue plus visuelle (2 pages, questions de compréhension, peu de QCM)."
   - date: 2026-12-02
     texte: "Le cours du 4 décembre apparaît annulé dans Pronote (en attente de l'administration) : la fiche de révision n'a pas pu y être déposée. L'interrogation Web passe au vendredi 11 décembre, 9 h. Le 4 à 9 h : retour sur le TP « coulisses » corrigé et interrogation blanche du même format, corrigée en classe, non notée ; fiche de révision distribuée sur papier. Le TP de 8 h (réseaux sociaux, groupe 1) est maintenu. Les réseaux sociaux prennent une semaine de retard en classe entière."
+  - date: 2026-12-03
+    texte: "Les élèves n'ont jamais écrit de Python : le TP « suggestions d'amis » les y lançait sans préparation. Nouveau TP « Premiers pas en Python » (Basthon, prédire puis vérifier : print, variables, listes, boucle for et indentation, dictionnaire d'un réseau d'amis), noté /20, pour le groupe 1 le 4 décembre et le groupe 2 le 11. Le TP « suggestions d'amis » passe au 18 décembre (groupe 1) et au 8 janvier (groupe 2)."
 ---
 
 ## Intentions pédagogiques

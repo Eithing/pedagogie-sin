@@ -2,6 +2,12 @@
 
 Ce fichier remplace la mémoire de conversation entre les postes (PC fixe, portable du lycée). Claude le lit au démarrage (voir `CLAUDE.md`) et le met à jour en fin de session : décisions prises, travail fait, questions en attente.
 
+## 3 décembre 2026 : initiation Python avant les suggestions d'amis (2nde)
+
+- **Ce que l'enseignant a dit** : les 2nde n'ont jamais vu de Python, il ne faut pas les lancer directement dans le code des suggestions.
+- Nouveau **`TP_SNT_Python_PremiersPas`** (S3, 55 min, noté /20, Basthon), pour le groupe 1 le **4 décembre à 8 h** et le groupe 2 le 11 : les élèves **prédisent, puis vérifient**, sur des lignes données (prédiction non notée). Missions : `print` et l'erreur des guillemets, variable, liste (`len`, `append`), boucle `for` et l'`IndentationError` provoquée exprès, dictionnaire du club de hand (`club_hand_amis.py`, même boucle que la question 5 des suggestions) ; bonus `if` non noté. Schéma `img/reseaux_sociaux/python-boites.svg` (variable, liste, dictionnaire). **Code non exécuté ici** (pas de Python sur ce poste) : à tester sur Basthon au labo.
+- **`TP_SNT_RS_Suggestions` décalé** : groupe 1 le 18 décembre, groupe 2 le 8 janvier (Pronote, prof et fiche contexte mis à jour). Progression : ressources de S3, journal du 3 décembre.
+
 ## 2 décembre 2026 : vendredi 4 décembre réorganisé
 
 - **Ce que l'enseignant a dit** :
@@ -14,7 +20,7 @@ Ce fichier remplace la mémoire de conversation entre les postes (PC fixe, porta
   - **l'interrogation Web passe au vendredi 11 décembre**, 9 h (prof de `EVAL_SNT_Web` et Pronote de `REVISION_SNT_Web_Essentiel` mis à jour) ;
   - le 4 à 9 h, nouveau **`COURS_SNT_Web_Revision`**, non noté : rendre les TP « coulisses », diapo des 4 erreurs probables (F12 ne modifie que chez soi, code source = ce que le serveur envoie, cadenas ≠ honnête, cookies), vrai / faux projeté (6 min), méthode de réponse rédigée, **interrogation blanche** de 20 min au format exact de l'interrogation, avec d'autres exemples, correction au vert (13 min), puis fiche de révision **distribuée sur papier** ;
   - les élèves ne sont pas allés plus loin que la question 5 du TP (voir le 30 novembre) : la diapo de retour reprend les questions 1 à 5 (code source, modification « chez soi », requêtes) et présente le cadenas et les cookies comme **pas vus en TP, mais à l'interrogation** ;
-  - le TP de 8 h (`TP_SNT_RS_Suggestions`, groupe 1) est maintenu ;
+  - le TP de 8 h (groupe 1) est maintenu, mais devient le 3 décembre `TP_SNT_Python_PremiersPas` (voir plus haut) ;
   - progression : S2 finit le 11, journal du 2 décembre ; avertissement « S7 : il manque 1 semaine », accepté (retard voulu).
 - **D1, 12 h** : `COURS_TermSIN_Lampadaire_Minuterie`, maintenu. **Bonus ★** ajoutés en fin de fiche, non obligatoires (+0,5 chacun, plafond 20) :
   - A, un fondu par paliers (77 / 54 / 30 %) ;

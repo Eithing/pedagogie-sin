@@ -413,5 +413,11 @@
     "2nde_SNT/S2_Le_Web/slides/S2_Cours_Revision-Web/COURS_SNT_Web_Revision.html",
     "2nde_SNT/S2_Le_Web/slides/S2_Cours_Revision-Web/SLIDES_COURS_SNT_Web_Revision.pdf",
     "2nde_SNT/S2_Le_Web/prof/S2_Cours_Revision-Web/PRONOTE_COURS_SNT_Web_Revision.txt"
+  ],
+  "sources/tp/TP_SNT_Python_PremiersPas.md": [
+    "2nde_SNT/S3_Reseaux_sociaux/eleve/S3_TP_Premiers-pas-Python/ELEVE_TP_SNT_Python_PremiersPas.pdf",
+    "2nde_SNT/S3_Reseaux_sociaux/prof/S3_TP_Premiers-pas-Python/PROF_TP_SNT_Python_PremiersPas.pdf",
+    "2nde_SNT/S3_Reseaux_sociaux/prof/S3_TP_Premiers-pas-Python/PRONOTE_TP_SNT_Python_PremiersPas.txt",
+    "2nde_SNT/S3_Reseaux_sociaux/eleve/S3_TP_Premiers-pas-Python/club_hand_amis.py"
   ]
 }

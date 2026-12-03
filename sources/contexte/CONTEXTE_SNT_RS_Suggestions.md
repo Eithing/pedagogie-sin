@@ -1,11 +1,11 @@
 ---
-titre: "Amener la séance : « Vous connaissez peut-être… », premier TP des réseaux sociaux (2nde)"
+titre: "Amener la séance : « Vous connaissez peut-être… », deuxième TP des réseaux sociaux (2nde)"
 niveau: SNT (2nde)
 sequence: S3
 court: Suggestions d'amis
 type: contexte
 competences: [RS.4, RS.5, PY.1]
-accroche: "2nde, TP en demi-groupe : groupe 1 le vendredi 4 décembre à 8 h, groupe 2 le vendredi 11 décembre. Premier contact avec le thème, sans cours préalable. À lire avant : la présentation, le plan de bataille, de quoi raconter, et la solution testée."
+accroche: "2nde, TP en demi-groupe : groupe 1 le vendredi 18 décembre à 8 h, groupe 2 le vendredi 8 janvier, après le TP « Premiers pas en Python ». Premier contact avec les graphes, sans cours préalable. À lire avant : la présentation, le plan de bataille, de quoi raconter, et la solution testée."
 ---
 
 ::: info En une phrase, pour les élèves
@@ -23,7 +23,7 @@ accroche: "2nde, TP en demi-groupe : groupe 1 le vendredi 4 décembre à 8 h, gr
 | **30 à 50 min : missions** | Chaque question validée **à l'écran**. La question 6 est la plus longue : je la montre au tableau si plus de la moitié bloque. |
 | **50 à 55 min : bilan** | Question 7 à l'oral avec toute la classe, puis lecture de la trace écrite. Fiches ramassées à la porte. |
 
-**Le 4 décembre (groupe 1)** : la révision du Web est à 9 h (l'interrogation passe au 11). Ne pas en parler pendant le TP : c'est un autre thème. Les laisser sortir à l'heure.
+**Le lien avec le TP précédent** (« Premiers pas en Python ») : au démarrage de Basthon, montrer que `amis` est le même genre de carnet que celui du club de hand, et que la boucle de la question 5 est celle de la mission 5. Le 18 décembre est le dernier jour avant les vacances : les laisser sortir à l'heure.
 
 ### La présentation au tableau (4 minutes)
 

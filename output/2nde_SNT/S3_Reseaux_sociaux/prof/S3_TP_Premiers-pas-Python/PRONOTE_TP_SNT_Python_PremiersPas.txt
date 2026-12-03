@@ -1,0 +1,13 @@
+﻿=== 2nde, TP du 1er demi-groupe (vendredi 4 décembre, 8 h) ===
+Titre de la séance :
+S3 Les réseaux sociaux — TP : premiers pas en Python (afficher, variables, listes, boucle, réseau d'amis)
+
+Description :
+S3 Les réseaux sociaux, TP en demi-groupe sur Basthon : premier contact avec Python, en prédisant puis en vérifiant (print, variables, listes, boucle for, dictionnaire d'un réseau d'amis), pour préparer le TP « suggestions d'amis ». Noté /20.
+
+=== 2nde, TP du 2e demi-groupe (vendredi 11 décembre, 8 h) ===
+Titre de la séance :
+S3 Les réseaux sociaux — TP : premiers pas en Python (afficher, variables, listes, boucle, réseau d'amis)
+
+Description :
+S3 Les réseaux sociaux, TP en demi-groupe sur Basthon : premier contact avec Python, en prédisant puis en vérifiant (print, variables, listes, boucle for, dictionnaire d'un réseau d'amis), pour préparer le TP « suggestions d'amis ». Noté /20.
