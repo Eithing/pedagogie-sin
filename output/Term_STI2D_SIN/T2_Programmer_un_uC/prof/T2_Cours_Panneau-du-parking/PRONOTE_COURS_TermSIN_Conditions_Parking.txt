@@ -3,4 +3,4 @@ Titre de la séance :
 T2 Traiter l'information par programme — Séance : le panneau du parking, if / elif / else sans se tromper
 
 Description :
-Reprise des conditions, heure commune D2 + D3, sur table, sans PC : exécuter à la main un if / elif / else, trouver pourquoi l'ordre des tests fait mentir le panneau du parking, écrire le calcul du tarif. Défis bonus pour ceux qui finissent tôt. Fiche notée /20 par compétences.
+Reprise des conditions, heure commune D2 + D3, sur table, sans PC : six temps au tableau avec schémas, chacun suivi d'une courte activité (exécuter à la main, trouver pourquoi l'ordre des tests fait mentir le panneau, écrire le calcul du tarif). Fiche notée /20 par compétences, défis bonus.

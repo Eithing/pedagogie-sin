@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" font-family="Calibri, Arial, sans-serif" font-size="15">
+  <rect width="760" height="250" fill="#ffffff"/>
+  <text x="380" y="22" text-anchor="middle" font-size="16" font-weight="bold">Chaque test, dans l'ordre, prend sa part de la règle des places (de 0 à 40)</text>
+
+  <!-- Bon ordre -->
+  <text x="20" y="58" font-weight="bold" fill="#15803d">Bon ordre</text>
+  <text x="20" y="76" font-size="13" font-family="Consolas, monospace" fill="#475569">== 0, puis &lt;= 10, puis else</text>
+  <rect x="250" y="44" width="16" height="36" fill="#ef4444"/>
+  <rect x="266" y="44" width="160" height="36" fill="#f59e0b"/>
+  <rect x="426" y="44" width="314" height="36" fill="#22c55e"/>
+  <text x="258" y="98" text-anchor="middle" font-size="12" fill="#b91c1c">0</text>
+  <text x="346" y="67" text-anchor="middle" fill="#fff" font-weight="bold">1 à 10</text>
+  <text x="583" y="67" text-anchor="middle" fill="#fff" font-weight="bold">11 et plus</text>
+  <text x="258" y="114" text-anchor="middle" font-size="12" fill="#b91c1c">COMPLET</text>
+  <text x="346" y="98" text-anchor="middle" font-size="13" fill="#b45309">PRESQUE COMPLET</text>
+  <text x="583" y="98" text-anchor="middle" font-size="13" fill="#15803d">LIBRE</text>
+
+  <!-- Mauvais ordre -->
+  <text x="20" y="160" font-weight="bold" fill="#b91c1c">Samedi</text>
+  <text x="20" y="178" font-size="13" font-family="Consolas, monospace" fill="#475569">&lt;= 10, puis == 0, puis else</text>
+  <rect x="250" y="146" width="176" height="36" fill="#f59e0b"/>
+  <rect x="426" y="146" width="314" height="36" fill="#22c55e"/>
+  <text x="338" y="169" text-anchor="middle" fill="#fff" font-weight="bold">0 à 10</text>
+  <text x="583" y="169" text-anchor="middle" fill="#fff" font-weight="bold">11 et plus</text>
+  <text x="338" y="200" text-anchor="middle" font-size="13" fill="#b45309">PRESQUE COMPLET… même à 0 !</text>
+  <text x="583" y="200" text-anchor="middle" font-size="13" fill="#15803d">LIBRE</text>
+  <path d="M258 146 L258 128" stroke="#b91c1c" stroke-width="2"/>
+  <text x="270" y="132" font-size="13" fill="#b91c1c">et == 0 ? Plus rien à prendre : il ne sert jamais</text>
+
+  <rect x="20" y="214" width="720" height="30" rx="6" fill="#fff7ed" stroke="#f59e0b"/>
+  <text x="380" y="234" text-anchor="middle">On range les tests <tspan font-weight="bold">du plus étroit au plus large</tspan> : le plus étroit se sert en premier.</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" font-family="Calibri, Arial, sans-serif" font-size="15">
+  <rect width="760" height="190" fill="#ffffff"/>
+  <text x="380" y="22" text-anchor="middle" font-size="16" font-weight="bold">La règle des durées (en minutes), coupée aux bornes du cahier des charges</text>
+
+  <!-- Zones : 0-30, 31-120, 121-240, >240 -->
+  <rect x="40" y="50" width="100" height="40" fill="#22c55e"/>
+  <rect x="140" y="50" width="200" height="40" fill="#3b82f6"/>
+  <rect x="340" y="50" width="200" height="40" fill="#f59e0b"/>
+  <rect x="540" y="50" width="180" height="40" fill="#ef4444"/>
+  <path d="M720 50 L740 70 L720 90 Z" fill="#ef4444"/>
+  <g fill="#fff" font-weight="bold" text-anchor="middle">
+    <text x="90" y="76">0 €</text><text x="240" y="76">2 €</text><text x="440" y="76">5 €</text><text x="630" y="76">10 €</text>
+  </g>
+  <g font-size="14" text-anchor="middle" fill="#334155">
+    <text x="40" y="108">0</text><text x="140" y="108">30</text><text x="340" y="108">120</text><text x="540" y="108">240</text>
+  </g>
+  <g stroke="#334155" stroke-width="2"><line x1="140" y1="44" x2="140" y2="96"/><line x1="340" y1="44" x2="340" y2="96"/><line x1="540" y1="44" x2="540" y2="96"/></g>
+
+  <!-- Tests -->
+  <g font-family="Consolas, monospace" font-size="14" text-anchor="middle">
+    <text x="90" y="136" fill="#15803d">if duree &lt;= 30</text>
+    <text x="240" y="136" fill="#1d4ed8">elif duree &lt;= 120</text>
+    <text x="440" y="136" fill="#b45309">elif duree &lt;= 240</text>
+    <text x="630" y="136" fill="#b91c1c">else</text>
+  </g>
+  <text x="90" y="156" text-anchor="middle" font-size="12" fill="#475569">1er, le plus étroit</text>
+  <text x="240" y="156" text-anchor="middle" font-size="12" fill="#475569">on sait déjà : plus de 30</text>
+  <text x="440" y="156" text-anchor="middle" font-size="12" fill="#475569">on sait déjà : plus de 120</text>
+  <text x="630" y="156" text-anchor="middle" font-size="12" fill="#475569">tout le reste, sans condition</text>
+  <text x="380" y="182" text-anchor="middle" font-size="13" fill="#7c2d12">« jusqu'à 30 min compris » : 30 est dans la zone verte, donc <tspan font-family="Consolas, monospace">&lt;=</tspan></text>
+</svg>
