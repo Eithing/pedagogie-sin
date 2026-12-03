@@ -17,6 +17,7 @@
 //   Fichiers joints (front matter « fichiers: ») : copiés dans eleve/
 //   Document réponse (« document_reponse: true ») : eleve/REPONSES_<nom>.docx
 //   Fiche élève éditable (« fiche_docx: true ») : eleve/ELEVE_<nom>.docx, à retoucher sous Word / LibreOffice
+//   Grille de compétences (« grille: ») : prof/GRILLE_<nom>.xlsx, compétences par élève et note calculée
 // output/.manifest.json mémorise ce que chaque source a produit : les fichiers devenus inutiles
 // (source renommée ou supprimée, ancien rangement) sont effacés automatiquement.
 import fs from 'node:fs';
@@ -29,6 +30,7 @@ import { rendreProgression } from './lib/progression.mjs';
 import { ouvrirNavigateur, genererPdf } from './lib/pdf.mjs';
 import { genererDocx, genererFicheDocx } from './lib/docx.mjs';
 import { htmlAutonome } from './lib/autonome.mjs';
+import { genererGrilleXlsx } from './lib/grille.mjs';
 
 const args = process.argv.slice(2);
 const htmlSeul = args.includes('--html');
@@ -141,6 +143,14 @@ async function construire(fichier, config, manifeste) {
     const cible = path.join(dossierDe(doc.meta, nom, config, 'prof'), `PRONOTE_${nom}.txt`);
     fs.mkdirSync(path.dirname(cible), { recursive: true });
     fs.writeFileSync(cible, fichierPronote(doc.meta, nom, config));
+    produits.push(cible);
+    console.log(`    → ${relSortie(cible)}`);
+  }
+
+  // Grille de compétences (« grille: ») : tableur, une ligne par élève, un niveau par compétence, note calculée
+  if (doc.meta.grille && !htmlSeul) {
+    const cible = path.join(dossierDe(doc.meta, nom, config, 'prof'), `GRILLE_${nom}.xlsx`);
+    await genererGrilleXlsx(doc.meta, doc.corps, cible);
     produits.push(cible);
     console.log(`    → ${relSortie(cible)}`);
   }

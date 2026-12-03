@@ -96,6 +96,12 @@ type: [tp / td / cadrage]
 duree: [X h YY min]
 bareme: 20
 competences: [codes tels qu'écrits dans referentiels/]
+grille:                          # évaluation par compétences : une question notée = une compétence
+  - competence: "Utiliser une liste"   # intitulé court (colonne du tableur)
+    bo: PY.1                          # code officiel, présent dans competences:
+    questions: [2]
+    acquis: "ce qu'on observe au niveau acquis"
+    maitrise: "facultatif"
 materiel: [outils de materiel/labo-baggio.md]     # obligatoire pour un TP
 illustration: img/<sujet>/illustration.svg
 accroche: [une phrase]
@@ -137,7 +143,7 @@ accroche: [une phrase]
 :::
 
 ## 4. Barème & Grille d'Évaluation
-[Barème par question + grille critériée (templates/grille-evaluation.md)]
+<!-- grille -->   (tableau généré depuis le champ « grille: » ; sinon grille critériée de templates/grille-evaluation.md)
 ```
 
 * **Pas de titre `#` dans le corps** : le cartouche (titre, niveau, durée, compétences, Nom / Prénom / Classe / Note) est généré depuis le front matter.

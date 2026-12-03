@@ -6,6 +6,7 @@ import { lireDocument, valider, appliquerSujet, estNote } from './document.mjs';
 import { verifierFormules, RACINE } from './render.mjs';
 import { validerSeance } from './seance.mjs';
 import { validerProgression } from './progression.mjs';
+import { validerGrille, insererGrille } from './grille.mjs';
 
 export { RACINE };
 
@@ -143,6 +144,8 @@ export function analyser(fichier, config) {
     resume = ` (${seqs.length} séquences : ${seqs.filter((s) => s.etat === 'fait').length} réalisées, ${seqs.filter((s) => s.etat === 'en-cours').length} en cours)`;
   } else {
     res = valider(doc, config);
+    // Évaluation par compétences (champ « grille: »)
+    validerGrille(doc.meta, doc.corps).forEach((msg) => res.erreurs.push({ ligne: null, msg }));
     if (!doc.meta.pronote && doc.meta.type !== 'contexte') res.avertissements.push({ ligne: null, msg: 'Champ « pronote: » absent (titre + description de séance) : texte Pronote construit automatiquement' });
     for (const t of [].concat(doc.meta.pronote ?? [])) {
       if (!t?.titre || !t?.description) res.erreurs.push({ ligne: null, msg: 'Champ « pronote: » : il faut un « titre » et une « description » (1 à 2 lignes)' });
@@ -174,5 +177,7 @@ export function analyser(fichier, config) {
   const tri = (a, b) => (a.ligne ?? 0) - (b.ligne ?? 0);
   res.erreurs.sort(tri).forEach((d) => console.log(`    ERREUR  ${ligne(d)}${d.msg}`));
   res.avertissements.sort(tri).forEach((d) => console.log(`    avert.  ${ligne(d)}${d.msg}`));
+  // Tableau de la grille de compétences inséré à la place de « <!-- grille --> » (après validation)
+  if (doc.meta.grille) doc.corps = insererGrille(doc.meta, doc.corps);
   return { doc, seance, progression, ok: res.erreurs.length === 0 };
 }
