@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Calibri, Arial, sans-serif" font-size="15">
+  <rect width="760" height="330" fill="#ffffff"/>
+  <text x="380" y="26" text-anchor="middle" font-size="17" font-weight="bold">if / elif / else : on teste de haut en bas, le premier test vrai gagne</text>
+
+  <!-- Panneau d'entree du parking -->
+  <rect x="102" y="170" width="16" height="12" fill="#94a3b8"/>
+  <rect x="70" y="180" width="80" height="6" rx="2" fill="#94a3b8"/>
+  <rect x="20" y="50" width="180" height="120" rx="8" fill="#0f172a" stroke="#475569" stroke-width="3"/>
+  <text x="110" y="76" text-anchor="middle" fill="#cbd5e1" font-size="13">PARKING DU LYCÉE</text>
+  <text x="110" y="112" text-anchor="middle" fill="#fbbf24" font-size="20" font-weight="bold">PRESQUE</text>
+  <text x="110" y="136" text-anchor="middle" fill="#fbbf24" font-size="20" font-weight="bold">COMPLET</text>
+  <text x="110" y="159" text-anchor="middle" fill="#cbd5e1" font-size="13">7 places libres</text>
+  <text x="110" y="196" text-anchor="middle" font-size="13" fill="#475569">le capteur compte :</text>
+  <text x="110" y="216" text-anchor="middle" font-family="Consolas, monospace" font-size="16" font-weight="bold">places = 7</text>
+
+  <!-- Chaine des tests -->
+  <g font-family="Consolas, monospace" font-size="15">
+    <rect x="240" y="52" width="230" height="44" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+    <text x="355" y="80" text-anchor="middle">if places == 0:</text>
+    <rect x="240" y="132" width="230" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>
+    <text x="355" y="160" text-anchor="middle">elif places &lt;= 10:</text>
+    <rect x="240" y="212" width="230" height="44" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="355" y="240" text-anchor="middle" fill="#94a3b8">else:</text>
+  </g>
+  <g stroke="#334155" stroke-width="2" fill="none">
+    <path d="M355 96 L355 128"/><path d="M349 121 L355 128 L361 121"/>
+  </g>
+  <text x="366" y="118" font-size="13" fill="#dc2626">7 == 0 ? faux, on descend</text>
+  <path d="M355 176 L355 208" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+  <text x="366" y="198" font-size="13" fill="#94a3b8">jamais lu : on a déjà trouvé</text>
+
+  <!-- Resultats -->
+  <g stroke-width="2" fill="none">
+    <path d="M470 74 L530 74" stroke="#cbd5e1" stroke-dasharray="5 4"/>
+    <path d="M470 154 L530 154" stroke="#16a34a"/><path d="M523 148 L530 154 L523 160" stroke="#16a34a"/>
+    <path d="M470 234 L530 234" stroke="#cbd5e1" stroke-dasharray="5 4"/>
+  </g>
+  <text x="540" y="79" fill="#94a3b8">« COMPLET » : sauté</text>
+  <text x="540" y="152" fill="#15803d" font-weight="bold">« PRESQUE COMPLET »</text>
+  <text x="540" y="171" font-size="13" fill="#15803d">7 &lt;= 10 ? vrai : on affiche</text>
+  <text x="540" y="239" fill="#94a3b8">« LIBRE » : sauté</text>
+
+  <!-- Regle -->
+  <rect x="20" y="270" width="720" height="50" rx="6" fill="#fff7ed" stroke="#f59e0b"/>
+  <text x="380" y="291" text-anchor="middle"><tspan font-weight="bold">Un seul bloc s'exécute</tspan> : le premier dont le test est vrai. Les suivants ne sont même pas lus.</text>
+  <text x="380" y="311" text-anchor="middle"><tspan font-weight="bold">else</tspan> n'a pas de test : il ramasse tous les cas qui restent.</text>
+</svg>

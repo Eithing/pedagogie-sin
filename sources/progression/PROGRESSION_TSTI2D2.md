@@ -37,7 +37,7 @@ sequences:
     etat: fait
     debut: 2026-11-06
     fin: 2026-11-13
-    ressources: [TP_TermSIN_Lampadaire_Wokwi, AUTO_TermSIN_Lampadaire_Wokwi, AUTO_TermSIN_Lampadaire_Pieton, COURS_TermSIN_Python_Jeu, TP_TermSIN_Python_Reflexes, TP_TermSIN_Python_Memoire]
+    ressources: [TP_TermSIN_Lampadaire_Wokwi, AUTO_TermSIN_Lampadaire_Wokwi, AUTO_TermSIN_Lampadaire_Pieton, COURS_TermSIN_Python_Jeu, COURS_TermSIN_Conditions_Parking, TP_TermSIN_Python_Reflexes, TP_TermSIN_Python_Memoire]
   - ref: T3
     semaines: 6
     etat: en-cours
@@ -75,6 +75,8 @@ journal:
     texte: "Bilan du 27 novembre : le TP « jeu des réflexes » était correct ; on continue dans ce genre, sans heure de cours avant. Bloc de 3 h du 4 décembre : 15 min au tableau sur les listes (l'« Écho humain »), puis TP noté « Écho, un jeu de mémoire » sur Wokwi (listes, append, boucle for, break). Heure commune : « le parking s'agrandit », note de fin de C1, sur table, avec des défis bonus pour ceux qui finissent vite."
   - date: 2026-12-02
     texte: "Le 27 novembre, les élèves se sont arrêtés vers les missions 4 et 5 du jeu des réflexes. Bloc du 4 décembre : 1re heure pour finir les réflexes (missions 5 et 6), avec un programme de reprise à la mission 5 pour ceux qui ont perdu le leur ; puis « Écho » ramené à 2 h : 5 missions notées /20, score et amélioration en bonus (+1 chacun, note plafonnée à 20), défis non notés pour les plus rapides."
+  - date: 2026-12-03
+    texte: "Plus de réseau à l'heure commune pour l'instant : C1 s'arrête sur la séance notée du 27 novembre, sans la note de configuration prévue. Vendredi 4 décembre, heure commune : reprise des conditions if / elif / else (« le panneau du parking »), sur table, notée /20 par compétences, car le elif pose problème. La suite de l'heure commune (client / serveur ou suite de la programmation) reste à décider."
 ---
 
 ## Organisation

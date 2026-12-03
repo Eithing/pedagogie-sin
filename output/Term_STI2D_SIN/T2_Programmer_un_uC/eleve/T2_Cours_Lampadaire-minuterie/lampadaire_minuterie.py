@@ -21,7 +21,7 @@ def regler_lampe(pourcent):
 
 
 while True:
-    n = capteur.read()          # code du CAN : grand quand il fait sombre
+    n = capteur.read()          # code du CAN : grand quand il fait sombre (lecture du capteur)
     presence = pir.value()      # 1 si quelqu'un passe, 0 sinon
     maintenant = time.time()    # l'heure de la carte, en secondes
 

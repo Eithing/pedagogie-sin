@@ -379,7 +379,8 @@
     "Term_STI2D_SIN/C1_Reseau_local/prof/C1_Cours_Configurer-le-parking/DEROULE_COURS_TermSIN_Reseau_Config.pdf",
     "Term_STI2D_SIN/C1_Reseau_local/slides/C1_Cours_Configurer-le-parking/COURS_TermSIN_Reseau_Config.html",
     "Term_STI2D_SIN/C1_Reseau_local/slides/C1_Cours_Configurer-le-parking/SLIDES_COURS_TermSIN_Reseau_Config.pdf",
-    "Term_STI2D_SIN/C1_Reseau_local/prof/C1_Cours_Configurer-le-parking/PRONOTE_COURS_TermSIN_Reseau_Config.txt"
+    "Term_STI2D_SIN/C1_Reseau_local/prof/C1_Cours_Configurer-le-parking/PRONOTE_COURS_TermSIN_Reseau_Config.txt",
+    "Term_STI2D_SIN/C1_Reseau_local/prof/C1_Cours_Configurer-le-parking/GRILLE_COURS_TermSIN_Reseau_Config.xlsx"
   ],
   "sources/tp/TP_TermSIN_Python_Memoire.md": [
     "Term_STI2D_SIN/T2_Programmer_un_uC/eleve/T2_TP_Jeu-de-memoire/ELEVE_TP_TermSIN_Python_Memoire.pdf",
@@ -422,5 +423,14 @@
     "2nde_SNT/S3_Reseaux_sociaux/slides/S3_Cours_Python-1-Variables/SLIDES_COURS_SNT_Python_Variables.pdf",
     "2nde_SNT/S3_Reseaux_sociaux/prof/S3_Cours_Python-1-Variables/PRONOTE_COURS_SNT_Python_Variables.txt",
     "2nde_SNT/S3_Reseaux_sociaux/prof/S3_Cours_Python-1-Variables/GRILLE_COURS_SNT_Python_Variables.xlsx"
+  ],
+  "sources/cours/COURS_TermSIN_Conditions_Parking.md": [
+    "Term_STI2D_SIN/T2_Programmer_un_uC/eleve/T2_Cours_Panneau-du-parking/ELEVE_COURS_TermSIN_Conditions_Parking.pdf",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/prof/T2_Cours_Panneau-du-parking/PROF_COURS_TermSIN_Conditions_Parking.pdf",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/prof/T2_Cours_Panneau-du-parking/DEROULE_COURS_TermSIN_Conditions_Parking.pdf",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/slides/T2_Cours_Panneau-du-parking/COURS_TermSIN_Conditions_Parking.html",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/slides/T2_Cours_Panneau-du-parking/SLIDES_COURS_TermSIN_Conditions_Parking.pdf",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/prof/T2_Cours_Panneau-du-parking/PRONOTE_COURS_TermSIN_Conditions_Parking.txt",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/prof/T2_Cours_Panneau-du-parking/GRILLE_COURS_TermSIN_Conditions_Parking.xlsx"
   ]
 }

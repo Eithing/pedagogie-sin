@@ -70,4 +70,4 @@ Le 27, le cadre « une règle, un exercice, seul et en silence » a tenu. On le 
 
 ### Si la classe décroche
 
-Je m'arrête, debout face à la classe, sans parler, jusqu'au silence. Puis : « Il reste deux missions. Elles valent 11 points. Je reprends le minuteur. » Si un élève continue, je vais me placer à côté de sa table jusqu'à la fin de la mission, sans un mot.
+Je m'arrête, debout face à la classe, sans parler, jusqu'au silence. Puis : « Il reste deux missions. C'est là que se joue la note. Je reprends le minuteur. » Si un élève continue, je vais me placer à côté de sa table jusqu'à la fin de la mission, sans un mot.

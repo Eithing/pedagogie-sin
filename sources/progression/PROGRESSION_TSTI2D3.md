@@ -31,7 +31,7 @@ sequences:
     etat: en-cours
     debut: 2026-11-03
     fin: 2026-12-04
-    ressources: [COURS_TermSIN_Lampadaire_Etats, AUTO_TermSIN_Lampadaire_Programme, COURS_TermSIN_Lampadaire_PasAPas]
+    ressources: [COURS_TermSIN_Lampadaire_Etats, AUTO_TermSIN_Lampadaire_Programme, COURS_TermSIN_Lampadaire_PasAPas, COURS_TermSIN_Conditions_Parking]
   - { ref: T3, semaines: 6 }
   - { ref: T4, semaines: 5 }
   - { ref: T5, semaines: fin }
@@ -71,6 +71,8 @@ journal:
     texte: "Le 24 novembre, les élèves ont peu avancé sur « le lampadaire pas à pas ». Mardi 1er décembre : ils reprennent la même fiche pour la finir, à la place de la minuterie, qui n'est pas faite. Cette séance clôt T2 ; T3 commence le 8 décembre."
   - date: 2026-12-02
     texte: "Mardi 1er décembre : les D3 ont repris « le lampadaire pas à pas » (lire, décider, agir) ; presque tous sont arrivés à la dernière étape (le crépuscule), sans la finir. Mardi 8 décembre : repartir de là (séance à préparer) ; T2 se prolonge donc d'une semaine pour les D3. Heure commune du 4 décembre inchangée."
+  - date: 2026-12-03
+    texte: "Plus de réseau à l'heure commune pour l'instant : C1 s'arrête sur la séance notée du 27 novembre, sans la note de configuration prévue. Vendredi 4 décembre, heure commune : reprise des conditions if / elif / else (« le panneau du parking »), sur table, notée /20 par compétences, car le elif pose problème. La suite de l'heure commune (client / serveur ou suite de la programmation) reste à décider."
 ---
 
 ## Organisation
