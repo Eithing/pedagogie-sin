@@ -13,6 +13,11 @@ Ce fichier remplace la mémoire de conversation entre les postes (PC fixe, porta
   - règle ajoutée dans `CLAUDE.md`, la charte et le gabarit de grille. Les anciens documents notés n'ont pas de `grille:` : à ajouter quand on les reprend.
 - **`TP_SNT_RS_Suggestions` décalé** : groupe 1 le 18 décembre, groupe 2 le 8 janvier (Pronote, prof et fiche contexte mis à jour). Progression : ressources de S3, journal du 3 décembre.
 
+- **Puis, « on va trop vite sur du code complexe »** : l'enseignant veut décomposer, une notion par séance, en expliquant d'abord (« on voit les variables, j'explique ; ensuite les listes, ensuite les conditions… »). Fait :
+  - **`COURS_SNT_Python_Variables`** remplace le TP « Premiers pas » (supprimé) pour le **4 décembre à 8 h** (groupe 1) et le 11 (groupe 2) : séance de cours de 55 min en demi-groupe (diapos + déroulé + fiche), une seule notion, `print` et les variables ; cycle « j'explique (diapo + démonstration sur Basthon) → ils essaient → correction » ; tableau de suivi ; notée /20 par compétences (afficher 3, créer et utiliser une variable 4, modifier et suivre une variable 4 + 6, lire une erreur 3), tableur `GRILLE_` produit ; schéma `sources/cours/img/python/variable-pas-a-pas.svg` ;
+  - la chaîne insère maintenant la grille aussi dans le barème d'une séance de cours (`::: prof Barème` contenant `<!-- grille -->`) : fiche prof et déroulé ;
+  - série « Python pas à pas » proposée dans le journal de la progression : listes (18 décembre / 8 janvier), conditions (15 / 22 janvier), boucles (29 janvier / 5 février), puis `TP_SNT_RS_Suggestions` (date à fixer ; Pronote et fiche contexte mis à jour). **À confirmer par l'enseignant**, ainsi que l'ordre exact des notions et la place du dictionnaire. `club_hand_amis.py` et `img/reseaux_sociaux/python-boites.svg` sont gardés pour la suite.
+
 ## 2 décembre 2026 : vendredi 4 décembre réorganisé
 
 - **Ce que l'enseignant a dit** :

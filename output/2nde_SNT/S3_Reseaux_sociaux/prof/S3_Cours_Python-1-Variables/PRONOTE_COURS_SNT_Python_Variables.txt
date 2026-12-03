@@ -1,0 +1,13 @@
+﻿=== 2nde, TP du 1er demi-groupe (vendredi 4 décembre, 8 h) ===
+Titre de la séance :
+S3 Les réseaux sociaux — Séance : Python pas à pas (1), afficher et ranger dans une variable
+
+Description :
+S3, demi-groupe sur Basthon, première séance de Python, une seule notion : afficher avec print, créer une variable, la modifier et la suivre ligne par ligne. Évalué par compétences, noté /20.
+
+=== 2nde, TP du 2e demi-groupe (vendredi 11 décembre, 8 h) ===
+Titre de la séance :
+S3 Les réseaux sociaux — Séance : Python pas à pas (1), afficher et ranger dans une variable
+
+Description :
+S3, demi-groupe sur Basthon, première séance de Python, une seule notion : afficher avec print, créer une variable, la modifier et la suivre ligne par ligne. Évalué par compétences, noté /20.

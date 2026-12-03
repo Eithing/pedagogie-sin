@@ -64,9 +64,10 @@ export function validerGrille(meta, corps) {
 }
 
 // Tableau Markdown de la grille, inséré à la place de « <!-- grille --> »
-export function insererGrille(meta, corps) {
+// « source » : le document entier, d'où viennent les points des questions (par défaut, corps lui-même)
+export function insererGrille(meta, corps, source = corps) {
   if (!meta.grille || !REPERE.test(corps)) return corps;
-  const cs = competencesGrille(meta, corps);
+  const cs = competencesGrille(meta, source);
   const total = cs.reduce((s, c) => s + c.points, 0);
   const lignes = [
     '| Compétence évaluée | Questions | Non acquis (0) | En cours (⅓) | Acquis (⅔) | Maîtrisé (tout) | Points |',

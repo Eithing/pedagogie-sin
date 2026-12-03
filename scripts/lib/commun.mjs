@@ -178,6 +178,15 @@ export function analyser(fichier, config) {
   res.erreurs.sort(tri).forEach((d) => console.log(`    ERREUR  ${ligne(d)}${d.msg}`));
   res.avertissements.sort(tri).forEach((d) => console.log(`    avert.  ${ligne(d)}${d.msg}`));
   // Tableau de la grille de compétences inséré à la place de « <!-- grille --> » (après validation)
-  if (doc.meta.grille) doc.corps = insererGrille(doc.meta, doc.corps);
+  if (doc.meta.grille) {
+    // Séance de cours : le barème (bloc « prof Barème ») a déjà été extrait du corps (fiche prof et déroulé)
+    const inserer = (b) => insererGrille(doc.meta, b, doc.corps);
+    if (seance?.seance) {
+      seance.seance.bareme = seance.seance.bareme.map(inserer);
+      seance.seance.avant.prof = seance.seance.avant.prof.map(inserer);
+      for (const e of seance.seance.etapes) if (e.prof) e.prof = e.prof.map(inserer);
+    }
+    doc.corps = insererGrille(doc.meta, doc.corps);
+  }
   return { doc, seance, progression, ok: res.erreurs.length === 0 };
 }

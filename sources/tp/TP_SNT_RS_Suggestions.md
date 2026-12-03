@@ -4,10 +4,10 @@ niveau: SNT (2nde)
 sequence: S3
 court: Suggestions d'amis
 pronote:
-  - pour: "2nde, TP du 1er demi-groupe (vendredi 18 décembre, 8 h)"
+  - pour: "2nde, TP du 1er demi-groupe (date à fixer, après la série « Python pas à pas »)"
     titre: "Les réseaux sociaux — TP : « Vous connaissez peut-être… », le graphe d'un réseau d'amis (Python)"
     description: "S3 Les réseaux sociaux, TP en demi-groupe : lire le graphe d'un réseau d'amis (nombre d'amis, distance, amis d'amis), puis le programme Python qui fait les suggestions d'amis, et le modifier sur Basthon. Noté /20."
-  - pour: "2nde, TP du 2e demi-groupe (vendredi 8 janvier, 8 h)"
+  - pour: "2nde, TP du 2e demi-groupe (date à fixer, après la série « Python pas à pas »)"
     titre: "Les réseaux sociaux — TP : « Vous connaissez peut-être… », le graphe d'un réseau d'amis (Python)"
     description: "S3 Les réseaux sociaux, TP en demi-groupe : lire le graphe d'un réseau d'amis (nombre d'amis, distance, amis d'amis), puis le programme Python qui fait les suggestions d'amis, et le modifier sur Basthon. Noté /20."
 type: tp
@@ -21,7 +21,7 @@ fichiers: [fichiers/reseau_amis/reseau_amis_classe.py]
 ---
 
 ::: prof
-**Mise en œuvre** : deuxième TP du thème « Réseaux sociaux », en demi-groupe, **noté /20**. Le 1er groupe le vendredi 18 décembre à 8 h, le 2e groupe le vendredi 8 janvier. Même sujet pour les deux groupes. Il vient **après** `TP_SNT_Python_PremiersPas` (groupe 1 le 4 décembre, groupe 2 le 11), qui fait découvrir `print`, les listes, la boucle `for`, l'indentation et le dictionnaire `amis[nom]` : rappeler au début que la question 5 est la même boucle que la mission 5 du club de hand. Aucun cours sur les graphes n'est nécessaire.
+**Mise en œuvre** : deuxième TP du thème « Réseaux sociaux », en demi-groupe, **noté /20**. Date à fixer. Même sujet pour les deux groupes. Il vient **à la fin** de la série « Python pas à pas » (une notion par séance : variables, listes, conditions, boucles), à la demande de l'enseignant le 3 décembre ; le dictionnaire `amis[nom]` doit avoir été vu avant (dans la séance des boucles, ou au début de celle-ci). Aucun cours sur les graphes n'est nécessaire.
 
 **Déroulé** : partie A sur la fiche, **écrans éteints** (20 min) ; partie B sur Basthon (30 min) ; bilan (5 min). Les cases « validé par le professeur » se donnent sur l'écran de l'élève.
 

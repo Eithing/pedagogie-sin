@@ -72,7 +72,7 @@ sequences:
       - "Cyberviolence : article 222-33-2-2 du code pénal et ressources d'aide"
     outils: [Python (Thonny ou Basthon), activités débranchées]
     evaluation: "Évaluation écrite : caractéristiques d'un graphe simple et analyse d'une situation de cyberviolence."
-    ressources: [TP_SNT_Python_PremiersPas, TP_SNT_RS_Suggestions]
+    ressources: [COURS_SNT_Python_Variables, TP_SNT_RS_Suggestions]
     semaines: 4
 
   - id: S4
@@ -186,6 +186,8 @@ journal:
     texte: "Le cours du 4 décembre apparaît annulé dans Pronote (en attente de l'administration) : la fiche de révision n'a pas pu y être déposée. L'interrogation Web passe au vendredi 11 décembre, 9 h. Le 4 à 9 h : retour sur le TP « coulisses » corrigé et interrogation blanche du même format, corrigée en classe, non notée ; fiche de révision distribuée sur papier. Le TP de 8 h (réseaux sociaux, groupe 1) est maintenu. Les réseaux sociaux prennent une semaine de retard en classe entière."
   - date: 2026-12-03
     texte: "Les élèves n'ont jamais écrit de Python : le TP « suggestions d'amis » les y lançait sans préparation. Nouveau TP « Premiers pas en Python » (Basthon, prédire puis vérifier : print, variables, listes, boucle for et indentation, dictionnaire d'un réseau d'amis), noté /20, pour le groupe 1 le 4 décembre et le groupe 2 le 11. Le TP « suggestions d'amis » passe au 18 décembre (groupe 1) et au 8 janvier (groupe 2)."
+  - date: 2026-12-03
+    texte: "Le code va trop vite : l'enseignant veut avancer une notion à la fois (« on voit les variables, j'explique ; ensuite les listes, ensuite les conditions… »). Série « Python pas à pas », en séances rythmées (explication au tableau, démonstration sur Basthon, essai, correction), évaluées par compétences : 1. afficher et variables (groupe 1 le 4 décembre, groupe 2 le 11) ; puis listes, conditions, boucles, une séance chacune (calendrier proposé, à confirmer : listes les 18 décembre et 8 janvier, conditions les 15 et 22 janvier, boucles les 29 janvier et 5 février). Le TP « suggestions d'amis » vient à la fin de la série ; le TP « Premiers pas en Python », qui mélangeait tout, est abandonné."
 ---
 
 ## Intentions pédagogiques
