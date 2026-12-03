@@ -1,5 +1,5 @@
 ﻿Titre de la séance :
-S2 Le Web — Séance : retour sur le TP « coulisses » et interrogation blanche
+S2 Le Web — Séance : retour sur le TP « coulisses » et situations à analyser
 
 Description :
-S2, classe entière, révision avant l'interrogation du 11 décembre : retour sur les erreurs du TP « coulisses d'une page », interrogation blanche du même format que l'interrogation, corrigée en classe. Fiche de révision distribuée. Non noté.
+S2, classe entière, révision avant l'interrogation du 11 décembre : retour sur les erreurs du TP « coulisses d'une page », vrai / faux, puis quatre situations de la vie courante analysées en binôme et discutées en classe (lien piégé, licence d'une image, moteur de recherche, cookies et navigation privée). Fiche de révision distribuée. Non noté.

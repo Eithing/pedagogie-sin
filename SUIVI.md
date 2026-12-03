@@ -20,6 +20,8 @@ Ce fichier remplace la mémoire de conversation entre les postes (PC fixe, porta
 
 - **Fiche élève de `COURS_SNT_Python_Variables` ramenée à 4 pages** à la demande de l'enseignant : la trace écrite reste projetée mais n'est plus imprimée (nouveau drapeau `::: retenir N min | projeter`, documenté dans la charte). Tableur `GRILLE_` : une case vide veut maintenant dire « non évaluée » (retirée du calcul, note ramenée sur le barème), vérifié sous LibreOffice ; un élève qui n'a pas réussi a 0.
 
+- **Révision Web du 4 décembre, 9 h (`COURS_SNT_Web_Revision`)** : à la demande de l'enseignant (« les faire réfléchir sur des sujets, pas des questions balancées »), l'interrogation blanche et sa correction sont remplacées par **quatre situations à analyser** (3 à 4 min en binôme, puis discussion au tableau avec une colonne de mots clés par situation) : le concours trop beau (nom de domaine, https), la photo de l'affiche (licence CC BY-NC, soirée payante), pas les mêmes résultats (index, robots, sponsorisé), les baskets qui me suivent (cookie tiers, navigation privée). Retour sur le TP et vrai / faux gardés (environ 14 min). Fiche élève de 4 pages, texte des situations imprimé ; toujours non notée, fiche de révision papier distribuée à la fin.
+
 ## 2 décembre 2026 : vendredi 4 décembre réorganisé
 
 - **Ce que l'enseignant a dit** :
