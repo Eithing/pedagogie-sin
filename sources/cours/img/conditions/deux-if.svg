@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Calibri, Arial, sans-serif" font-size="15">
+  <rect width="760" height="300" fill="#ffffff"/>
+  <line x1="380" y1="40" x2="380" y2="250" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 5"/>
+
+  <!-- Gauche : if / elif -->
+  <text x="190" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="#15803d">if … elif … else : UNE décision</text>
+  <g font-family="Consolas, monospace" font-size="14">
+    <rect x="40" y="48" width="170" height="36" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+    <text x="125" y="71" text-anchor="middle">if places == 0</text>
+    <rect x="40" y="118" width="170" height="36" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5 4"/>
+    <text x="125" y="141" text-anchor="middle" fill="#94a3b8">elif places &lt;= 10</text>
+    <rect x="40" y="188" width="170" height="36" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5 4"/>
+    <text x="125" y="211" text-anchor="middle" fill="#94a3b8">else</text>
+  </g>
+  <path d="M210 66 L250 66" stroke="#16a34a" stroke-width="2.5"/><path d="M243 60 L251 66 L243 72" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <text x="258" y="71" font-weight="bold" fill="#15803d">COMPLET</text>
+  <text x="258" y="92" font-size="13" fill="#15803d">puis on sort : fini</text>
+  <text x="125" y="108" text-anchor="middle" font-size="12" fill="#94a3b8">pas lu</text>
+  <text x="125" y="178" text-anchor="middle" font-size="12" fill="#94a3b8">pas lu</text>
+  <text x="190" y="246" text-anchor="middle" font-size="14">places = 0 → <tspan font-weight="bold">un</tspan> message</text>
+
+  <!-- Droite : deux if -->
+  <text x="570" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="#b91c1c">if … puis if … else : DEUX décisions</text>
+  <g font-family="Consolas, monospace" font-size="14">
+    <rect x="410" y="48" width="170" height="36" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+    <text x="495" y="71" text-anchor="middle">if places == 0</text>
+    <rect x="410" y="148" width="170" height="36" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+    <text x="495" y="171" text-anchor="middle">if places &lt;= 10</text>
+  </g>
+  <path d="M580 66 L620 66" stroke="#16a34a" stroke-width="2.5"/><path d="M613 60 L621 66 L613 72" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <text x="628" y="71" font-weight="bold" fill="#15803d">COMPLET</text>
+  <path d="M495 84 L495 144" stroke="#b91c1c" stroke-width="2.5"/><path d="M489 136 L495 145 L501 136" fill="none" stroke="#b91c1c" stroke-width="2.5"/>
+  <text x="505" y="112" font-size="13" fill="#b91c1c">on continue quand même !</text>
+  <path d="M580 166 L620 166" stroke="#16a34a" stroke-width="2.5"/><path d="M613 160 L621 166 L613 172" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <text x="628" y="163" font-weight="bold" fill="#b45309">PRESQUE</text>
+  <text x="628" y="181" font-weight="bold" fill="#b45309">COMPLET</text>
+  <text x="570" y="246" text-anchor="middle" font-size="14">places = 0 → <tspan font-weight="bold" fill="#b91c1c">deux</tspan> messages</text>
+
+  <rect x="20" y="262" width="720" height="30" rx="6" fill="#fff7ed" stroke="#f59e0b"/>
+  <text x="380" y="282" text-anchor="middle">Un nouveau <tspan font-family="Consolas, monospace" font-weight="bold">if</tspan> repose toujours sa question. <tspan font-family="Consolas, monospace" font-weight="bold">elif</tspan> ne la pose que si tout ce qui précède est faux.</text>
+</svg>

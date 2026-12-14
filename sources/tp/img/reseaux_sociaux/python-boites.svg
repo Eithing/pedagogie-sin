@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" font-family="Calibri, Arial, sans-serif" font-size="15">
+  <rect width="760" height="250" fill="#ffffff"/>
+  <text x="380" y="24" text-anchor="middle" font-size="17" font-weight="bold">Ce que Python garde en mémoire : des boîtes avec une étiquette</text>
+
+  <!-- 1. Variable -->
+  <text x="120" y="56" text-anchor="middle" font-weight="bold" fill="#7c3aed">1. Une variable</text>
+  <rect x="55" y="80" width="130" height="60" rx="6" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+  <rect x="75" y="68" width="90" height="24" rx="4" fill="#7c3aed"/>
+  <text x="120" y="85" text-anchor="middle" fill="#ffffff" font-family="Consolas, monospace">nb_amis</text>
+  <text x="120" y="124" text-anchor="middle" font-size="24" font-weight="bold">2</text>
+  <text x="120" y="168" text-anchor="middle" font-family="Consolas, monospace" font-size="14">nb_amis = 2</text>
+  <text x="120" y="190" text-anchor="middle" font-size="13" fill="#444">une étiquette,</text>
+  <text x="120" y="206" text-anchor="middle" font-size="13" fill="#444">une seule valeur dedans</text>
+
+  <!-- 2. Liste -->
+  <text x="375" y="56" text-anchor="middle" font-weight="bold" fill="#7c3aed">2. Une liste</text>
+  <rect x="285" y="80" width="180" height="60" rx="6" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+  <rect x="310" y="68" width="130" height="24" rx="4" fill="#7c3aed"/>
+  <text x="375" y="85" text-anchor="middle" fill="#ffffff" font-family="Consolas, monospace">amis_de_lea</text>
+  <rect x="297" y="100" width="72" height="30" rx="4" fill="#ffffff" stroke="#999"/>
+  <text x="333" y="121" text-anchor="middle">"Tom"</text>
+  <rect x="381" y="100" width="72" height="30" rx="4" fill="#ffffff" stroke="#999"/>
+  <text x="417" y="121" text-anchor="middle">"Ines"</text>
+  <text x="375" y="168" text-anchor="middle" font-family="Consolas, monospace" font-size="14">["Tom", "Ines"]</text>
+  <text x="375" y="190" text-anchor="middle" font-size="13" fill="#444">plusieurs valeurs, dans l'ordre ;</text>
+  <text x="375" y="206" text-anchor="middle" font-size="13" fill="#444">len(...) les compte : ici 2</text>
+
+  <!-- 3. Dictionnaire -->
+  <text x="625" y="56" text-anchor="middle" font-weight="bold" fill="#7c3aed">3. Un dictionnaire</text>
+  <rect x="520" y="80" width="210" height="96" rx="6" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+  <rect x="590" y="68" width="70" height="24" rx="4" fill="#7c3aed"/>
+  <text x="625" y="85" text-anchor="middle" fill="#ffffff" font-family="Consolas, monospace">amis</text>
+  <g font-size="14">
+    <rect x="532" y="100" width="62" height="22" rx="3" fill="#7c3aed"/>
+    <text x="563" y="116" text-anchor="middle" fill="#ffffff">"Lea"</text>
+    <text x="602" y="116">→ ["Tom", "Ines"]</text>
+    <rect x="532" y="128" width="62" height="22" rx="3" fill="#7c3aed"/>
+    <text x="563" y="144" text-anchor="middle" fill="#ffffff">"Tom"</text>
+    <text x="602" y="144">→ ["Lea", ...]</text>
+    <text x="563" y="168" text-anchor="middle" fill="#444">…</text>
+  </g>
+  <text x="625" y="198" text-anchor="middle" font-family="Consolas, monospace" font-size="14">amis["Lea"]</text>
+  <text x="625" y="218" text-anchor="middle" font-size="13" fill="#444">comme un carnet : on cherche un prénom,</text>
+  <text x="625" y="234" text-anchor="middle" font-size="13" fill="#444">on trouve la liste de ses amis</text>
+</svg>

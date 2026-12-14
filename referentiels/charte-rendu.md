@@ -96,6 +96,12 @@ type: [tp / td / cadrage]
 duree: [X h YY min]
 bareme: 20
 competences: [codes tels qu'écrits dans referentiels/]
+grille:                          # évaluation par compétences : une question notée = une compétence
+  - competence: "Utiliser une liste"   # intitulé court (colonne du tableur)
+    bo: PY.1                          # code officiel, présent dans competences:
+    questions: [2]
+    acquis: "ce qu'on observe au niveau acquis"
+    maitrise: "facultatif"
 materiel: [outils de materiel/labo-baggio.md]     # obligatoire pour un TP
 illustration: img/<sujet>/illustration.svg
 accroche: [une phrase]
@@ -137,7 +143,7 @@ accroche: [une phrase]
 :::
 
 ## 4. Barème & Grille d'Évaluation
-[Barème par question + grille critériée (templates/grille-evaluation.md)]
+<!-- grille -->   (tableau généré depuis le champ « grille: » ; sinon grille critériée de templates/grille-evaluation.md)
 ```
 
 * **Pas de titre `#` dans le corps** : le cartouche (titre, niveau, durée, compétences, Nom / Prénom / Classe / Note) est généré depuis le front matter.
@@ -154,7 +160,7 @@ Un cours n'est **jamais descendant** : c'est une séance qui alterne exposés co
 | `::: slide 4 min \| Titre` | Exposé projeté (contenu de la diapo) | 1 diapo | horaire + titre | — (sauf drapeau `fiche`) |
 | `::: activite 8 min \| Titre \| binome` | Activité élève : consigne | diapo avec minuteur | « ▶ LANCER » + consigne + réponses attendues | section « Activité N » |
 | `::: question N` / `::: reponse L` | Questions de l'activité qui précède | 1 diapo par question si `projeter` | réponses attendues | questions + zones |
-| `::: retenir 5 min` | Trace écrite, mots clés en `[[mot]]` | diapo, mots surlignés | texte complet | texte complet, mots clés en gras |
+| `::: retenir 5 min` | Trace écrite, mots clés en `[[mot]]` | diapo, mots surlignés | texte complet | texte complet, mots clés en gras (drapeau `projeter` : pas imprimée, pour gagner une page) |
 | `::: dire` | Ce que l'enseignant dit / fait à cette étape | — | sous l'étape | — |
 | `::: tableau Titre \| fiche` | Résumé qui reste projeté pendant l'activité qui précède : ni consigne ni questions à l'écran | remplace le contenu de la diapo d'activité (plusieurs blocs : une diapo chacun, même minuteur ; drapeau `papier` au lieu de `fiche` : imprimé sur la fiche seulement, jamais projeté, possible aussi après un slide) | — | avant l'activité si `fiche` |
 | `::: prof` | Note de préparation ou de vigilance | — | encadré « Note » | — |

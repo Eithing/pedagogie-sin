@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le panneau du parking : if, elif, else sans se tromper — Diapos</title>
+
+<style>
+pre code.hljs{display:block;overflow-x:auto;padding:1em}code.hljs{padding:3px 5px}/*!
+  Theme: GitHub
+  Description: Light theme as seen on github.com
+  Author: github.com
+  Maintainer: @Hirse
+  Updated: 2021-05-15
+
+  Outdated base version: https://github.com/primer/github-syntax-light
+  Current colors taken from GitHub's CSS
+*/.hljs{color:#24292e;background:#fff}.hljs-doctag,.hljs-keyword,.hljs-meta .hljs-keyword,.hljs-template-tag,.hljs-template-variable,.hljs-type,.hljs-variable.language_{color:#d73a49}.hljs-title,.hljs-title.class_,.hljs-title.class_.inherited__,.hljs-title.function_{color:#6f42c1}.hljs-attr,.hljs-attribute,.hljs-literal,.hljs-meta,.hljs-number,.hljs-operator,.hljs-selector-attr,.hljs-selector-class,.hljs-selector-id,.hljs-variable{color:#005cc5}.hljs-meta .hljs-string,.hljs-regexp,.hljs-string{color:#032f62}.hljs-built_in,.hljs-symbol{color:#e36209}.hljs-code,.hljs-comment,.hljs-formula{color:#6a737d}.hljs-name,.hljs-quote,.hljs-selector-pseudo,.hljs-selector-tag{color:#22863a}.hljs-subst{color:#24292e}.hljs-section{color:#005cc5;font-weight:700}.hljs-bullet{color:#735c0f}.hljs-emphasis{color:#24292e;font-style:italic}.hljs-strong{color:#24292e;font-weight:700}.hljs-addition{color:#22863a;background-color:#f0fff4}.hljs-deletion{color:#b31d28;background-color:#ffeef0}
+</style>
+
+
+
+
+
+<style>
+/* ==========================================================================
+   Feuille de style des documents SIN (aperçu HTML + PDF A4)
+   Mise en page sobre de fiche de cours : texte noir, cadres fins, peu de couleur.
+   --accent est fourni par la chaîne selon le niveau (pipeline.config.json > themes) ;
+   il ne sert qu'aux filets et à quelques repères.
+   ========================================================================== */
+
+:root {
+  --accent: #2563eb;
+  --texte: #1a1a1a;
+  --texte-doux: #5c5c5c;
+  --bordure: #9a9a9a;
+  --filet: #c8c8c8;
+  --fond-code: #f4f4f4;
+  --ligne-reponse: #bdbdbd;
+  --pas-ligne: 8mm;
+  --activite: #b45309;
+  --retenir: #1d6b38;
+  --violet: #5b3e96;
+}
+
+body {
+  --accent-fonce: color-mix(in srgb, var(--accent) 70%, black);
+  --accent-pale: color-mix(in srgb, var(--accent) 6%, white);
+  --accent-doux: color-mix(in srgb, var(--accent) 22%, white);
+  --activite-pale: color-mix(in srgb, var(--activite) 6%, white);
+  --retenir-pale: color-mix(in srgb, var(--retenir) 6%, white);
+  --violet-pale: color-mix(in srgb, var(--violet) 6%, white);
+  counter-reset: figure;
+}
+
+html { background: #e5e5e5; }
+
+body.document {
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-size: 11pt;
+  line-height: 1.4;
+  color: var(--texte);
+  background: #fff;
+  max-width: 180mm;
+  margin: 0 auto;
+  padding: 12mm 15mm;
+  box-sizing: border-box;
+}
+
+@media print {
+  html { background: none; }
+  body.document { max-width: none; margin: 0; padding: 0; }
+}
+
+/* ---------- Cartouche généré depuis le front matter ---------- */
+.doc-entete {
+  border: 1px solid var(--texte);
+  padding: 8px 12px 10px;
+  margin-bottom: 16px;
+}
+.doc-entete.avec-illustration {
+  display: grid;
+  grid-template-columns: 1fr 40mm;
+  column-gap: 14px;
+}
+.doc-entete.avec-illustration > .doc-identite,
+.doc-entete.avec-illustration > .doc-corrige { grid-column: 1 / -1; }
+.doc-illustration { width: 100%; max-height: 34mm; object-fit: contain; align-self: center; }
+.doc-bandeau {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 9.5pt;
+  color: var(--texte-doux);
+  border-bottom: 1px solid var(--filet);
+  padding-bottom: 3px;
+}
+.doc-type { color: var(--texte); font-weight: 700; }
+.doc-titre {
+  font-size: 16pt;
+  line-height: 1.2;
+  color: #000;
+  margin: 8px 0 4px;
+}
+.doc-accroche { margin: 0 0 6px; font-style: italic; color: var(--texte-doux); }
+.doc-meta { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 0; font-size: 9.5pt; color: var(--texte-doux); }
+.doc-meta div { display: flex; gap: 5px; }
+.doc-meta dt { font-weight: 700; color: var(--texte); }
+.doc-meta dt::after { content: ' :'; }
+.doc-meta dd { margin: 0; }
+.doc-identite {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.6fr 0.6fr auto;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 10pt;
+}
+.champ { border-bottom: 1px dotted var(--texte); padding-top: 12px; }
+.champ span::after { content: ' :'; }
+.doc-note {
+  border: 1px solid var(--texte);
+  min-width: 26mm;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 4px 6px;
+  font-weight: 700;
+}
+.doc-corrige {
+  margin-top: 8px;
+  padding-top: 5px;
+  border-top: 1px solid var(--filet);
+  color: var(--retenir);
+  font-weight: 700;
+  font-size: 10pt;
+}
+
+/* ---------- Titres ---------- */
+.document h1, .document h2, .document h3, .document h4 { break-after: avoid; }
+.document h2 {
+  font-size: 13pt;
+  color: #000;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--texte);
+  margin: 20px 0 8px;
+}
+.document h3 {
+  font-size: 11.5pt;
+  color: #000;
+  margin: 16px 0 6px;
+}
+.document h4 { font-size: 11pt; margin: 12px 0 4px; }
+hr { border: none; border-top: 1px solid var(--filet); margin: 16px 0; }
+.document p, .document ul, .document ol { margin: 5px 0; }
+blockquote {
+  margin: 8px 0;
+  padding: 2px 12px;
+  border-left: 2px solid var(--bordure);
+  font-style: italic;
+}
+.act-meta { color: var(--texte-doux); font-style: italic; font-size: 10pt; margin-top: -4px !important; break-after: avoid; }
+
+/* ---------- Questions ---------- */
+/* Une question reste sur la même page que sa zone de réponse (élève) ou son corrigé (prof). */
+.question {
+  margin: 12px 0 4px;
+  break-inside: avoid;
+}
+.bloc-question { break-inside: avoid; }
+.question-titre {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-weight: 700;
+  color: #000;
+  break-after: avoid;
+}
+.question-points { font-weight: 400; font-size: 10pt; color: var(--texte-doux); }
+.question-points::before { content: '('; }
+.question-points::after { content: ')'; }
+.points-masques .question-points { display: none; }
+.variante-eleve .act-duree { display: none; }
+.question-corps > :first-child { margin-top: 1px; }
+
+/* ---------- Corrigé (version prof) ---------- */
+.reponse {
+  margin: 4px 0 12px;
+  border: 1px solid var(--retenir);
+  padding: 3px 10px 6px;
+  color: #10361d;
+  break-inside: avoid;
+}
+.reponse-titre, .note-prof > header, .note-dire > header, .encadre > header,
+.contexte > header, .problematique > header, .retenir > header {
+  font-size: 10pt;
+  font-weight: 700;
+}
+.reponse-titre { color: var(--retenir); }
+.reponse-titre::after { content: ' :'; }
+.reponse pre.hljs { background: #fff; }
+
+/* ---------- Zone de réponse (version élève) ---------- */
+.zone-reponse {
+  margin: 2px 0 12px;
+  break-inside: avoid;
+}
+.ligne-reponse {
+  height: var(--pas-ligne);
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--ligne-reponse);
+}
+
+/* ---------- Encadrés ---------- */
+.note-prof, .note-dire, .encadre, .problematique {
+  margin: 10px 0;
+  padding: 4px 10px 6px;
+  border: 1px solid var(--bordure);
+  break-inside: avoid;
+}
+.note-prof > header, .note-dire > header, .encadre > header { color: #000; }
+.note-prof { border-color: var(--violet); }
+.note-prof > header { color: var(--violet); }
+.encadre-attention { border-color: var(--activite); }
+.encadre-attention > header { color: var(--activite); }
+
+.contexte {
+  margin: 10px 0;
+  border: 1px solid var(--texte);
+  padding: 4px 10px 8px;
+  break-inside: avoid;
+}
+.contexte > header { color: #000; }
+.contexte-corps::after { content: ''; display: block; clear: both; }
+.contexte-corps p:has(> img:only-child) { float: right; width: 40%; margin: 2px 0 6px 14px; }
+
+.problematique {
+  border-width: 1px 0;
+  border-color: var(--texte);
+  padding: 6px 2px;
+  font-style: italic;
+}
+.problematique > header { font-style: normal; }
+
+.retenir {
+  margin: 14px 0;
+  border: 1.5px solid var(--texte);
+  padding: 4px 12px 8px;
+  break-inside: avoid;
+}
+.retenir > header {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-bottom: 2px;
+}
+
+.doc-ressource {
+  margin: 10px 0;
+  border: 1px solid var(--bordure);
+  break-inside: avoid;
+}
+.doc-ressource > header {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 3px 10px;
+  border-bottom: 1px solid var(--bordure);
+  font-weight: 700;
+  font-size: 10pt;
+}
+.dr-code::after { content: ' —'; }
+.dr-corps { padding: 3px 10px 6px; font-size: 10pt; }
+
+/* ---------- Figures ---------- */
+.figure { margin: 10px 0; text-align: center; break-inside: avoid; counter-increment: figure; }
+.figure img { max-width: 100%; }
+.figure figcaption { font-size: 9.5pt; font-style: italic; color: var(--texte-doux); margin-top: 3px; }
+.figure figcaption::before { content: 'Figure ' counter(figure) ' : '; font-style: normal; }
+
+/* ---------- Texte à trous & QCM ---------- */
+.trou {
+  display: inline-block;
+  width: calc(var(--car) * 0.75em + 1.5em);
+  border-bottom: 1px dotted var(--texte);
+  height: 1.1em;
+  vertical-align: baseline;
+}
+.trou-rempli {
+  background: none;
+  color: var(--retenir);
+  font-weight: 700;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+ul.qcm, ol.qcm { list-style: none; padding-left: 4px; }
+.choix { display: flex; gap: 8px; align-items: baseline; margin: 2px 0; }
+.case {
+  flex: none;
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  border: 1px solid var(--texte);
+  position: relative;
+  top: 0.12em;
+}
+.case.coche::after {
+  content: '';
+  position: absolute;
+  left: 0.25em; top: 0.02em;
+  width: 0.25em; height: 0.5em;
+  border: solid var(--retenir);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.choix.bon { color: var(--retenir); font-weight: 700; }
+
+/* ---------- Code ---------- */
+code, pre { font-family: Consolas, 'Fira Code', monospace; font-variant-ligatures: none; }
+:not(pre) > code {
+  background: var(--fond-code);
+  padding: 0 3px;
+  font-size: 0.92em;
+}
+pre.hljs {
+  background: var(--fond-code);
+  border: 1px solid #dcdcdc;
+  padding: 6px 10px;
+  font-size: 9pt;
+  line-height: 1.35;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 6px 0;
+}
+pre.hljs code { background: none; padding: 0; }
+
+/* ---------- Tableaux ---------- */
+.document table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0;
+  font-size: 10pt;
+}
+.document th {
+  background: #ececec;
+  color: #000;
+  font-weight: 700;
+  text-align: left;
+  border: 1px solid var(--bordure);
+  padding: 4px 7px;
+}
+.document td { border: 1px solid var(--bordure); padding: 4px 7px; vertical-align: top; }
+.document tr { break-inside: avoid; }
+
+/* ---------- Mathématiques ---------- */
+.katex { font-size: 1.05em; }
+eqn, section.eqno { display: block; text-align: center; margin: 6px 0; break-inside: avoid; }
+
+/* ---------- Divers ---------- */
+img { max-width: 100%; }
+.doc-corps img { max-height: 70mm; display: block; margin: 6px auto; }
+.doc-corps .contexte-corps img { max-height: 55mm; }
+.doc-corps .memo-tableau img { max-height: 48mm; }
+.saut-page { break-before: page; }
+.bloc-insecable { break-inside: avoid; }
+.bloc-insecable:has(+ .bloc-question) { break-after: avoid; }
+
+/* ==========================================================================
+   Fiche de déroulé (enseignant)
+   ========================================================================== */
+.frise { display: flex; height: 26px; border: 1px solid var(--texte); margin: 4px 0; }
+.frise-seg {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border-right: 1px solid var(--texte); font-size: 8pt; line-height: 1.1; min-width: 0;
+}
+.frise-seg:last-child { border-right: 0; }
+.frise-seg small { font-size: 7pt; color: var(--texte-doux); }
+.frise-expose, .frise-phase { background: #fff; }
+.frise-activite { background: #d9d9d9; font-weight: 700; }
+.frise-retenir { background: #a6a6a6; font-weight: 700; }
+.frise-legende { display: flex; gap: 16px; font-size: 8.5pt; color: var(--texte-doux); margin-bottom: 10px; }
+.frise-legende span::before { content: ''; display: inline-block; width: 10px; height: 10px; border: 1px solid var(--texte); margin-right: 5px; vertical-align: -1px; }
+.l-expose::before { background: #fff; }
+.l-activite::before { background: #d9d9d9; }
+.l-retenir::before { background: #a6a6a6; }
+
+.prepa { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }
+.bloc-prepa h3 { font-size: 10pt !important; margin: 4px 0 !important; }
+.bloc-prepa ul { padding-left: 16px; margin: 0; font-size: 9.5pt; }
+.liste-cases { list-style: none; padding-left: 0 !important; }
+.liste-cases li { display: flex; gap: 6px; align-items: baseline; }
+
+table.deroule { font-size: 9.5pt; }
+table.deroule th:nth-child(1) { width: 19mm; }
+table.deroule th:nth-child(2) { width: 13mm; }
+table.deroule th:nth-child(4) { width: 7mm; text-align: center; }
+table.deroule tbody tr { break-inside: auto; }
+.col-temps small { display: block; color: var(--texte-doux); }
+.col-diapo { color: var(--texte-doux); }
+.col-check { text-align: center; }
+.ligne-phase td {
+  background: #ececec;
+  color: #000;
+  font-weight: 700;
+}
+.ligne-activite td:first-child { border-left: 3px solid var(--texte); }
+.deroule-titre { font-weight: 700; margin-bottom: 2px; }
+.deroule-dire ul, .deroule-dire ol { margin: 2px 0; padding-left: 16px; }
+.deroule-dire p { margin: 2px 0; }
+.deroule-lancer { font-weight: 700; margin-bottom: 4px; }
+.deroule-lancer span { display: block; font-weight: 400; font-style: italic; font-size: 9pt; color: var(--texte-doux); }
+.deroule details summary { font-size: 9pt; font-weight: 700; color: var(--texte-doux); }
+.deroule-consigne { font-size: 9pt; color: #333; border-left: 1px solid var(--bordure); padding-left: 8px; margin: 2px 0 6px; }
+.deroule-consigne img { max-height: 40mm; }
+.deroule-sous-titre { font-size: 9pt; font-weight: 700; margin-top: 4px; }
+.deroule-corrige { display: grid; grid-template-columns: 8mm 1fr; gap: 4px; font-size: 9pt; border-top: 1px dotted var(--bordure); padding-top: 2px; }
+.deroule-corrige > div > :first-child, .deroule-corrige p { margin: 0 0 2px; }
+.deroule-trace { font-size: 9.5pt; }
+.deroule-corrige table { width: auto; }
+.deroule .note-prof { margin: 4px 0; padding: 2px 8px 4px; font-size: 9pt; }
+
+/* ---------- Évaluations : sujet et consignes ---------- */
+.doc-sujet {
+  display: inline-block;
+  border: 1px solid #000;
+  padding: 0 8px;
+  margin-right: 10px;
+  font-size: 0.85em;
+  vertical-align: 1px;
+}
+.doc-consignes { margin: 6px 0 0; padding-left: 16px; font-size: 9.5pt; color: #333; }
+.doc-consignes li { margin: 0; }
+
+/* ---------- Travail en autonomie : plan de travail ---------- */
+.plan-travail {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 3mm;
+  margin: 0 0 5mm;
+  break-inside: avoid;
+}
+.plan-travail h2 {
+  font-size: 10.5pt;
+  margin: 0 0 1.5mm;
+  border: 0;
+  padding: 0;
+}
+.plan-travail > div { border: 1px solid var(--bordure); padding: 2.5mm 3.5mm; }
+.plan-etapes { grid-row: span 2; border-color: var(--texte) !important; }
+.plan-etapes ol { list-style: none; margin: 0; padding: 0; }
+.plan-etapes li { display: flex; align-items: center; gap: 2.5mm; padding: 1mm 0; border-bottom: 1px dotted var(--bordure); }
+.plan-etapes li:last-child { border-bottom: 0; }
+.plan-etapes li em { margin-left: auto; font-style: normal; color: var(--texte-doux); white-space: nowrap; }
+.plan-etapes .case { flex: none; width: 3.5mm; height: 3.5mm; border: 1px solid var(--texte); background: #fff; }
+.plan-rendu ul, .plan-aide ul { margin: 0; padding-left: 4mm; font-size: 10pt; }
+
+/* ---------- Fiche de révision : compacte, pour tenir sur un recto-verso ---------- */
+body.document.type-revision { font-size: 10pt; line-height: 1.28; }
+.type-revision .doc-entete { margin-bottom: 8px; padding: 5px 12px 6px; }
+.type-revision .doc-titre { font-size: 14pt; margin: 4px 0 2px; }
+.type-revision h2 { font-size: 11.5pt; margin: 9px 0 4px; }
+.type-revision .document p, .type-revision .doc-corps p, .type-revision .doc-corps ul, .type-revision .doc-corps ol { margin: 3px 0; }
+.type-revision .doc-corps table { font-size: 9.5pt; margin: 4px 0; }
+.type-revision .doc-corps td, .type-revision .doc-corps th { padding: 2px 6px; }
+.type-revision .encadre { margin: 6px 0; padding: 2px 8px 3px; }
+.type-revision pre.hljs { margin: 4px 0; padding: 4px 8px; font-size: 8.5pt; }
+.type-revision .doc-corps img { margin: 3px auto; }
+
+/* ---------- Sauts de page ---------- */
+/* « \newpage » dans la source ; en autonomie, chaque étape commence une nouvelle page */
+.saut-page { break-after: page; height: 0; }
+.type-autonomie .doc-corps > h2 { break-before: page; }
+/* « compact: true » : fiche courte, sans plan de travail ni saut de page entre les étapes */
+.type-autonomie.compact .doc-corps > h2 { break-before: auto; }
+@media screen {
+  .saut-page { border-top: 1px dashed var(--bordure); margin: 8mm 0; }
+}
+
+/* QCM sur une ligne : liste suivie de {.ligne} (gagne de la place sur un sujet court) */
+ul.qcm.ligne, ol.qcm.ligne { display: flex; flex-wrap: wrap; gap: 2px 28px; margin: 2px 0 6px; }
+
+</style>
+<style>
+/* ==========================================================================
+   Diapositives 16:9 (1280 x 720 px)
+   Écran : une diapo à la fois, mise à l'échelle (←/→, F plein écran, T minuteur).
+   Impression / PDF : une diapo par page.
+   ========================================================================== */
+
+body.presentation {
+  margin: 0;
+  background: #0f172a;
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  color: var(--texte);
+  overflow: hidden;
+}
+
+.diapo {
+  width: 1280px;
+  height: 720px;
+  box-sizing: border-box;
+  padding: 44px 64px 52px;
+  background: #fff;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  font-size: 28px;
+  line-height: 1.35;
+}
+
+@media screen {
+  .diapo {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(var(--echelle, 1));
+  }
+  .diapo.active { display: flex; }
+}
+
+@media print {
+  @page { size: 1280px 720px; margin: 0; }
+  html, body.presentation { background: #fff; overflow: visible; }
+  .diapo { display: flex; position: relative; break-after: page; }
+}
+
+/* ---------- Titre de diapo ---------- */
+.diapo-titre { flex: none; margin-bottom: 22px; }
+.diapo-titre h2 {
+  margin: 0;
+  font-size: 42px;
+  line-height: 1.15;
+  font-weight: 700;
+  color: #000;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--accent);
+}
+
+.diapo-corps { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+.diapo-corps > *, .colonnes > div > * { flex: none; }
+
+/* Les images prennent la place restante (texte prioritaire), sans jamais déborder. */
+.diapo-corps > p:has(> img:only-child),
+.colonnes > div > p:has(> img:only-child) {
+  flex: 1 1 0;
+  min-height: 140px;
+  position: relative;
+  margin: 0 0 14px;
+}
+.diapo-corps > p:has(> img:only-child) > img,
+.colonnes > div > p:has(> img:only-child) > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+}
+.diapo-corps > :first-child { margin-top: 0; }
+.diapo-corps p, .diapo-corps ul, .diapo-corps ol { margin: 0 0 14px; }
+.diapo-corps li { margin: 6px 0; }
+.diapo-corps strong { color: #000; }
+.diapo-corps img { max-width: 100%; max-height: 520px; display: block; margin: 0 auto; }
+.diapo-corps h3 { font-size: 30px; color: #000; margin: 0 0 10px; }
+.diapo-corps table { border-collapse: collapse; font-size: 21px; margin: 8px 0; }
+.diapo-corps th, .diapo-corps td { border: 1px solid var(--bordure); padding: 6px 14px; text-align: left; }
+.diapo-corps th { background: #ececec; color: #000; }
+.diapo-corps pre.hljs { font-size: 19px; }
+.diapo-corps :not(pre) > code { font-size: 0.9em; }
+.diapo-corps blockquote { font-size: 30px; font-style: normal; border-left: 4px solid var(--accent); padding: 6px 22px; }
+.diapo-corps .figure figcaption { font-size: 16px; }
+.diapo-corps .figure figcaption::before { content: none; }
+
+.colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; flex: 1 1 0; min-height: 0; }
+.colonnes > div { min-width: 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+
+/* ---------- Pied et barre de progression ---------- */
+.diapo-pied {
+  position: absolute;
+  left: 64px; right: 64px; bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--texte-doux);
+}
+.diapo-progression {
+  position: absolute;
+  left: 0; bottom: 0;
+  height: 3px;
+  width: var(--p);
+  background: var(--bordure);
+}
+.diapo { position: relative; }
+@media screen { .diapo { position: fixed; } }
+
+/* ---------- Couverture ---------- */
+.diapo-couverture {
+  flex-direction: row;
+  align-items: center;
+  gap: 40px;
+  border-top: 10px solid var(--accent);
+}
+.couverture-texte { flex: 1.2; }
+.couverture-bandeau { font-size: 20px; color: var(--texte-doux); }
+.diapo-couverture h1 { font-size: 52px; line-height: 1.1; font-weight: 700; color: #000; margin: 14px 0 18px; }
+.couverture-accroche { font-size: 27px; font-style: italic; color: var(--texte-doux); margin: 0 0 22px; }
+.couverture-objectifs { font-size: 21px; margin: 0; padding-left: 26px; }
+.couverture-objectifs li { margin: 4px 0; }
+.titre-illustration {
+  flex: 1;
+  max-width: 46%;
+  max-height: 560px;
+  object-fit: contain;
+  box-sizing: border-box;
+}
+
+/* ---------- Intercalaire de phase ---------- */
+.diapo-phase { justify-content: center; }
+.diapo-phase .diapo-corps { display: flex; align-items: center; flex: none; }
+.diapo-phase h2 {
+  color: #000;
+  font-size: 60px;
+  font-weight: 700;
+  margin: 0;
+  padding-bottom: 14px;
+  border-bottom: 3px solid var(--accent);
+}
+
+/* ---------- Activité ---------- */
+.diapo-activite, .diapo-question { border-top: 10px solid var(--activite); }
+.diapo-activite .diapo-titre h2, .diapo-question .diapo-titre h2 { border-bottom-color: var(--activite); }
+.act-bandeau {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--texte-doux);
+  margin-bottom: 8px;
+}
+.act-num { font-weight: 700; color: var(--activite); }
+.act-modalite { margin-left: -8px; }
+.act-modalite::before { content: '· '; }
+.act-chrono {
+  margin-left: auto;
+  font-size: 44px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #000;
+  border: 2px solid var(--texte);
+  padding: 0 16px;
+  cursor: pointer;
+  user-select: none;
+}
+.act-chrono.en-cours { background: var(--activite-pale); }
+.act-chrono.bientot { color: #b45309; border-color: #b45309; }
+.act-chrono.fini { background: #dc2626; border-color: #dc2626; color: #fff; }
+.diapo-question .diapo-titre h2 { font-size: 34px; }
+.diapo-question .act-num { font-size: 22px; font-weight: 400; vertical-align: middle; margin-right: 10px; }
+.diapo-question .diapo-corps { font-size: 30px; }
+.act-questions { font-size: 25px; margin: 6px 0 0 !important; padding-left: 52px; }
+.act-questions li { margin: 4px 0 !important; }
+.act-questions li::marker { content: 'Q' counter(list-item) '. '; font-weight: 700; }
+.act-questions p { margin: 0 !important; }
+.diapo-question .choix { font-size: 30px; margin: 14px 0; }
+
+/* ---------- À retenir ---------- */
+.diapo-retenir { border-top: 10px solid var(--retenir); }
+.diapo-retenir .diapo-titre h2 { border-bottom-color: var(--retenir); }
+.diapo-retenir .diapo-corps { font-size: 24px; }
+
+/* ---------- Éléments partagés avec les documents ---------- */
+.diapo .encadre, .diapo .problematique, .diapo .doc-ressource, .diapo .contexte { font-size: 22px; }
+.diapo .problematique { font-size: 28px; padding: 14px 22px; }
+.diapo .reponse, .diapo .note-prof, .diapo .note-dire { display: none; }
+
+</style>
+</head>
+<body class="presentation" style="--accent:#2563eb">
+<main class="diapos">
+<section class="diapo diapo-couverture">
+  <div class="couverture-texte">
+    <div class="couverture-bandeau">Lycée César Baggio · Term STI2D SIN</div>
+    <h1>Le panneau du parking : if, elif, else sans se tromper</h1>
+    <p class="couverture-accroche">Samedi, le parking du lycée était plein, et le panneau affichait « PRESQUE COMPLET ». Les voitures sont entrées, ont tourné, et sont ressorties. Le capteur comptait juste : c'est le programme qui mentait.</p>
+    <ul class="couverture-objectifs"><li>Prévoir ce qu'affiche un programme avec if / elif / else</li><li>Expliquer pourquoi l'ordre des tests change le résultat, et le corriger</li><li>Écrire un if / elif / else qui respecte un cahier des charges, bornes comprises</li></ul>
+  </div>
+  <img class="titre-illustration" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NjAgMzMwIiBmb250LWZhbWlseT0iQ2FsaWJyaSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiPg0KICA8cmVjdCB3aWR0aD0iNzYwIiBoZWlnaHQ9IjMzMCIgZmlsbD0iI2ZmZmZmZiIvPg0KICA8dGV4dCB4PSIzODAiIHk9IjI2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iYm9sZCI+aWYgLyBlbGlmIC8gZWxzZSA6IG9uIHRlc3RlIGRlIGhhdXQgZW4gYmFzLCBsZSBwcmVtaWVyIHRlc3QgdnJhaSBnYWduZTwvdGV4dD4NCg0KICA8IS0tIFBhbm5lYXUgZCdlbnRyZWUgZHUgcGFya2luZyAtLT4NCiAgPHJlY3QgeD0iMTAyIiB5PSIxNzAiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxMiIgZmlsbD0iIzk0YTNiOCIvPg0KICA8cmVjdCB4PSI3MCIgeT0iMTgwIiB3aWR0aD0iODAiIGhlaWdodD0iNiIgcng9IjIiIGZpbGw9IiM5NGEzYjgiLz4NCiAgPHJlY3QgeD0iMjAiIHk9IjUwIiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjEyMCIgcng9IjgiIGZpbGw9IiMwZjE3MmEiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSIzIi8+DQogIDx0ZXh0IHg9IjExMCIgeT0iNzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNjYmQ1ZTEiIGZvbnQtc2l6ZT0iMTMiPlBBUktJTkcgRFUgTFlDw4lFPC90ZXh0Pg0KICA8dGV4dCB4PSIxMTAiIHk9IjExMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZiYmYyNCIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9ImJvbGQiPlBSRVNRVUU8L3RleHQ+DQogIDx0ZXh0IHg9IjExMCIgeT0iMTM2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmJiZjI0IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iYm9sZCI+Q09NUExFVDwvdGV4dD4NCiAgPHRleHQgeD0iMTEwIiB5PSIxNTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNjYmQ1ZTEiIGZvbnQtc2l6ZT0iMTMiPjcgcGxhY2VzIGxpYnJlczwvdGV4dD4NCiAgPHRleHQgeD0iMTEwIiB5PSIxOTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiM0NzU1NjkiPmxlIGNhcHRldXIgY29tcHRlIDo8L3RleHQ+DQogIDx0ZXh0IHg9IjExMCIgeT0iMjE2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQ29uc29sYXMsIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9ImJvbGQiPnBsYWNlcyA9IDc8L3RleHQ+DQoNCiAgPCEtLSBDaGFpbmUgZGVzIHRlc3RzIC0tPg0KICA8ZyBmb250LWZhbWlseT0iQ29uc29sYXMsIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxNSI+DQogICAgPHJlY3QgeD0iMjQwIiB5PSI1MiIgd2lkdGg9IjIzMCIgaGVpZ2h0PSI0NCIgcng9IjYiIGZpbGw9IiNmMWY1ZjkiIHN0cm9rZT0iIzY0NzQ4YiIgc3Ryb2tlLXdpZHRoPSIyIi8+DQogICAgPHRleHQgeD0iMzU1IiB5PSI4MCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+aWYgcGxhY2VzID09IDA6PC90ZXh0Pg0KICAgIDxyZWN0IHg9IjI0MCIgeT0iMTMyIiB3aWR0aD0iMjMwIiBoZWlnaHQ9IjQ0IiByeD0iNiIgZmlsbD0iI2RjZmNlNyIgc3Ryb2tlPSIjMTZhMzRhIiBzdHJva2Utd2lkdGg9IjMiLz4NCiAgICA8dGV4dCB4PSIzNTUiIHk9IjE2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+ZWxpZiBwbGFjZXMgJmx0Oz0gMTA6PC90ZXh0Pg0KICAgIDxyZWN0IHg9IjI0MCIgeT0iMjEyIiB3aWR0aD0iMjMwIiBoZWlnaHQ9IjQ0IiByeD0iNiIgZmlsbD0iI2Y4ZmFmYyIgc3Ryb2tlPSIjY2JkNWUxIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1kYXNoYXJyYXk9IjYgNCIvPg0KICAgIDx0ZXh0IHg9IjM1NSIgeT0iMjQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjOTRhM2I4Ij5lbHNlOjwvdGV4dD4NCiAgPC9nPg0KICA8ZyBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSI+DQogICAgPHBhdGggZD0iTTM1NSA5NiBMMzU1IDEyOCIvPjxwYXRoIGQ9Ik0zNDkgMTIxIEwzNTUgMTI4IEwzNjEgMTIxIi8+DQogIDwvZz4NCiAgPHRleHQgeD0iMzY2IiB5PSIxMTgiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiNkYzI2MjYiPjcgPT0gMCA/IGZhdXgsIG9uIGRlc2NlbmQ8L3RleHQ+DQogIDxwYXRoIGQ9Ik0zNTUgMTc2IEwzNTUgMjA4IiBzdHJva2U9IiNjYmQ1ZTEiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iNSA0IiBmaWxsPSJub25lIi8+DQogIDx0ZXh0IHg9IjM2NiIgeT0iMTk4IiBmb250LXNpemU9IjEzIiBmaWxsPSIjOTRhM2I4Ij5qYW1haXMgbHUgOiBvbiBhIGTDqWrDoCB0cm91dsOpPC90ZXh0Pg0KDQogIDwhLS0gUmVzdWx0YXRzIC0tPg0KICA8ZyBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiPg0KICAgIDxwYXRoIGQ9Ik00NzAgNzQgTDUzMCA3NCIgc3Ryb2tlPSIjY2JkNWUxIiBzdHJva2UtZGFzaGFycmF5PSI1IDQiLz4NCiAgICA8cGF0aCBkPSJNNDcwIDE1NCBMNTMwIDE1NCIgc3Ryb2tlPSIjMTZhMzRhIi8+PHBhdGggZD0iTTUyMyAxNDggTDUzMCAxNTQgTDUyMyAxNjAiIHN0cm9rZT0iIzE2YTM0YSIvPg0KICAgIDxwYXRoIGQ9Ik00NzAgMjM0IEw1MzAgMjM0IiBzdHJva2U9IiNjYmQ1ZTEiIHN0cm9rZS1kYXNoYXJyYXk9IjUgNCIvPg0KICA8L2c+DQogIDx0ZXh0IHg9IjU0MCIgeT0iNzkiIGZpbGw9IiM5NGEzYjgiPsKrIENPTVBMRVQgwrsgOiBzYXV0w6k8L3RleHQ+DQogIDx0ZXh0IHg9IjU0MCIgeT0iMTUyIiBmaWxsPSIjMTU4MDNkIiBmb250LXdlaWdodD0iYm9sZCI+wqsgUFJFU1FVRSBDT01QTEVUIMK7PC90ZXh0Pg0KICA8dGV4dCB4PSI1NDAiIHk9IjE3MSIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzE1ODAzZCI+NyAmbHQ7PSAxMCA/IHZyYWkgOiBvbiBhZmZpY2hlPC90ZXh0Pg0KICA8dGV4dCB4PSI1NDAiIHk9IjIzOSIgZmlsbD0iIzk0YTNiOCI+wqsgTElCUkUgwrsgOiBzYXV0w6k8L3RleHQ+DQoNCiAgPCEtLSBSZWdsZSAtLT4NCiAgPHJlY3QgeD0iMjAiIHk9IjI3MCIgd2lkdGg9IjcyMCIgaGVpZ2h0PSI1MCIgcng9IjYiIGZpbGw9IiNmZmY3ZWQiIHN0cm9rZT0iI2Y1OWUwYiIvPg0KICA8dGV4dCB4PSIzODAiIHk9IjI5MSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRzcGFuIGZvbnQtd2VpZ2h0PSJib2xkIj5VbiBzZXVsIGJsb2MgcydleMOpY3V0ZTwvdHNwYW4+IDogbGUgcHJlbWllciBkb250IGxlIHRlc3QgZXN0IHZyYWkuIExlcyBzdWl2YW50cyBuZSBzb250IG3Dqm1lIHBhcyBsdXMuPC90ZXh0Pg0KICA8dGV4dCB4PSIzODAiIHk9IjMxMSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRzcGFuIGZvbnQtd2VpZ2h0PSJib2xkIj5lbHNlPC90c3Bhbj4gbidhIHBhcyBkZSB0ZXN0IDogaWwgcmFtYXNzZSB0b3VzIGxlcyBjYXMgcXVpIHJlc3RlbnQuPC90ZXh0Pg0KPC9zdmc+DQo=" alt="">
+  <footer class="diapo-pied"><span>55 min</span><span>1 / 23</span></footer>
+</section>
+<section class="diapo diapo-phase" >
+  
+  <div class="diapo-corps"><h2>Une décision : if / else</h2></div>
+  <footer class="diapo-pied"><span>Le panneau du parking : if, elif, else sans se tromper</span><span>2 / 23</span></footer>
+  <div class="diapo-progression" style="--p:8.695652173913043%"></div>
+</section>
+<section class="diapo " >
+  <header class="diapo-titre"><h2>Samedi, le panneau a menti</h2></header>
+  <div class="diapo-corps"><p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NjAgMzMwIiBmb250LWZhbWlseT0iQ2FsaWJyaSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiPg0KICA8cmVjdCB3aWR0aD0iNzYwIiBoZWlnaHQ9IjMzMCIgZmlsbD0iI2ZmZmZmZiIvPg0KICA8dGV4dCB4PSIzODAiIHk9IjI2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iYm9sZCI+aWYgLyBlbGlmIC8gZWxzZSA6IG9uIHRlc3RlIGRlIGhhdXQgZW4gYmFzLCBsZSBwcmVtaWVyIHRlc3QgdnJhaSBnYWduZTwvdGV4dD4NCg0KICA8IS0tIFBhbm5lYXUgZCdlbnRyZWUgZHUgcGFya2luZyAtLT4NCiAgPHJlY3QgeD0iMTAyIiB5PSIxNzAiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxMiIgZmlsbD0iIzk0YTNiOCIvPg0KICA8cmVjdCB4PSI3MCIgeT0iMTgwIiB3aWR0aD0iODAiIGhlaWdodD0iNiIgcng9IjIiIGZpbGw9IiM5NGEzYjgiLz4NCiAgPHJlY3QgeD0iMjAiIHk9IjUwIiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjEyMCIgcng9IjgiIGZpbGw9IiMwZjE3MmEiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSIzIi8+DQogIDx0ZXh0IHg9IjExMCIgeT0iNzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNjYmQ1ZTEiIGZvbnQtc2l6ZT0iMTMiPlBBUktJTkcgRFUgTFlDw4lFPC90ZXh0Pg0KICA8dGV4dCB4PSIxMTAiIHk9IjExMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZiYmYyNCIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9ImJvbGQiPlBSRVNRVUU8L3RleHQ+DQogIDx0ZXh0IHg9IjExMCIgeT0iMTM2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmJiZjI0IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iYm9sZCI+Q09NUExFVDwvdGV4dD4NCiAgPHRleHQgeD0iMTEwIiB5PSIxNTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNjYmQ1ZTEiIGZvbnQtc2l6ZT0iMTMiPjcgcGxhY2VzIGxpYnJlczwvdGV4dD4NCiAgPHRleHQgeD0iMTEwIiB5PSIxOTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiM0NzU1NjkiPmxlIGNhcHRldXIgY29tcHRlIDo8L3RleHQ+DQogIDx0ZXh0IHg9IjExMCIgeT0iMjE2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQ29uc29sYXMsIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9ImJvbGQiPnBsYWNlcyA9IDc8L3RleHQ+DQoNCiAgPCEtLSBDaGFpbmUgZGVzIHRlc3RzIC0tPg0KICA8ZyBmb250LWZhbWlseT0iQ29uc29sYXMsIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxNSI+DQogICAgPHJlY3QgeD0iMjQwIiB5PSI1MiIgd2lkdGg9IjIzMCIgaGVpZ2h0PSI0NCIgcng9IjYiIGZpbGw9IiNmMWY1ZjkiIHN0cm9rZT0iIzY0NzQ4YiIgc3Ryb2tlLXdpZHRoPSIyIi8+DQogICAgPHRleHQgeD0iMzU1IiB5PSI4MCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+aWYgcGxhY2VzID09IDA6PC90ZXh0Pg0KICAgIDxyZWN0IHg9IjI0MCIgeT0iMTMyIiB3aWR0aD0iMjMwIiBoZWlnaHQ9IjQ0IiByeD0iNiIgZmlsbD0iI2RjZmNlNyIgc3Ryb2tlPSIjMTZhMzRhIiBzdHJva2Utd2lkdGg9IjMiLz4NCiAgICA8dGV4dCB4PSIzNTUiIHk9IjE2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+ZWxpZiBwbGFjZXMgJmx0Oz0gMTA6PC90ZXh0Pg0KICAgIDxyZWN0IHg9IjI0MCIgeT0iMjEyIiB3aWR0aD0iMjMwIiBoZWlnaHQ9IjQ0IiByeD0iNiIgZmlsbD0iI2Y4ZmFmYyIgc3Ryb2tlPSIjY2JkNWUxIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1kYXNoYXJyYXk9IjYgNCIvPg0KICAgIDx0ZXh0IHg9IjM1NSIgeT0iMjQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjOTRhM2I4Ij5lbHNlOjwvdGV4dD4NCiAgPC9nPg0KICA8ZyBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSI+DQogICAgPHBhdGggZD0iTTM1NSA5NiBMMzU1IDEyOCIvPjxwYXRoIGQ9Ik0zNDkgMTIxIEwzNTUgMTI4IEwzNjEgMTIxIi8+DQogIDwvZz4NCiAgPHRleHQgeD0iMzY2IiB5PSIxMTgiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiNkYzI2MjYiPjcgPT0gMCA/IGZhdXgsIG9uIGRlc2NlbmQ8L3RleHQ+DQogIDxwYXRoIGQ9Ik0zNTUgMTc2IEwzNTUgMjA4IiBzdHJva2U9IiNjYmQ1ZTEiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iNSA0IiBmaWxsPSJub25lIi8+DQogIDx0ZXh0IHg9IjM2NiIgeT0iMTk4IiBmb250LXNpemU9IjEzIiBmaWxsPSIjOTRhM2I4Ij5qYW1haXMgbHUgOiBvbiBhIGTDqWrDoCB0cm91dsOpPC90ZXh0Pg0KDQogIDwhLS0gUmVzdWx0YXRzIC0tPg0KICA8ZyBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiPg0KICAgIDxwYXRoIGQ9Ik00NzAgNzQgTDUzMCA3NCIgc3Ryb2tlPSIjY2JkNWUxIiBzdHJva2UtZGFzaGFycmF5PSI1IDQiLz4NCiAgICA8cGF0aCBkPSJNNDcwIDE1NCBMNTMwIDE1NCIgc3Ryb2tlPSIjMTZhMzRhIi8+PHBhdGggZD0iTTUyMyAxNDggTDUzMCAxNTQgTDUyMyAxNjAiIHN0cm9rZT0iIzE2YTM0YSIvPg0KICAgIDxwYXRoIGQ9Ik00NzAgMjM0IEw1MzAgMjM0IiBzdHJva2U9IiNjYmQ1ZTEiIHN0cm9rZS1kYXNoYXJyYXk9IjUgNCIvPg0KICA8L2c+DQogIDx0ZXh0IHg9IjU0MCIgeT0iNzkiIGZpbGw9IiM5NGEzYjgiPsKrIENPTVBMRVQgwrsgOiBzYXV0w6k8L3RleHQ+DQogIDx0ZXh0IHg9IjU0MCIgeT0iMTUyIiBmaWxsPSIjMTU4MDNkIiBmb250LXdlaWdodD0iYm9sZCI+wqsgUFJFU1FVRSBDT01QTEVUIMK7PC90ZXh0Pg0KICA8dGV4dCB4PSI1NDAiIHk9IjE3MSIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzE1ODAzZCI+NyAmbHQ7PSAxMCA/IHZyYWkgOiBvbiBhZmZpY2hlPC90ZXh0Pg0KICA8dGV4dCB4PSI1NDAiIHk9IjIzOSIgZmlsbD0iIzk0YTNiOCI+wqsgTElCUkUgwrsgOiBzYXV0w6k8L3RleHQ+DQoNCiAgPCEtLSBSZWdsZSAtLT4NCiAgPHJlY3QgeD0iMjAiIHk9IjI3MCIgd2lkdGg9IjcyMCIgaGVpZ2h0PSI1MCIgcng9IjYiIGZpbGw9IiNmZmY3ZWQiIHN0cm9rZT0iI2Y1OWUwYiIvPg0KICA8dGV4dCB4PSIzODAiIHk9IjI5MSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRzcGFuIGZvbnQtd2VpZ2h0PSJib2xkIj5VbiBzZXVsIGJsb2MgcydleMOpY3V0ZTwvdHNwYW4+IDogbGUgcHJlbWllciBkb250IGxlIHRlc3QgZXN0IHZyYWkuIExlcyBzdWl2YW50cyBuZSBzb250IG3Dqm1lIHBhcyBsdXMuPC90ZXh0Pg0KICA8dGV4dCB4PSIzODAiIHk9IjMxMSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRzcGFuIGZvbnQtd2VpZ2h0PSJib2xkIj5lbHNlPC90c3Bhbj4gbidhIHBhcyBkZSB0ZXN0IDogaWwgcmFtYXNzZSB0b3VzIGxlcyBjYXMgcXVpIHJlc3RlbnQuPC90ZXh0Pg0KPC9zdmc+DQo=" alt="" width="88%"></p>
+</div>
+  <footer class="diapo-pied"><span>Le panneau du parking : if, elif, else sans se tromper</span><span>3 / 23</span></footer>
+  <div class="diapo-progression" style="--p:13.043478260869565%"></div>
+</section>
+<section class="diapo " >
+  <header class="diapo-titre"><h2>if / else : la barrière choisit entre deux chemins</h2></header>
+  <div class="diapo-corps"><p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NjAgMjIwIiBmb250LWZhbWlseT0iQ2FsaWJyaSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiPg0KICA8cmVjdCB3aWR0aD0iNzYwIiBoZWlnaHQ9IjIyMCIgZmlsbD0iI2ZmZmZmZiIvPg0KDQogIDwhLS0gVm9pdHVyZSAtLT4NCiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjAsODgpIj4NCiAgICA8cmVjdCB4PSIwIiB5PSIxMiIgd2lkdGg9Ijk2IiBoZWlnaHQ9IjMwIiByeD0iOCIgZmlsbD0iIzI1NjNlYiIvPg0KICAgIDxwYXRoIGQ9Ik0xNiAxMiBMMzAgLTYgTDcwIC02IEw4NCAxMiBaIiBmaWxsPSIjM2I4MmY2Ii8+DQogICAgPGNpcmNsZSBjeD0iMjIiIGN5PSI0NCIgcj0iOSIgZmlsbD0iIzFlMjkzYiIvPjxjaXJjbGUgY3g9Ijc2IiBjeT0iNDQiIHI9IjkiIGZpbGw9IiMxZTI5M2IiLz4NCiAgPC9nPg0KICA8dGV4dCB4PSI2OCIgeT0iMTYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzIiBmaWxsPSIjNDc1NTY5Ij51bmUgdm9pdHVyZSBhcnJpdmU8L3RleHQ+DQogIDxwYXRoIGQ9Ik0xMjQgMTEyIEwxOTYgMTEyIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHBhdGggZD0iTTE4OCAxMDUgTDE5NyAxMTIgTDE4OCAxMTkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4NCg0KICA8IS0tIFF1ZXN0aW9uIC0tPg0KICA8cGF0aCBkPSJNMjkwIDUwIEwzODQgMTEyIEwyOTAgMTc0IEwxOTYgMTEyIFoiIGZpbGw9IiNmZWYzYzciIHN0cm9rZT0iI2Q5NzcwNiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4NCiAgPHRleHQgeD0iMjkwIiB5PSIxMDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJDb25zb2xhcywgbW9ub3NwYWNlIiBmb250LXdlaWdodD0iYm9sZCI+cGxhY2VzICZndDsgMDwvdGV4dD4NCiAgPHRleHQgeD0iMjkwIiB5PSIxMjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiM5MjQwMGUiPnZyYWkgb3UgZmF1eCA/PC90ZXh0Pg0KICA8dGV4dCB4PSIyOTAiIHk9IjM0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzIiBmaWxsPSIjOTI0MDBlIj5pZiA6IGxhIHF1ZXN0aW9uPC90ZXh0Pg0KDQogIDwhLS0gVnJhaSAtLT4NCiAgPHBhdGggZD0iTTM4NCAxMTIgTDQzMCAxMTIgTDQzMCA1OCBMNDcwIDU4IiBmaWxsPSJub25lIiBzdHJva2U9IiMxNmEzNGEiIHN0cm9rZS13aWR0aD0iMi41Ii8+DQogIDxwYXRoIGQ9Ik00NjIgNTEgTDQ3MSA1OCBMNDYyIDY1IiBmaWxsPSJub25lIiBzdHJva2U9IiMxNmEzNGEiIHN0cm9rZS13aWR0aD0iMi41Ii8+DQogIDx0ZXh0IHg9IjQzOCIgeT0iNDgiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMTU4MDNkIj52cmFpPC90ZXh0Pg0KICA8cmVjdCB4PSI0NzgiIHk9IjM0IiB3aWR0aD0iMjYyIiBoZWlnaHQ9IjQ4IiByeD0iNiIgZmlsbD0iI2RjZmNlNyIgc3Ryb2tlPSIjMTZhMzRhIiBzdHJva2Utd2lkdGg9IjIiLz4NCiAgPGxpbmUgeDE9IjQ5NiIgeTE9IjcwIiB4Mj0iNTYwIiB5Mj0iNDQiIHN0cm9rZT0iI2RjMjYyNiIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4NCiAgPHRleHQgeD0iNTc2IiB5PSI2NCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxNTgwM2QiPkJhcnJpw6hyZSBvdXZlcnRlPC90ZXh0Pg0KDQogIDwhLS0gRmF1eCAtLT4NCiAgPHBhdGggZD0iTTI5MCAxNzQgTDI5MCAxOTAgTDQzMCAxOTAgTDQzMCAxNjYgTDQ3MCAxNjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RjMjYyNiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4NCiAgPHBhdGggZD0iTTQ2MiAxNTkgTDQ3MSAxNjYgTDQ2MiAxNzMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RjMjYyNiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4NCiAgPHRleHQgeD0iNDM4IiB5PSIyMDciIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjYjkxYzFjIj5mYXV4IDogZWxzZTwvdGV4dD4NCiAgPHJlY3QgeD0iNDc4IiB5PSIxNDIiIHdpZHRoPSIyNjIiIGhlaWdodD0iNDgiIHJ4PSI2IiBmaWxsPSIjZmVlMmUyIiBzdHJva2U9IiNkYzI2MjYiIHN0cm9rZS13aWR0aD0iMiIvPg0KICA8bGluZSB4MT0iNDk2IiB5MT0iMTY2IiB4Mj0iNTY2IiB5Mj0iMTY2IiBzdHJva2U9IiNkYzI2MjYiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+DQogIDx0ZXh0IHg9IjU4MCIgeT0iMTcyIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI2I5MWMxYyI+Q09NUExFVDwvdGV4dD4NCg0KICA8dGV4dCB4PSI2MTAiIHk9IjExMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzQ3NTU2OSI+dW4gc2V1bCBkZXMgZGV1eCBjaGVtaW5zLCBqYW1haXMgbGVzIGRldXg8L3RleHQ+DQo8L3N2Zz4NCg==" alt="" width="92%"></p>
+<pre class="hljs langue-python"><code><span class="hljs-keyword">if</span> places &gt; <span class="hljs-number">0</span>:                     <span class="hljs-comment"># le test : vrai ou faux ?</span>
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Barriere ouverte&quot;</span>)      <span class="hljs-comment"># si vrai</span>
+<span class="hljs-keyword">else</span>:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;COMPLET&quot;</span>)               <span class="hljs-comment"># si faux</span>
+</code></pre>
+</div>
+  <footer class="diapo-pied"><span>Le panneau du parking : if, elif, else sans se tromper</span><span>4 / 23</span></footer>
+  <div class="diapo-progression" style="--p:17.391304347826086%"></div>
+</section>
+<section class="diapo diapo-activite" >
+  <header class="diapo-titre"><h2><div class="act-bandeau">
+        <span class="act-num">Activité 1</span>
+        <span class="act-modalite">individuel</span>
+        <span class="act-chrono" data-act="1" data-secondes="180" title="Clic ou touche T : démarrer / pause">03:00</span>
+      </div>La barrière</h2></header>
+  <div class="diapo-corps"><table>
+<thead>
+<tr>
+<th style="text-align:left"><code>places</code></th>
+<th style="text-align:center">3</th>
+<th style="text-align:center">0</th>
+<th style="text-align:center">1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Test <code>places &gt; 0</code></td>
+<td style="text-align:center">?</td>
+<td style="text-align:center">?</td>
+<td style="text-align:center">?</td>
+</tr>
+<tr>
+<td style="text-align:left">Affiché</td>
+<td style="text-align:center">?</td>
+<td style="text-align:center">?</td>
+<td style="text-align:center">?</td>
+</tr>
+</tbody>
+</table>
+</div>
+  <footer class="diapo-pied"><span>Le panneau du parking : if, elif, else sans se tromper</span><span>5 / 23</span></footer>
+  <div class="diapo-progression" style="--p:21.73913043478261%"></div>
+</section>
+<section class="diapo diapo-phase" >
+  
+  <div class="diapo-corps"><h2>Trois cas : elif</h2></div>
+  <footer class="diapo-pied"><span>Le panneau du parking : if, elif, else sans se tromper</span><span>6 / 23</span></footer>
+  <div class="diapo-progression" style="--p:26.08695652173913%"></div>
+</section>
+<section class="diapo " >
+  <header class="diapo-titre"><h2>elif : le premier test vrai gagne</h2></header>
+  <div class="diapo-corps"><p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NjAgMzMwIiBmb250LWZhbWlseT0iQ2FsaWJyaSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiPg0KICA8cmVjdCB3aWR0aD0iNzYwIiBoZWlnaHQ9IjMzMCIgZmlsbD0iI2ZmZmZmZiIvPg0KICA8dGV4dCB4PSIzODAiIHk9IjI2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iYm9sZCI+aWYgLyBlbGlmIC8gZWxzZSA6IG9uIHRlc3RlIGRlIGhhdXQgZW4gYmFzLCBsZSBwcmVtaWVyIHRlc3QgdnJhaSBnYWduZTwvdGV4dD4NCg0KICA8IS0tIFBhbm5lYXUgZCdlbnRyZWUgZHUgcGFya2luZyAtLT4NCiAgPHJlY3QgeD0iMTAyIiB5PSIxNzAiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxMiIgZmlsbD0iIzk0YTNiOCIvPg0KICA8cmVjdCB4PSI3MCIgeT0iMTgwIiB3aWR0aD0iODAiIGhlaWdodD0iNiIgcng9IjIiIGZpbGw9IiM5NGEzYjgiLz4NCiAgPHJlY3QgeD0iMjAiIHk9IjUwIiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjEyMCIgcng9IjgiIGZpbGw9IiMwZjE3MmEiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSIzIi8+DQogIDx0ZXh0IHg9IjExMCIgeT0iNzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNjYmQ1ZTEiIGZvbnQtc2l6ZT0iMTMiPlBBUktJTkcgRFUgTFlDw4lFPC90ZXh0Pg0KICA8dGV4dCB4PSIxMTAiIHk9IjExMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZiYmYyNCIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9ImJvbGQiPlBSRVNRVUU8L3RleHQ+DQogIDx0ZXh0IHg9IjExMCIgeT0iMTM2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmJiZjI0IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iYm9sZCI+Q09NUExFVDwvdGV4dD4NCiAgPHRleHQgeD0iMTEwIiB5PSIxNTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNjYmQ1ZTEiIGZvbnQtc2l6ZT0iMTMiPjcgcGxhY2VzIGxpYnJlczwvdGV4dD4NCiAgPHRleHQgeD0iMTEwIiB5PSIxOTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiM0NzU1NjkiPmxlIGNhcHRldXIgY29tcHRlIDo8L3RleHQ+DQogIDx0ZXh0IHg9IjExMCIgeT0iMjE2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQ29uc29sYXMsIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9ImJvbGQiPnBsYWNlcyA9IDc8L3RleHQ+DQoNCiAgPCEtLSBDaGFpbmUgZGVzIHRlc3RzIC0tPg0KICA8ZyBmb250LWZhbWlseT0iQ29uc29sYXMsIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxNSI+DQogICAgPHJlY3QgeD0iMjQwIiB5PSI1MiIgd2lkdGg9IjIzMCIgaGVpZ2h0PSI0NCIgcng9IjYiIGZpbGw9IiNmMWY1ZjkiIHN0cm9rZT0iIzY0NzQ4YiIgc3Ryb2tlLXdpZHRoPSIyIi8+DQogICAgPHRleHQgeD0iMzU1IiB5PSI4MCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+aWYgcGxhY2VzID09IDA6PC90ZXh0Pg0KICAgIDxyZWN0IHg9IjI0MCIgeT0iMTMyIiB3aWR0aD0iMjMwIiBoZWlnaHQ9IjQ0IiByeD0iNiIgZmlsbD0iI2RjZmNlNyIgc3Ryb2tlPSIjMTZhMzRhIiBzdHJva2Utd2lkdGg9IjMiLz4NCiAgICA8dGV4dCB4PSIzNTUiIHk9IjE2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+ZWxpZiBwbGFjZXMgJmx0Oz0gMTA6PC90ZXh0Pg0KICAgIDxyZWN0IHg9IjI0MCIgeT0iMjEyIiB3aWR0aD0iMjMwIiBoZWlnaHQ9IjQ0IiByeD0iNiIgZmlsbD0iI2Y4ZmFmYyIgc3Ryb2tlPSIjY2JkNWUxIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1kYXNoYXJyYXk9IjYgNCIvPg0KICAgIDx0ZXh0IHg9IjM1NSIgeT0iMjQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjOTRhM2I4Ij5lbHNlOjwvdGV4dD4NCiAgPC9nPg0KICA8ZyBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSI+DQogICAgPHBhdGggZD0iTTM1NSA5NiBMMzU1IDEyOCIvPjxwYXRoIGQ9Ik0zNDkgMTIxIEwzNTUgMTI4IEwzNjEgMTIxIi8+DQogIDwvZz4NCiAgPHRleHQgeD0iMzY2IiB5PSIxMTgiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiNkYzI2MjYiPjcgPT0gMCA/IGZhdXgsIG9uIGRlc2NlbmQ8L3RleHQ+DQogIDxwYXRoIGQ9Ik0zNTUgMTc2IEwzNTUgMjA4IiBzdHJva2U9IiNjYmQ1ZTEiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iNSA0IiBmaWxsPSJub25lIi8+DQogIDx0ZXh0IHg9IjM2NiIgeT0iMTk4IiBmb250LXNpemU9IjEzIiBmaWxsPSIjOTRhM2I4Ij5qYW1haXMgbHUgOiBvbiBhIGTDqWrDoCB0cm91dsOpPC90ZXh0Pg0KDQogIDwhLS0gUmVzdWx0YXRzIC0tPg0KICA8ZyBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiPg0KICAgIDxwYXRoIGQ9Ik00NzAgNzQgTDUzMCA3NCIgc3Ryb2tlPSIjY2JkNWUxIiBzdHJva2UtZGFzaGFycmF5PSI1IDQiLz4NCiAgICA8cGF0aCBkPSJNNDcwIDE1NCBMNTMwIDE1NCIgc3Ryb2tlPSIjMTZhMzRhIi8+PHBhdGggZD0iTTUyMyAxNDggTDUzMCAxNTQgTDUyMyAxNjAiIHN0cm9rZT0iIzE2YTM0YSIvPg0KICAgIDxwYXRoIGQ9Ik00NzAgMjM0IEw1MzAgMjM0IiBzdHJva2U9IiNjYmQ1ZTEiIHN0cm9rZS1kYXNoYXJyYXk9IjUgNCIvPg0KICA8L2c+DQogIDx0ZXh0IHg9IjU0MCIgeT0iNzkiIGZpbGw9IiM5NGEzYjgiPsKrIENPTVBMRVQgwrsgOiBzYXV0w6k8L3RleHQ+DQogIDx0ZXh0IHg9IjU0MCIgeT0iMTUyIiBmaWxsPSIjMTU4MDNkIiBmb250LXdlaWdodD0iYm9sZCI+wqsgUFJFU1FVRSBDT01QTEVUIMK7PC90ZXh0Pg0KICA8dGV4dCB4PSI1NDAiIHk9IjE3MSIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzE1ODAzZCI+NyAmbHQ7PSAxMCA/IHZyYWkgOiBvbiBhZmZpY2hlPC90ZXh0Pg0KICA8dGV4dCB4PSI1NDAiIHk9IjIzOSIgZmlsbD0iIzk0YTNiOCI+wqsgTElCUkUgwrsgOiBzYXV0w6k8L3RleHQ+DQoNCiAgPCEtLSBSZWdsZSAtLT4NCiAgPHJlY3QgeD0iMjAiIHk9IjI3MCIgd2lkdGg9IjcyMCIgaGVpZ2h0PSI1MCIgcng9IjYiIGZpbGw9IiNmZmY3ZWQiIHN0cm9rZT0iI2Y1OWUwYiIvPg0KICA8dGV4dCB4PSIzODAiIHk9IjI5MSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRzcGFuIGZvbnQtd2VpZ2h0PSJib2xkIj5VbiBzZXVsIGJsb2MgcydleMOpY3V0ZTwvdHNwYW4+IDogbGUgcHJlbWllciBkb250IGxlIHRlc3QgZXN0IHZyYWkuIExlcyBzdWl2YW50cyBuZSBzb250IG3Dqm1lIHBhcyBsdXMuPC90ZXh0Pg0KICA8dGV4dCB4PSIzODAiIHk9IjMxMSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRzcGFuIGZvbnQtd2VpZ2h0PSJib2xkIj5lbHNlPC90c3Bhbj4gbidhIHBhcyBkZSB0ZXN0IDogaWwgcmFtYXNzZSB0b3VzIGxlcyBjYXMgcXVpIHJlc3RlbnQuPC90ZXh0Pg0KPC9zdmc+DQo=" alt="" width="80%"></p>
+<pre class="hljs langue-python"><code><span class="hljs-keyword">if</span> places == <span class="hljs-number">0</span>:                <span class="hljs-comment"># test 1</span>
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;COMPLET&quot;</span>)
+<span class="hljs-keyword">elif</span> places &lt;= <span class="hljs-number">10</span>:             <span class="hljs-comment"># test 2, lu seulement si le test 1 est faux</span>
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;PRESQUE COMPLET&quot;</span>)
+<span class="hljs-keyword">else</span>:                          <span class="hljs-comment"># aucun test vrai : tous les autres cas</span>
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;LIBRE&quot;</span>)
+</code></pre>
+</div>
+  <footer class="diapo-pied"><span>Le panneau du parking : if, elif, else sans se tromper</span><span>7 / 23</span></footer>
+  <div class="diapo-progression" style="--p:30.434782608695656%"></div>
+</section>
+<section class="diapo diapo-activite" >
+  <header class="diapo-titre"><h2><div class="act-bandeau">
+        <span class="act-num">Activité 2</span>
+        <span class="act-modalite">individuel</span>
+        <span class="act-chrono" data-act="2" data-secondes="240" title="Clic ou touche T : démarrer / pause">04:00</span>
+      </div>Le panneau, à la main</h2></header>
+  <div class="diapo-corps"><table>
+<thead>
+<tr>
+<th style="text-align:left"><code>places</code></th>
+<th style="text-align:center">40</th>
+<th style="text-align:center">7</th>
+<th style="text-align:center">0</th>
+<th style="text-align:center">10</th>
+<th style="text-align:center">11</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Le panneau affiche</td>
+<td style="text-align:center">?</td>
+<td style="text-align:center">?</td>
+<td style="text-align:center">?</td>
+<td style="text-align:center">?</td>
+<td style="text-align:center">?</td>
+</tr>
+</tbody>
+</table>
+<p>Test 2 : vrai, faux, ou <strong>pas lu</strong> ?</p>
+</div>
+  <footer class="diapo-pied"><span>Le panneau du parking : if, elif, else sans se tromper</span><span>8 / 23</span></footer>
+  <div class="diapo-progression" style="--p:34.78260869565217%"></div>
+</section>
+<section class="diapo diapo-phase" >
+  
+  <div class="diapo-corps"><h2>Piège n° 1 : l'ordre des tests</h2></div>
+  <footer class="diapo-pied"><span>Le panneau du parking : if, elif, else sans se tromper</span><span>9 / 23</span></footer>
+  <div class="diapo-progression" style="--p:39.130434782608695%"></div>
+</section>
+<section class="diapo " >
+  <header class="diapo-titre"><h2>Piège n° 1 : un test trop large vole la place des autres</h2></header>
+  <div class="diapo-corps"><p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NjAgMjUwIiBmb250LWZhbWlseT0iQ2FsaWJyaSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiPg0KICA8cmVjdCB3aWR0aD0iNzYwIiBoZWlnaHQ9IjI1MCIgZmlsbD0iI2ZmZmZmZiIvPg0KICA8dGV4dCB4PSIzODAiIHk9IjIyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iYm9sZCI+Q2hhcXVlIHRlc3QsIGRhbnMgbCdvcmRyZSwgcHJlbmQgc2EgcGFydCBkZSBsYSByw6hnbGUgZGVzIHBsYWNlcyAoZGUgMCDDoCA0MCk8L3RleHQ+DQoNCiAgPCEtLSBCb24gb3JkcmUgLS0+DQogIDx0ZXh0IHg9IjIwIiB5PSI1OCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxNTgwM2QiPkJvbiBvcmRyZTwvdGV4dD4NCiAgPHRleHQgeD0iMjAiIHk9Ijc2IiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0iQ29uc29sYXMsIG1vbm9zcGFjZSIgZmlsbD0iIzQ3NTU2OSI+PT0gMCwgcHVpcyAmbHQ7PSAxMCwgcHVpcyBlbHNlPC90ZXh0Pg0KICA8cmVjdCB4PSIyNTAiIHk9IjQ0IiB3aWR0aD0iMTYiIGhlaWdodD0iMzYiIGZpbGw9IiNlZjQ0NDQiLz4NCiAgPHJlY3QgeD0iMjY2IiB5PSI0NCIgd2lkdGg9IjE2MCIgaGVpZ2h0PSIzNiIgZmlsbD0iI2Y1OWUwYiIvPg0KICA8cmVjdCB4PSI0MjYiIHk9IjQ0IiB3aWR0aD0iMzE0IiBoZWlnaHQ9IjM2IiBmaWxsPSIjMjJjNTVlIi8+DQogIDx0ZXh0IHg9IjI1OCIgeT0iOTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiNiOTFjMWMiPjA8L3RleHQ+DQogIDx0ZXh0IHg9IjM0NiIgeT0iNjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmYiIGZvbnQtd2VpZ2h0PSJib2xkIj4xIMOgIDEwPC90ZXh0Pg0KICA8dGV4dCB4PSI1ODMiIHk9IjY3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmIiBmb250LXdlaWdodD0iYm9sZCI+MTEgZXQgcGx1czwvdGV4dD4NCiAgPHRleHQgeD0iMjU4IiB5PSIxMTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiNiOTFjMWMiPkNPTVBMRVQ8L3RleHQ+DQogIDx0ZXh0IHg9IjM0NiIgeT0iOTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiNiNDUzMDkiPlBSRVNRVUUgQ09NUExFVDwvdGV4dD4NCiAgPHRleHQgeD0iNTgzIiB5PSI5OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzE1ODAzZCI+TElCUkU8L3RleHQ+DQoNCiAgPCEtLSBNYXV2YWlzIG9yZHJlIC0tPg0KICA8dGV4dCB4PSIyMCIgeT0iMTYwIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI2I5MWMxYyI+U2FtZWRpPC90ZXh0Pg0KICA8dGV4dCB4PSIyMCIgeT0iMTc4IiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0iQ29uc29sYXMsIG1vbm9zcGFjZSIgZmlsbD0iIzQ3NTU2OSI+Jmx0Oz0gMTAsIHB1aXMgPT0gMCwgcHVpcyBlbHNlPC90ZXh0Pg0KICA8cmVjdCB4PSIyNTAiIHk9IjE0NiIgd2lkdGg9IjE3NiIgaGVpZ2h0PSIzNiIgZmlsbD0iI2Y1OWUwYiIvPg0KICA8cmVjdCB4PSI0MjYiIHk9IjE0NiIgd2lkdGg9IjMxNCIgaGVpZ2h0PSIzNiIgZmlsbD0iIzIyYzU1ZSIvPg0KICA8dGV4dCB4PSIzMzgiIHk9IjE2OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZiIgZm9udC13ZWlnaHQ9ImJvbGQiPjAgw6AgMTA8L3RleHQ+DQogIDx0ZXh0IHg9IjU4MyIgeT0iMTY5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmIiBmb250LXdlaWdodD0iYm9sZCI+MTEgZXQgcGx1czwvdGV4dD4NCiAgPHRleHQgeD0iMzM4IiB5PSIyMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiNiNDUzMDkiPlBSRVNRVUUgQ09NUExFVOKApiBtw6ptZSDDoCAwICE8L3RleHQ+DQogIDx0ZXh0IHg9IjU4MyIgeT0iMjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzIiBmaWxsPSIjMTU4MDNkIj5MSUJSRTwvdGV4dD4NCiAgPHBhdGggZD0iTTI1OCAxNDYgTDI1OCAxMjgiIHN0cm9rZT0iI2I5MWMxYyIgc3Ryb2tlLXdpZHRoPSIyIi8+DQogIDx0ZXh0IHg9IjI3MCIgeT0iMTMyIiBmb250LXNpemU9IjEzIiBmaWxsPSIjYjkxYzFjIj5ldCA9PSAwID8gUGx1cyByaWVuIMOgIHByZW5kcmUgOiBpbCBuZSBzZXJ0IGphbWFpczwvdGV4dD4NCg0KICA8cmVjdCB4PSIyMCIgeT0iMjE0IiB3aWR0aD0iNzIwIiBoZWlnaHQ9IjMwIiByeD0iNiIgZmlsbD0iI2ZmZjdlZCIgc3Ryb2tlPSIjZjU5ZTBiIi8+DQogIDx0ZXh0IHg9IjM4MCIgeT0iMjM0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5PbiByYW5nZSBsZXMgdGVzdHMgPHRzcGFuIGZvbnQtd2VpZ2h0PSJib2xkIj5kdSBwbHVzIMOpdHJvaXQgYXUgcGx1cyBsYXJnZTwvdHNwYW4+IDogbGUgcGx1cyDDqXRyb2l0IHNlIHNlcnQgZW4gcHJlbWllci48L3RleHQ+DQo8L3N2Zz4NCg==" alt="" width="92%"></p>
+<p><strong>Le programme de samedi</strong> : le technicien a mis les tests dans l'autre ordre.</p>
+<pre class="hljs langue-python"><code><span class="hljs-keyword">if</span> places &lt;= <span class="hljs-number">10</span>:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;PRESQUE COMPLET&quot;</span>)
+<span class="hljs-keyword">elif</span> places == <span class="hljs-number">0</span>:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;COMPLET&quot;</span>)
+<span class="hljs-keyword">else</span>:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;LIBRE&quot;</span>)
+</code></pre>
+</div>
+  <footer class="diapo-pied"><span>Le panneau du parking : if, elif, else sans se tromper</span><span>10 / 23</span></footer>
+  <div class="diapo-progression" style="--p:43.47826086956522%"></div>
+</section>
+<section class="diapo diapo-activite" >
+  <header class="diapo-titre"><h2><div class="act-bandeau">
+        <span class="act-num">Activité 3</span>
+        <span class="act-modalite">individuel</span>
+        <span class="act-chrono" data-act="3" data-secondes="300" title="Clic ou touche T : démarrer / pause">05:00</span>
+      </div>Le bug du samedi</h2></header>
+  <div class="diapo-corps"><table>
+<thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:left">La question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>a)</strong></td>
+<td style="text-align:left">Programme de samedi, 0 place : qu'affiche le panneau ? Pourquoi <code>== 0</code> ne sert jamais ?</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>b)</strong></td>
+<td style="text-align:left">Réécrivez-le dans le bon ordre.</td>
+</tr>
+</tbody>
+</table>
+</div>
+  <footer class="diapo-pied"><span>Le panneau du parking : if, elif, else sans se tromper</span><span>11 / 23</span></footer>
+  <div class="diapo-progression" style="--p:47.82608695652174%"></div>
+</section>
+<section class="diapo diapo-phase" >
+  
+  <div class="diapo-corps"><h2>Piège n° 2 : deux if, ce n'est pas elif</h2></div>
+  <footer class="diapo-pied"><span>Le panneau du parking : if, elif, else sans se tromper</span><span>12 / 23</span></footer>
+  <div class="diapo-progression" style="--p:52.17391304347826%"></div>
+</section>
+<section class="diapo " >
+  <header class="diapo-titre"><h2>Piège n° 2 : deux if, ce sont deux décisions</h2></header>
+  <div class="diapo-corps"><p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NjAgMzAwIiBmb250LWZhbWlseT0iQ2FsaWJyaSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiPg0KICA8cmVjdCB3aWR0aD0iNzYwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI2ZmZmZmZiIvPg0KICA8bGluZSB4MT0iMzgwIiB5MT0iNDAiIHgyPSIzODAiIHkyPSIyNTAiIHN0cm9rZT0iI2NiZDVlMSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSI2IDUiLz4NCg0KICA8IS0tIEdhdWNoZSA6IGlmIC8gZWxpZiAtLT4NCiAgPHRleHQgeD0iMTkwIiB5PSIyNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxNTgwM2QiPmlmIOKApiBlbGlmIOKApiBlbHNlIDogVU5FIGTDqWNpc2lvbjwvdGV4dD4NCiAgPGcgZm9udC1mYW1pbHk9IkNvbnNvbGFzLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTQiPg0KICAgIDxyZWN0IHg9IjQwIiB5PSI0OCIgd2lkdGg9IjE3MCIgaGVpZ2h0PSIzNiIgcng9IjYiIGZpbGw9IiNkY2ZjZTciIHN0cm9rZT0iIzE2YTM0YSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4NCiAgICA8dGV4dCB4PSIxMjUiIHk9IjcxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5pZiBwbGFjZXMgPT0gMDwvdGV4dD4NCiAgICA8cmVjdCB4PSI0MCIgeT0iMTE4IiB3aWR0aD0iMTcwIiBoZWlnaHQ9IjM2IiByeD0iNiIgZmlsbD0iI2Y4ZmFmYyIgc3Ryb2tlPSIjY2JkNWUxIiBzdHJva2UtZGFzaGFycmF5PSI1IDQiLz4NCiAgICA8dGV4dCB4PSIxMjUiIHk9IjE0MSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzk0YTNiOCI+ZWxpZiBwbGFjZXMgJmx0Oz0gMTA8L3RleHQ+DQogICAgPHJlY3QgeD0iNDAiIHk9IjE4OCIgd2lkdGg9IjE3MCIgaGVpZ2h0PSIzNiIgcng9IjYiIGZpbGw9IiNmOGZhZmMiIHN0cm9rZT0iI2NiZDVlMSIgc3Ryb2tlLWRhc2hhcnJheT0iNSA0Ii8+DQogICAgPHRleHQgeD0iMTI1IiB5PSIyMTEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM5NGEzYjgiPmVsc2U8L3RleHQ+DQogIDwvZz4NCiAgPHBhdGggZD0iTTIxMCA2NiBMMjUwIDY2IiBzdHJva2U9IiMxNmEzNGEiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHBhdGggZD0iTTI0MyA2MCBMMjUxIDY2IEwyNDMgNzIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE2YTM0YSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4NCiAgPHRleHQgeD0iMjU4IiB5PSI3MSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxNTgwM2QiPkNPTVBMRVQ8L3RleHQ+DQogIDx0ZXh0IHg9IjI1OCIgeT0iOTIiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMxNTgwM2QiPnB1aXMgb24gc29ydCA6IGZpbmk8L3RleHQ+DQogIDx0ZXh0IHg9IjEyNSIgeT0iMTA4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjOTRhM2I4Ij5wYXMgbHU8L3RleHQ+DQogIDx0ZXh0IHg9IjEyNSIgeT0iMTc4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjOTRhM2I4Ij5wYXMgbHU8L3RleHQ+DQogIDx0ZXh0IHg9IjE5MCIgeT0iMjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0Ij5wbGFjZXMgPSAwIOKGkiA8dHNwYW4gZm9udC13ZWlnaHQ9ImJvbGQiPnVuPC90c3Bhbj4gbWVzc2FnZTwvdGV4dD4NCg0KICA8IS0tIERyb2l0ZSA6IGRldXggaWYgLS0+DQogIDx0ZXh0IHg9IjU3MCIgeT0iMjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjYjkxYzFjIj5pZiDigKYgcHVpcyBpZiDigKYgZWxzZSA6IERFVVggZMOpY2lzaW9uczwvdGV4dD4NCiAgPGcgZm9udC1mYW1pbHk9IkNvbnNvbGFzLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTQiPg0KICAgIDxyZWN0IHg9IjQxMCIgeT0iNDgiIHdpZHRoPSIxNzAiIGhlaWdodD0iMzYiIHJ4PSI2IiBmaWxsPSIjZGNmY2U3IiBzdHJva2U9IiMxNmEzNGEiIHN0cm9rZS13aWR0aD0iMi41Ii8+DQogICAgPHRleHQgeD0iNDk1IiB5PSI3MSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+aWYgcGxhY2VzID09IDA8L3RleHQ+DQogICAgPHJlY3QgeD0iNDEwIiB5PSIxNDgiIHdpZHRoPSIxNzAiIGhlaWdodD0iMzYiIHJ4PSI2IiBmaWxsPSIjZGNmY2U3IiBzdHJva2U9IiMxNmEzNGEiIHN0cm9rZS13aWR0aD0iMi41Ii8+DQogICAgPHRleHQgeD0iNDk1IiB5PSIxNzEiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmlmIHBsYWNlcyAmbHQ7PSAxMDwvdGV4dD4NCiAgPC9nPg0KICA8cGF0aCBkPSJNNTgwIDY2IEw2MjAgNjYiIHN0cm9rZT0iIzE2YTM0YSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cGF0aCBkPSJNNjEzIDYwIEw2MjEgNjYgTDYxMyA3MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTZhMzRhIiBzdHJva2Utd2lkdGg9IjIuNSIvPg0KICA8dGV4dCB4PSI2MjgiIHk9IjcxIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzE1ODAzZCI+Q09NUExFVDwvdGV4dD4NCiAgPHBhdGggZD0iTTQ5NSA4NCBMNDk1IDE0NCIgc3Ryb2tlPSIjYjkxYzFjIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxwYXRoIGQ9Ik00ODkgMTM2IEw0OTUgMTQ1IEw1MDEgMTM2IiBmaWxsPSJub25lIiBzdHJva2U9IiNiOTFjMWMiIHN0cm9rZS13aWR0aD0iMi41Ii8+DQogIDx0ZXh0IHg9IjUwNSIgeT0iMTEyIiBmb250LXNpemU9IjEzIiBmaWxsPSIjYjkxYzFjIj5vbiBjb250aW51ZSBxdWFuZCBtw6ptZSAhPC90ZXh0Pg0KICA8cGF0aCBkPSJNNTgwIDE2NiBMNjIwIDE2NiIgc3Ryb2tlPSIjMTZhMzRhIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxwYXRoIGQ9Ik02MTMgMTYwIEw2MjEgMTY2IEw2MTMgMTcyIiBmaWxsPSJub25lIiBzdHJva2U9IiMxNmEzNGEiIHN0cm9rZS13aWR0aD0iMi41Ii8+DQogIDx0ZXh0IHg9IjYyOCIgeT0iMTYzIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI2I0NTMwOSI+UFJFU1FVRTwvdGV4dD4NCiAgPHRleHQgeD0iNjI4IiB5PSIxODEiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjYjQ1MzA5Ij5DT01QTEVUPC90ZXh0Pg0KICA8dGV4dCB4PSI1NzAiIHk9IjI0NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNCI+cGxhY2VzID0gMCDihpIgPHRzcGFuIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjYjkxYzFjIj5kZXV4PC90c3Bhbj4gbWVzc2FnZXM8L3RleHQ+DQoNCiAgPHJlY3QgeD0iMjAiIHk9IjI2MiIgd2lkdGg9IjcyMCIgaGVpZ2h0PSIzMCIgcng9IjYiIGZpbGw9IiNmZmY3ZWQiIHN0cm9rZT0iI2Y1OWUwYiIvPg0KICA8dGV4dCB4PSIzODAiIHk9IjI4MiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+VW4gbm91dmVhdSA8dHNwYW4gZm9udC1mYW1pbHk9IkNvbnNvbGFzLCBtb25vc3BhY2UiIGZvbnQtd2VpZ2h0PSJib2xkIj5pZjwvdHNwYW4+IHJlcG9zZSB0b3Vqb3VycyBzYSBxdWVzdGlvbi4gPHRzcGFuIGZvbnQtZmFtaWx5PSJDb25zb2xhcywgbW9ub3NwYWNlIiBmb250LXdlaWdodD0iYm9sZCI+ZWxpZjwvdHNwYW4+IG5lIGxhIHBvc2UgcXVlIHNpIHRvdXQgY2UgcXVpIHByw6ljw6hkZSBlc3QgZmF1eC48L3RleHQ+DQo8L3N2Zz4NCg==" alt="" width="92%"></p>
+</div>
+  <footer class="diapo-pied"><span>Le panneau du parking : if, elif, else sans se tromper</span><span>13 / 23</span></footer>
+  <div class="diapo-progression" style="--p:56.52173913043478%"></div>
+</section>
+<section class="diapo diapo-activite" >
+  <header class="diapo-titre"><h2><div class="act-bandeau">
+        <span class="act-num">Activité 4</span>
+        <span class="act-modalite">individuel</span>
+        <span class="act-chrono" data-act="4" data-secondes="240" title="Clic ou touche T : démarrer / pause">04:00</span>
+      </div>La version à deux if</h2></header>
+  <div class="diapo-corps"><table>
+<thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:left">La question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>a)</strong></td>
+<td style="text-align:left">Avec <code>places = 0</code> : qu'affiche le panneau ? Pourquoi ?</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>b)</strong></td>
+<td style="text-align:left">Quel mot faut-il changer, et en quoi ?</td>
+</tr>
+</tbody>
+</table>
+</div>
+  <footer class="diapo-pied"><span>Le panneau du parking : if, elif, else sans se tromper</span><span>14 / 23</span></footer>
+  <div class="diapo-progression" style="--p:60.86956521739131%"></div>
+</section>
+<section class="diapo diapo-phase" >
+  
+  <div class="diapo-corps"><h2>Écrire ses propres conditions</h2></div>
+  <footer class="diapo-pied"><span>Le panneau du parking : if, elif, else sans se tromper</span><span>15 / 23</span></footer>
+  <div class="diapo-progression" style="--p:65.21739130434783%"></div>
+</section>
+<section class="diapo " >
+  <header class="diapo-titre"><h2>La méthode : ranger les cas sur une règle</h2></header>
+  <div class="diapo-corps"><p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NjAgMTkwIiBmb250LWZhbWlseT0iQ2FsaWJyaSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiPg0KICA8cmVjdCB3aWR0aD0iNzYwIiBoZWlnaHQ9IjE5MCIgZmlsbD0iI2ZmZmZmZiIvPg0KICA8dGV4dCB4PSIzODAiIHk9IjIyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iYm9sZCI+TGEgcsOoZ2xlIGRlcyBkdXLDqWVzIChlbiBtaW51dGVzKSwgY291cMOpZSBhdXggYm9ybmVzIGR1IGNhaGllciBkZXMgY2hhcmdlczwvdGV4dD4NCg0KICA8IS0tIFpvbmVzIDogMC0zMCwgMzEtMTIwLCAxMjEtMjQwLCA+MjQwIC0tPg0KICA8cmVjdCB4PSI0MCIgeT0iNTAiIHdpZHRoPSIxMDAiIGhlaWdodD0iNDAiIGZpbGw9IiMyMmM1NWUiLz4NCiAgPHJlY3QgeD0iMTQwIiB5PSI1MCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzNiODJmNiIvPg0KICA8cmVjdCB4PSIzNDAiIHk9IjUwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjZjU5ZTBiIi8+DQogIDxyZWN0IHg9IjU0MCIgeT0iNTAiIHdpZHRoPSIxODAiIGhlaWdodD0iNDAiIGZpbGw9IiNlZjQ0NDQiLz4NCiAgPHBhdGggZD0iTTcyMCA1MCBMNzQwIDcwIEw3MjAgOTAgWiIgZmlsbD0iI2VmNDQ0NCIvPg0KICA8ZyBmaWxsPSIjZmZmIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+DQogICAgPHRleHQgeD0iOTAiIHk9Ijc2Ij4wIOKCrDwvdGV4dD48dGV4dCB4PSIyNDAiIHk9Ijc2Ij4yIOKCrDwvdGV4dD48dGV4dCB4PSI0NDAiIHk9Ijc2Ij41IOKCrDwvdGV4dD48dGV4dCB4PSI2MzAiIHk9Ijc2Ij4xMCDigqw8L3RleHQ+DQogIDwvZz4NCiAgPGcgZm9udC1zaXplPSIxNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzMzNDE1NSI+DQogICAgPHRleHQgeD0iNDAiIHk9IjEwOCI+MDwvdGV4dD48dGV4dCB4PSIxNDAiIHk9IjEwOCI+MzA8L3RleHQ+PHRleHQgeD0iMzQwIiB5PSIxMDgiPjEyMDwvdGV4dD48dGV4dCB4PSI1NDAiIHk9IjEwOCI+MjQwPC90ZXh0Pg0KICA8L2c+DQogIDxnIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIyIj48bGluZSB4MT0iMTQwIiB5MT0iNDQiIHgyPSIxNDAiIHkyPSI5NiIvPjxsaW5lIHgxPSIzNDAiIHkxPSI0NCIgeDI9IjM0MCIgeTI9Ijk2Ii8+PGxpbmUgeDE9IjU0MCIgeTE9IjQ0IiB4Mj0iNTQwIiB5Mj0iOTYiLz48L2c+DQoNCiAgPCEtLSBUZXN0cyAtLT4NCiAgPGcgZm9udC1mYW1pbHk9IkNvbnNvbGFzLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPg0KICAgIDx0ZXh0IHg9IjkwIiB5PSIxMzYiIGZpbGw9IiMxNTgwM2QiPmlmIGR1cmVlICZsdDs9IDMwPC90ZXh0Pg0KICAgIDx0ZXh0IHg9IjI0MCIgeT0iMTM2IiBmaWxsPSIjMWQ0ZWQ4Ij5lbGlmIGR1cmVlICZsdDs9IDEyMDwvdGV4dD4NCiAgICA8dGV4dCB4PSI0NDAiIHk9IjEzNiIgZmlsbD0iI2I0NTMwOSI+ZWxpZiBkdXJlZSAmbHQ7PSAyNDA8L3RleHQ+DQogICAgPHRleHQgeD0iNjMwIiB5PSIxMzYiIGZpbGw9IiNiOTFjMWMiPmVsc2U8L3RleHQ+DQogIDwvZz4NCiAgPHRleHQgeD0iOTAiIHk9IjE1NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzQ3NTU2OSI+MWVyLCBsZSBwbHVzIMOpdHJvaXQ8L3RleHQ+DQogIDx0ZXh0IHg9IjI0MCIgeT0iMTU2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNDc1NTY5Ij5vbiBzYWl0IGTDqWrDoCA6IHBsdXMgZGUgMzA8L3RleHQ+DQogIDx0ZXh0IHg9IjQ0MCIgeT0iMTU2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNDc1NTY5Ij5vbiBzYWl0IGTDqWrDoCA6IHBsdXMgZGUgMTIwPC90ZXh0Pg0KICA8dGV4dCB4PSI2MzAiIHk9IjE1NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzQ3NTU2OSI+dG91dCBsZSByZXN0ZSwgc2FucyBjb25kaXRpb248L3RleHQ+DQogIDx0ZXh0IHg9IjM4MCIgeT0iMTgyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzIiBmaWxsPSIjN2MyZDEyIj7CqyBqdXNxdSfDoCAzMCBtaW4gY29tcHJpcyDCuyA6IDMwIGVzdCBkYW5zIGxhIHpvbmUgdmVydGUsIGRvbmMgPHRzcGFuIGZvbnQtZmFtaWx5PSJDb25zb2xhcywgbW9ub3NwYWNlIj4mbHQ7PTwvdHNwYW4+PC90ZXh0Pg0KPC9zdmc+DQo=" alt="" width="92%"></p>
+<ol>
+<li><strong>Lister les cas</strong> et leurs <strong>bornes</strong>.</li>
+<li>Du <strong>plus étroit</strong> au <strong>plus large</strong> : <code>if</code>, puis les <code>elif</code>.</li>
+<li><strong><code>else</code></strong> pour le reste, sans condition.</li>
+<li><strong>Tester les limites</strong> (30, 31, 120…).</li>
+</ol>
+</div>
+  <footer class="diapo-pied"><span>Le panneau du parking : if, elif, else sans se tromper</span><span>16 / 23</span></footer>
+  <div class="diapo-progression" style="--p:69.56521739130434%"></div>
+</section>
+<section class="diapo diapo-activite" >
+  <header class="diapo-titre"><h2><div class="act-bandeau">
+        <span class="act-num">Activité 5</span>
+        <span class="act-modalite">individuel</span>
+        <span class="act-chrono" data-act="5" data-secondes="480" title="Clic ou touche T : démarrer / pause">08:00</span>
+      </div>Le tarif du parking</h2></header>
+  <div class="diapo-corps"><table>
+<thead>
+<tr>
+<th style="text-align:left">Durée de stationnement</th>
+<th style="text-align:center">Tarif</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">jusqu'à 30 min (compris)</td>
+<td style="text-align:center">gratuit, 0 €</td>
+</tr>
+<tr>
+<td style="text-align:left">de 31 min à 2 h (120 min, compris)</td>
+<td style="text-align:center">2 €</td>
+</tr>
+<tr>
+<td style="text-align:left">de 121 min à 4 h (240 min, compris)</td>
+<td style="text-align:center">5 €</td>
+</tr>
+<tr>
+<td style="text-align:left">plus de 4 h</td>
+<td style="text-align:center">10 €</td>
+</tr>
+</tbody>
+</table>
+<p>La borne de sortie connaît la durée en minutes, dans la variable <code>duree</code>.</p>
+</div>
+  <footer class="diapo-pied"><span>Le panneau du parking : if, elif, else sans se tromper</span><span>17 / 23</span></footer>
+  <div class="diapo-progression" style="--p:73.91304347826086%"></div>
+</section>
+<section class="diapo diapo-phase" >
+  
+  <div class="diapo-corps"><h2>Bilan</h2></div>
+  <footer class="diapo-pied"><span>Le panneau du parking : if, elif, else sans se tromper</span><span>18 / 23</span></footer>
+  <div class="diapo-progression" style="--p:78.26086956521739%"></div>
+</section>
+<section class="diapo diapo-retenir" >
+  <header class="diapo-titre"><h2>À retenir</h2></header>
+  <div class="diapo-corps"><ul>
+<li><code>if / elif / else</code> : on teste <strong>de haut en bas</strong>, le <mark class="trou-rempli">premier test vrai</mark> gagne, les suivants ne sont pas lus. Un <mark class="trou-rempli">seul bloc</mark> s'exécute.</li>
+<li>L'<mark class="trou-rempli">ordre des tests</mark> compte : on range du plus étroit au plus large. Un test trop large placé en premier vole les cas suivants.</li>
+<li>Deux <code>if</code> à la suite = <mark class="trou-rempli">deux décisions</mark> : les deux peuvent s'exécuter. Avec <code>elif</code>, une seule.</li>
+<li><code>else</code> n'a <mark class="trou-rempli">pas de condition</mark> : il prend tous les cas qui restent. Toujours tester les <mark class="trou-rempli">valeurs limites</mark>.</li>
+</ul>
+</div>
+  <footer class="diapo-pied"><span>Le panneau du parking : if, elif, else sans se tromper</span><span>19 / 23</span></footer>
+  <div class="diapo-progression" style="--p:82.6086956521739%"></div>
+</section>
+<section class="diapo diapo-activite" >
+  <header class="diapo-titre"><h2><div class="act-bandeau">
+        <span class="act-num">Activité 6</span>
+        <span class="act-modalite">individuel</span>
+        <span class="act-chrono" data-act="6" data-secondes="240" title="Clic ou touche T : démarrer / pause">04:00</span>
+      </div>Quiz de sortie</h2></header>
+  <div class="diapo-corps"><p>Seul, sur la fiche. Puis on sort en me donnant sa fiche à la porte.</p>
+</div>
+  <footer class="diapo-pied"><span>Le panneau du parking : if, elif, else sans se tromper</span><span>20 / 23</span></footer>
+  <div class="diapo-progression" style="--p:86.95652173913044%"></div>
+</section>
+<section class="diapo diapo-question" >
+  <header class="diapo-titre"><h2><span class="act-num">Activité 6</span> Question 6</h2></header>
+  <div class="diapo-corps"><p>Qu'affiche ce programme ?</p>
+<pre class="hljs langue-python"><code>t = <span class="hljs-number">25</span>
+<span class="hljs-keyword">if</span> t &gt; <span class="hljs-number">30</span>:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;A&quot;</span>)
+<span class="hljs-keyword">elif</span> t &gt; <span class="hljs-number">20</span>:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;B&quot;</span>)
+<span class="hljs-keyword">elif</span> t &gt; <span class="hljs-number">10</span>:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;C&quot;</span>)
+<span class="hljs-keyword">else</span>:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;D&quot;</span>)
+</code></pre>
+<ul class="ligne qcm qcm qcm">
+<li class="choix"><span class="case"></span>A</li>
+<li class="choix"><span class="case"></span>B</li>
+<li class="choix"><span class="case"></span>B puis C</li>
+</ul>
+</div>
+  <footer class="diapo-pied"><span>Le panneau du parking : if, elif, else sans se tromper</span><span>21 / 23</span></footer>
+  <div class="diapo-progression" style="--p:91.30434782608695%"></div>
+</section>
+<section class="diapo diapo-question" >
+  <header class="diapo-titre"><h2><span class="act-num">Activité 6</span> Question 7</h2></header>
+  <div class="diapo-corps"><p>On remplace tous les <code>elif</code> d'un programme par des <code>if</code>. Que se passe-t-il ?</p>
+<ul class="ligne qcm qcm qcm">
+<li class="choix"><span class="case"></span>rien ne change</li>
+<li class="choix"><span class="case"></span>plusieurs blocs peuvent s'exécuter</li>
+<li class="choix"><span class="case"></span>le programme ne démarre plus</li>
+</ul>
+</div>
+  <footer class="diapo-pied"><span>Le panneau du parking : if, elif, else sans se tromper</span><span>22 / 23</span></footer>
+  <div class="diapo-progression" style="--p:95.65217391304348%"></div>
+</section>
+<section class="diapo diapo-question" >
+  <header class="diapo-titre"><h2><span class="act-num">Activité 6</span> Question 8</h2></header>
+  <div class="diapo-corps"><p>Quelle ligne est juste ?</p>
+<ul class="ligne qcm qcm qcm">
+<li class="choix"><span class="case"></span><code>else places &gt; 10:</code></li>
+<li class="choix"><span class="case"></span><code>else:</code></li>
+<li class="choix"><span class="case"></span><code>elif:</code></li>
+</ul>
+</div>
+  <footer class="diapo-pied"><span>Le panneau du parking : if, elif, else sans se tromper</span><span>23 / 23</span></footer>
+  <div class="diapo-progression" style="--p:100%"></div>
+</section>
+</main>
+<script>
+const d=[...document.querySelectorAll('.diapo')];let i=0;
+const ech=()=>document.documentElement.style.setProperty('--echelle',Math.min(innerWidth/1280,innerHeight/720));
+function voir(n){i=Math.max(0,Math.min(d.length-1,n));d.forEach((x,k)=>x.classList.toggle('active',k===i));try{history.replaceState(null,'',location.href.split('#')[0]+'#'+(i+1));}catch(_){}}
+const minuteurs=new Map();
+function chrono(x){const c0=x.querySelector('.act-chrono');if(!c0)return;
+ const g=[...document.querySelectorAll('.act-chrono[data-act="'+c0.dataset.act+'"]')],c=g[0]||c0,tous=g.length?g:[c0];
+ if(minuteurs.has(c)){clearInterval(minuteurs.get(c));minuteurs.delete(c);tous.forEach(y=>y.classList.remove('en-cours'));return;}
+ let s=c.dataset.reste?+c.dataset.reste:+c.dataset.secondes;tous.forEach(y=>y.classList.add('en-cours'));
+ minuteurs.set(c,setInterval(()=>{s--;c.dataset.reste=s;const a=Math.abs(s);
+  const t=(s<0?'+':'')+String(Math.floor(a/60)).padStart(2,'0')+':'+String(a%60).padStart(2,'0');
+  tous.forEach(y=>{y.textContent=t;y.classList.toggle('bientot',s>0&&s<=60);y.classList.toggle('fini',s<=0);});},1000));}
+addEventListener('resize',ech);ech();voir((parseInt(location.hash.slice(1))||1)-1);
+addEventListener('hashchange',()=>voir((parseInt(location.hash.slice(1))||1)-1));
+addEventListener('keydown',e=>{
+ if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){voir(i+1);e.preventDefault();}
+ else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){voir(i-1);e.preventDefault();}
+ else if(e.key==='Home')voir(0);else if(e.key==='End')voir(d.length-1);
+ else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+ else if(e.key==='t'||e.key==='T')chrono(d[i]);});
+addEventListener('click',e=>{if(e.target.closest('.act-chrono')){chrono(d[i]);return;}voir(e.clientX>innerWidth/3?i+1:i-1);});
+</script>
+</body>
+</html>

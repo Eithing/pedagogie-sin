@@ -72,7 +72,7 @@ sequences:
       - "Cyberviolence : article 222-33-2-2 du code pénal et ressources d'aide"
     outils: [Python (Thonny ou Basthon), activités débranchées]
     evaluation: "Évaluation écrite : caractéristiques d'un graphe simple et analyse d'une situation de cyberviolence."
-    ressources: [TP_SNT_RS_Suggestions]
+    ressources: [COURS_SNT_Python_Variables, TP_SNT_RS_Suggestions]
     semaines: 4
 
   - id: S4
@@ -186,8 +186,14 @@ journal:
     texte: "Le TP de 8 h du 4 décembre ouvre le thème « Réseaux sociaux » (et non une révision du Web, qu'un seul demi-groupe aurait eue) : « Vous connaissez peut-être… », graphe d'un réseau d'amis (degré, distance, amis d'amis) puis programme Python des suggestions sur Basthon, noté /20. Le 2e groupe le fait le 11 décembre. L'interrogation Web reste à 9 h ; elle a été simplifiée et rendue plus visuelle (2 pages, questions de compréhension, peu de QCM)."
   - date: 2026-12-02
     texte: "Le cours du 4 décembre apparaît annulé dans Pronote (en attente de l'administration) : la fiche de révision n'a pas pu y être déposée. L'interrogation Web passe au vendredi 11 décembre, 9 h. Le 4 à 9 h : retour sur le TP « coulisses » corrigé et interrogation blanche du même format, corrigée en classe, non notée ; fiche de révision distribuée sur papier. Le TP de 8 h (réseaux sociaux, groupe 1) est maintenu. Les réseaux sociaux prennent une semaine de retard en classe entière."
+  - date: 2026-12-03
+    texte: "Les élèves n'ont jamais écrit de Python : le TP « suggestions d'amis » les y lançait sans préparation. Nouveau TP « Premiers pas en Python » (Basthon, prédire puis vérifier : print, variables, listes, boucle for et indentation, dictionnaire d'un réseau d'amis), noté /20, pour le groupe 1 le 4 décembre et le groupe 2 le 11. Le TP « suggestions d'amis » passe au 18 décembre (groupe 1) et au 8 janvier (groupe 2)."
+  - date: 2026-12-03
+    texte: "Le code va trop vite : l'enseignant veut avancer une notion à la fois (« on voit les variables, j'explique ; ensuite les listes, ensuite les conditions… »). Série « Python pas à pas », en séances rythmées (explication au tableau, démonstration sur Basthon, essai, correction), évaluées par compétences : 1. afficher et variables (groupe 1 le 4 décembre, groupe 2 le 11) ; puis listes, conditions, boucles, une séance chacune (calendrier proposé, à confirmer : listes les 18 décembre et 8 janvier, conditions les 15 et 22 janvier, boucles les 29 janvier et 5 février). Le TP « suggestions d'amis » vient à la fin de la série ; le TP « Premiers pas en Python », qui mélangeait tout, est abandonné."
+  - date: 2026-12-03
+    texte: "Séance de révision du 4 décembre (9 h) modifiée : on garde le retour sur le TP « coulisses » et le vrai / faux, mais l'interrogation blanche est remplacée par quatre situations à analyser en binôme puis discutées au tableau (lien piégé et https, licence d'une photo pour une soirée payante, résultats de moteurs et « sponsorisé », cookies tiers et navigation privée). Toujours non notée ; fiche de révision distribuée sur papier."
   - date: 2026-12-14
-    texte: "Vendredi 11 décembre : professeur malade, cours non assurés. L'interrogation Web (sujets A / B) passe au vendredi 18 décembre, 9 h, dernier cours avant les vacances ; le TP « Vous connaissez peut-être… » du 2e groupe passe au 18, 8 h. Le thème « Réseaux sociaux » commence en classe entière à la rentrée de janvier."
+    texte: "Vendredi 11 décembre : professeur malade, cours non assurés. L'interrogation Web (sujets A / B) passe au vendredi 18 décembre, 9 h, dernier cours avant les vacances ; la séance « Python pas à pas (1) : afficher et ranger dans une variable » du groupe 2 (8 h) n'a pas eu lieu : elle est à reprogrammer (le 18 décembre à 8 h, c'est le tour du groupe 1). Le thème « Réseaux sociaux » commence en classe entière à la rentrée de janvier."
 ---
 
 ## Intentions pédagogiques

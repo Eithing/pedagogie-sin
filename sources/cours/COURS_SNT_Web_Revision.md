@@ -1,20 +1,20 @@
 ---
-titre: "Le Web : retour sur le TP et interrogation blanche"
+titre: "Le Web : retour sur le TP et situations à analyser"
 niveau: 2nde SNT
 sequence: S2
 court: Revision Web
 pronote:
-  titre: "S2 Le Web — Séance : retour sur le TP « coulisses » et interrogation blanche"
-  description: "S2, classe entière, révision avant l'interrogation du 11 décembre : retour sur les erreurs du TP « coulisses d'une page », interrogation blanche du même format que l'interrogation, corrigée en classe. Fiche de révision distribuée. Non noté."
+  titre: "S2 Le Web — Séance : retour sur le TP « coulisses » et situations à analyser"
+  description: "S2, classe entière, révision avant l'interrogation du 11 décembre : retour sur les erreurs du TP « coulisses d'une page », vrai / faux, puis quatre situations de la vie courante analysées en binôme et discutées en classe (lien piégé, licence d'une image, moteur de recherche, cookies et navigation privée). Fiche de révision distribuée. Non noté."
 type: cours
 duree: 55 min
 illustration: img/web/dialogue-http.svg
-accroche: "Vendredi prochain, c'est pour de vrai. Aujourd'hui, on s'entraîne sans risque : rien n'est noté."
-competences: [WEB.2, WEB.3, WEB.4, WEB.5, WEB.7, WEB.8, WEB.9]
+accroche: "Vendredi prochain, c'est l'interrogation. Aujourd'hui, pas de questions en rafale : quatre histoires vraies du Web, et à vous de comprendre ce qui se passe."
+competences: [WEB.2, WEB.4, WEB.5, WEB.7, WEB.8, WEB.9]
 objectifs:
   - Corriger les erreurs fréquentes du TP « coulisses d'une page »
-  - S'entraîner, seul et en temps limité, sur le format de l'interrogation du 11 décembre
-  - Savoir rédiger une réponse courte avec les mots du cours
+  - Analyser une situation de la vie courante avec les notions du thème (URL, https, licences, client / serveur, moteurs, cookies)
+  - Justifier une réponse avec les mots du cours, à l'oral puis à l'écrit
 prerequis:
   - "S2 : TP « coulisses d'une page » (20 et 27 novembre), séances du 20 et du 27 novembre"
 preparation:
@@ -22,30 +22,34 @@ preparation:
   - "Avoir sous la main les TP « coulisses » corrigés, pour les rendre en début d'heure"
   - "Adapter la diapo « Retour sur le TP » aux erreurs vues en corrigeant (voir la note prof)"
   - "Ouvrir le HTML de projection des diapos (F : plein écran, T : minuteur)"
-  - "Prévoir des stylos verts (correction au vert)"
+  - "Préparer le tableau : quatre colonnes, une par situation, pour y écrire les mots clés trouvés par la classe"
 ---
 
 ::: prof
-**Pourquoi cette séance.** Le cours du 4 décembre apparaît annulé dans Pronote : la fiche de révision n'a pas pu y être déposée. L'interrogation passe donc au **vendredi 11 décembre**, et cette heure sert à réviser (décision de l'enseignant, 2 décembre). Les élèves repartent avec la fiche de révision **sur papier**.
+**Pourquoi cette séance.** Le cours du 4 décembre apparaît annulé dans Pronote : la fiche de révision n'a pas pu y être déposée. L'interrogation passe donc au **vendredi 11 décembre**, et cette heure sert à réviser (décision de l'enseignant, 2 décembre). Le 3 décembre, l'enseignant a remplacé l'interrogation blanche par des **situations à analyser** : « les faire réfléchir sur des sujets, et pas juste des questions balancées ». Les élèves repartent avec la fiche de révision **sur papier**.
 
-**Déroulé** : rendre les TP « coulisses » corrigés, revenir sur 4 erreurs fréquentes, puis une **interrogation blanche** de 20 minutes, **du même format** que la vraie (QCM sur une ligne, tableau des licences, adresse, code HTML, puis quatre réponses rédigées), avec **d'autres exemples**. Correction au vert. **Rien n'est noté** : le dire dès le début, c'est ce qui permet aux élèves d'oser écrire.
+**Déroulé** : rendre les TP « coulisses » corrigés et revenir sur les erreurs fréquentes, puis un vrai / faux express (environ 14 minutes de révision). Ensuite, **quatre situations** de la vie courante. Chacune suit le même cycle :
 
-**La diapo « Retour sur le TP »** : les élèves ne sont pas allés plus loin que la question 5 du TP (bilan du 30 novembre). Les trois premières lignes reprennent les questions 1 à 5 (code source, modification « chez soi », requêtes) ; les deux dernières, le cadenas et les cookies, n'ont **pas été pratiquées en TP** mais seront à l'interrogation : prendre le temps de les expliquer. Si d'autres erreurs sont revenues souvent dans les copies, les dire en plus, à l'oral.
+1. **lecture** de la situation projetée (30 secondes, à voix haute par un élève) ;
+2. **3 à 4 minutes en binôme** : ils répondent aux questions de la fiche en quelques mots ;
+3. **4 minutes de discussion au tableau** : un binôme propose, les autres complètent ou contestent, le professeur écrit les **mots clés** dans la colonne de la situation, et chacun complète sa fiche.
+
+**Rien n'est noté** : le dire dès le début. Chaque situation mélange plusieurs notions de l'interrogation ; la dernière question de chaque situation (« Et toi ? ») sert à lancer le débat, elle n'a pas de réponse unique.
+
+**La diapo « Retour sur le TP »** : les élèves ne sont pas allés plus loin que la question 5 du TP (bilan du 30 novembre). Les trois premières lignes reprennent les questions 1 à 5 (code source, modification « chez soi », requêtes) ; les deux dernières, le cadenas et les cookies, n'ont **pas été pratiquées en TP** mais seront à l'interrogation et reviennent dans les situations 1 et 4. Si d'autres erreurs sont revenues souvent dans les copies, les dire en plus, à l'oral.
 :::
 
 ## Le contrat
 
-::: slide 4 min | L'interrogation passe au vendredi 11 décembre
-- Aujourd'hui, **on s'entraîne** : rien n'est noté.
-- Retour sur le TP, puis une **interrogation blanche** de 20 minutes, **seul et en silence**, comme le jour J.
-- Correction **au vert** : chacun voit ce qu'il sait déjà et ce qu'il doit revoir.
+::: slide 3 min | L'interrogation passe au vendredi 11 décembre
+- Aujourd'hui, **on révise** : rien n'est noté.
+- Retour sur le TP, un vrai / faux express, puis **quatre situations** à analyser : vous réfléchissez à deux, puis on en discute ensemble.
+- Ce qui compte : **expliquer avec les mots du cours** et dire **pourquoi**. C'est exactement ce que demandera l'interrogation.
 - Vous repartez avec la **fiche de révision**.
 :::
 
 ::: dire
-**En distribuant les TP corrigés** : « L'interrogation est décalée d'une semaine, au 11. Vous avez donc une heure pour vous entraîner sans risque : rien de ce que vous écrirez aujourd'hui n'est noté. Mais la semaine prochaine, ce sera exactement le même genre de questions. »
-
-**Le contrat, en 1 minute** : « Interro blanche : seul, en silence, stylo bleu. Correction : stylo vert. Celui qui a tout bon au bleu sait qu'il est prêt. »
+**En distribuant les TP corrigés** : « L'interrogation est décalée d'une semaine, au 11. Aujourd'hui, pas de contrôle blanc : je vais vous raconter quatre histoires qui arrivent vraiment sur le Web, et c'est à vous de comprendre ce qui se passe. Rien n'est noté, donc vous avez le droit de vous tromper à voix haute. »
 :::
 
 ## Retour sur le TP « coulisses »
@@ -61,7 +65,7 @@ preparation:
 :::
 
 ::: dire
-Pour les trois premières lignes, demander d'abord à la classe : « Qui avait écrit ça ? Mains levées, sans honte. » Pour les deux dernières : « Le TP s'est arrêté avant, mais ce sera à l'interrogation. » Puis : « Pourquoi c'est faux ? » avant de dévoiler la colonne de droite. Pour la ligne 1, faire le geste au vidéoprojecteur si un poste est disponible : F12, changer un titre, F5, le titre revient.
+Pour les trois premières lignes, demander d'abord à la classe : « Qui avait écrit ça ? Mains levées, sans honte. » Pour les deux dernières : « Le TP s'est arrêté avant, mais ce sera à l'interrogation, et on va les retrouver tout à l'heure dans les histoires. » Puis : « Pourquoi c'est faux ? » avant de dévoiler la colonne de droite. Pour la ligne 1, faire le geste au vidéoprojecteur si un poste est disponible : F12, changer un titre, F5, le titre revient.
 :::
 
 ::: activite 6 min | Vrai ou faux ? | individuel | projeter
@@ -116,187 +120,163 @@ Un cookie déposé par une régie publicitaire peut me reconnaître sur plusieur
 **Vrai** : c'est un cookie **tiers**. La régie est présente sur de nombreux sites et relit son cookie sur chacun.
 :::
 
-## L'interrogation blanche
+## Quatre situations à analyser
 
-::: slide 2 min | Répondre à une question rédigée | fiche
-1. Une **phrase complète**, qui reprend les mots de la question.
-2. Le **mot du cours** : requête, serveur, index, cookie, chiffré…
-3. Une **justification** : « parce que… ».
+::: slide 2 min | Comment analyser une situation | fiche
+1. **Qui** fait quoi ? (le navigateur, le serveur, le site, la régie, le moteur…)
+2. **Quel mot du cours** explique ce qui se passe ?
+3. **Pourquoi** : une phrase avec « parce que… ».
 
-Exemple : « La page est sécurisée **parce que** l'adresse commence par `https` : les échanges sont **chiffrés**. »
+Exemple : « Le site n'est pas forcément honnête, **parce que** le cadenas dit seulement que les échanges sont **chiffrés**. »
 :::
 
 ::: dire
-« Le 11, la moitié des points vient de réponses écrites. Pas besoin d'en écrire beaucoup : une phrase, le bon mot, et un "parce que". » Puis distribuer le signal : « 20 minutes, seul, en silence, stylo bleu. Ceux qui ont fini relisent la question 1 à 8, puis retournent leur fiche. »
+« Pour chaque histoire : 3 minutes à deux, vous notez des mots, pas des romans. Puis on en parle ensemble : un binôme propose, les autres disent s'ils sont d'accord. J'écris au tableau les mots qui expliquent tout. » Désigner les binômes (voisins de table).
 :::
 
-::: activite 20 min | Interrogation blanche | individuel
-Seul, en silence, au stylo bleu. Répondez directement sur la fiche. Question 5 : une case par ligne. Ailleurs : une ou deux phrases.
+::: activite 9 min | Le concours trop beau | binome
+Lisez la situation. À deux, répondez en quelques mots sur la fiche (3 min). Puis on en discute au tableau.
 :::
 
-::: tableau Interrogation blanche : 20 minutes
-- **Seul**, en **silence**, au **stylo bleu**.
-- Questions 9 à 12 : une phrase, **le mot du cours**, un **« parce que »**.
-- Fini avant la fin ? Relisez vos réponses, puis retournez votre fiche.
+::: tableau Situation 1 : le concours trop beau | fiche
+Inès reçoit ce SMS : « Bravo, tu as gagné un téléphone ! Récupère-le ici avant ce soir : `https://instagram.com.cadeau-officiel.net/gagnant` ». La page affiche le logo d'Instagram, un **cadenas** dans la barre d'adresse, et demande son **identifiant** et son **mot de passe** Instagram.
 :::
 
-:::: question 5
-Coche la bonne réponse.
-
-**a)** Emma envoie un message sur une application de messagerie. Elle utilise…
-
-- [ ] le Web
-- [x] Internet, mais pas le Web
-- [ ] ni l'un ni l'autre
-{.ligne}
-
-**b)** Pour changer la **police** de toute une page, on modifie le fichier…
-
-- [ ] HTML
-- [x] CSS
-- [ ] URL
-{.ligne}
-
-**c)** Le lien mène à une page **supprimée**. Le serveur répond…
-
-- [ ] 200 OK
-- [x] 404
-- [ ] https
-{.ligne}
-
-**d)** La navigation privée…
-
-- [ ] me rend invisible
-- [x] n'efface que ce qui est sur mon appareil
-- [ ] bloque les publicités
-{.ligne}
-::::
-
-::: reponse 0
-a) Internet sans le Web (une application de messagerie n'est pas une page web) ; b) CSS ; c) 404 ; d) elle n'efface que l'historique et les cookies de mon appareil.
+::: tableau Situation 1 : à vous
+1. À qui appartient **vraiment** ce site ?
+2. Le cadenas la protège-t-il ?
+3. **Et toi ?** Quels indices te mettent la puce à l'oreille ? Que conseilles-tu à Inès ?
 :::
 
-:::: question 6
-Lis le tableau des licences, puis réponds pour chaque situation : **Oui** ou **Non**, et **quelle règle** du tableau le dit.
+::: question 5
+**a)** À qui appartient **vraiment** ce site ? Comment le sait-on ?
 
-| Licence | Citer l'auteur | Usage commercial (pub, vente) | Modifier (recadrer, recolorier) |
+**b)** Le cadenas protège-t-il Inès ? Explique.
+
+**c)** Et toi ? Quels indices te mettent la puce à l'oreille ? Que conseilles-tu à Inès ?
+:::
+
+::: reponse 6
+a) Le nom de domaine est entre `://` et le **premier** `/` : `instagram.com.cadeau-officiel.net`. On le lit **jusqu'au bout** : c'est la fin qui compte, le site appartient à `cadeau-officiel.net`, pas à Instagram. b) **Non** : le cadenas (`https`) veut seulement dire que les échanges sont **chiffrés**. Le mot de passe arrivera chiffré… chez le pirate. c) Indices : SMS d'un inconnu, cadeau, urgence (« avant ce soir »), demande de mot de passe, adresse bizarre. Conseil : ne rien taper, passer par l'application ou en tapant soi-même l'adresse officielle, signaler le SMS.
+:::
+
+::: dire
+**Lecture** : faire lire le SMS par un élève. **Discussion** : demander d'abord « Qui aurait cliqué ? » (honnêtement, beaucoup). Faire venir un élève au tableau pour **souligner le nom de domaine** dans l'adresse, du `://` au premier `/`. Mots à écrire dans la colonne 1 : **nom de domaine**, **https = chiffré ≠ honnête**. Si la classe accroche : « Le cadenas, c'est une enveloppe fermée. Ça ne dit rien de la personne à qui vous écrivez. »
+:::
+
+::: activite 8 min | La photo de l'affiche | binome
+Lisez la situation et le tableau des licences. À deux, répondez sur la fiche (3 min). Puis on en discute.
+:::
+
+::: tableau Situation 2 : la photo de l'affiche | fiche
+La MDL organise une **soirée crêpes payante** (2 € l'entrée). Pour l'affiche, Nathan a trouvé sur Internet une très belle photo de crêpes, sous licence **CC BY-NC**. Il veut la **recadrer** et ne pas citer l'auteur (« ça prend de la place »). Sa phrase : « Elle est sur Internet, donc elle est libre. »
+
+| Licence | Citer l'auteur | Usage commercial | Modifier |
 | :---: | :---: | :---: | :---: |
-| **CC BY** | obligatoire | ✔ permis | ✔ permis |
-| **CC BY-NC** | obligatoire | ✘ interdit | ✔ permis |
-| **CC BY-ND** | obligatoire | ✔ permis | ✘ interdit |
-| **CC BY-NC-ND** | obligatoire | ✘ interdit | ✘ interdit |
-
-| Situation | A-t-on le droit ? | Quelle règle ? |
-| :--- | :---: | :--- |
-| Musique **CC BY-ND**, sans la modifier, dans la vidéo du club théâtre, auteur cité | <span style="display:inline-block;width:1.6cm;height:0.75cm"></span> | <span style="display:inline-block;width:6cm;height:0.75cm"></span> |
-| Photo **CC BY-NC** sur le site d'une agence qui vend des maisons | <span style="display:inline-block;width:1.6cm;height:0.75cm"></span> | <span style="display:inline-block;width:6cm;height:0.75cm"></span> |
-| Dessin **CC BY** recadré pour le journal du lycée, auteur cité | <span style="display:inline-block;width:1.6cm;height:0.75cm"></span> | <span style="display:inline-block;width:6cm;height:0.75cm"></span> |
-::::
-
-::: reponse 0
-**Oui** (on ne modifie pas, l'auteur est cité ; ND n'interdit que la modification) ; **Non** (NC : une agence qui vend, c'est un usage commercial) ; **Oui** (CC BY permet de modifier, l'auteur est cité).
+| **CC BY** | obligatoire | ✔ | ✔ |
+| **CC BY-NC** | obligatoire | ✘ | ✔ |
+| **CC BY-ND** | obligatoire | ✔ | ✘ |
+| **CC BY-NC-ND** | obligatoire | ✘ | ✘ |
 :::
 
-:::: question 7
-Adresse : `https://www.mediatheque-exemple.fr/catalogue`. Quel est le **nom de domaine** ? Cette page est-elle **sécurisée** ? Justifie.
-
-::: zone 2
-:::
-::::
-
-::: reponse 0
-`www.mediatheque-exemple.fr`. **Oui**, parce que l'adresse commence par `https` : les échanges sont chiffrés.
+::: tableau Situation 2 : à vous
+1. « Elle est sur Internet, donc elle est libre » : vrai ou faux ?
+2. Qu'a-t-il le droit de faire avec cette licence ? Qu'est-ce qui pose problème ?
+3. **Et toi ?** Que proposes-tu à la MDL ?
 :::
 
-:::: question 8
-Voici le code d'une page :
+::: question 6
+**a)** « Elle est sur Internet, donc elle est libre » : vrai ou faux ? Pourquoi ?
 
-```html
-<h1>Le club échecs</h1>
-<p>Tournoi le jeudi à 12 h 30.</p>
-<a href="https://www.echecs-exemple.fr">Les résultats</a>
-```
+**b)** Avec cette licence, qu'est-ce que Nathan a le droit de faire, et qu'est-ce qui pose problème ?
 
-| Je cherche… | Ma réponse |
-| :--- | :--- |
-| le **titre** de la page | <span style="display:inline-block;width:7cm;height:0.75cm"></span> |
-| le **texte du lien** (ce sur quoi on clique) | <span style="display:inline-block;width:7cm;height:0.75cm"></span> |
-| l'**adresse** où mène le lien | <span style="display:inline-block;width:7cm;height:0.75cm"></span> |
-::::
-
-::: reponse 0
-Titre : « Le club échecs » (`<h1>`). Texte du lien : « Les résultats » (`<a>`). Adresse : `https://www.echecs-exemple.fr` (`href`).
+**c)** Et toi ? Que proposes-tu à la MDL pour avoir quand même une photo sur l'affiche ?
 :::
 
-:::: question 9
-Tu cliques sur « Les résultats ». Explique en **deux étapes** ce qui se passe entre ton navigateur et le serveur. Mots à utiliser : *requête*, *serveur*, *page*, *afficher*.
-
-::: zone 2
-:::
-::::
-
-::: reponse 0
-1\. Le navigateur (le client) envoie une **requête** au **serveur** `www.echecs-exemple.fr` pour demander la page. 2. Le serveur **envoie la page** et le navigateur l'**affiche**.
-:::
-
-:::: question 10
-Sur le site de la cantine, la page « Mon solde » n'est pas la même pour toi et pour ton voisin. **Qui** fabrique cette page, et **pourquoi** n'est-elle pas la même pour tout le monde ?
-
-::: zone 2
-:::
-::::
-
-::: reponse 0
-C'est le **serveur** qui la fabrique, **au moment de la demande**, avec les informations de la personne connectée : son solde à elle.
-:::
-
-:::: question 11
-Lucas a cherché un séjour au ski sur un site de voyages. Le soir, sur un site d'actualités, il voit **des publicités pour des stations de ski**. Explique comment c'est possible.
-
-::: zone 3
-:::
-::::
-
-::: reponse 0
-Sur le site de voyages, une régie publicitaire a déposé un **cookie** (tiers) dans son navigateur. Sur le site d'actualités, la même régie **relit ce cookie**, le reconnaît et lui montre une publicité ciblée.
-:::
-
-:::: question 12
-Le blog de Jade est en ligne, mais **aucune autre page** ne contient de lien vers lui. Pourquoi risque-t-il de ne jamais apparaître dans un moteur de recherche ?
-
-::: zone 2
-:::
-::::
-
-::: reponse 0
-Les **robots** du moteur parcourent le Web **de lien en lien**. Sans lien vers le blog, ils ne le trouvent pas : il n'entre pas dans l'**index**, où le moteur cherche les résultats.
-:::
-
-## La correction
-
-::: activite 13 min | Correction au vert | classe
-Stylo vert. Pour chaque question, on lit une réponse d'élève, puis la réponse attendue. Corrigez ou complétez votre réponse au vert.
+::: reponse 6
+a) **Faux** : une photo publiée sur Internet est protégée par le **droit d'auteur** ; c'est la **licence** qui dit ce qui est permis. b) Recadrer : **permis** (pas de ND). Ne pas citer l'auteur : **interdit** (BY : citer est toujours obligatoire). Soirée payante : c'est un usage **commercial**, **interdit** par NC (accepter la discussion : la MDL ne fait pas de bénéfice, mais l'entrée est payante ; dans le doute, on considère que c'est commercial). c) Chercher une photo **CC BY** (ou CC0, domaine public) en citant l'auteur, demander l'autorisation à l'auteur, ou prendre la photo soi-même.
 :::
 
 ::: dire
-**Questions 5 à 8 (4 min)** : réponses à main levée, rapides. Sur la question 6, insister : « On ne vous demande pas d'apprendre le tableau, il sera donné. On vous demande de le **lire** : quelle colonne regarder ? »
+**Discussion** : partir de la phrase de Nathan, faire voter la classe (vrai / faux) avant d'expliquer. Puis lire le tableau **ligne CC BY-NC**, colonne par colonne, avec la classe. Le point « soirée payante = commercial ? » fait souvent débat : le laisser vivre une minute, c'est exactement ce qu'on veut (lire la licence et argumenter). Mots à écrire dans la colonne 2 : **droit d'auteur**, **licence**, **BY = citer**, **NC = pas commercial**, **ND = pas de modification**. Rappeler : le tableau sera **donné** le 11, il faut savoir le lire.
+:::
 
-**Questions 9 à 12 (8 min)** : pour chacune, demander à un volontaire de **lire sa réponse**, puis demander à la classe : « Est-ce qu'il y a le mot du cours ? Est-ce qu'il y a un "parce que" ? » Écrire au tableau la réponse attendue (dans le corrigé), en entourant les mots clés.
+::: activite 9 min | Pas les mêmes résultats | binome
+Lisez la situation. À deux, répondez sur la fiche (3 à 4 min). Puis on en discute.
+:::
 
-**Dernière minute** : « Comptez vos questions justes **au bleu**. 10 ou plus sur 12 : vous êtes prêts. Moins : la fiche de révision, partie par partie. »
+::: tableau Situation 3 : pas les mêmes résultats | fiche
+Lina et Hugo cherchent tous les deux « **meilleur téléphone pas cher** ». Lina utilise un moteur, Hugo un autre. Ils n'ont **pas les mêmes résultats**. Chez Lina, le premier résultat porte la mention « **Sponsorisé** ». Hugo s'étonne aussi : le blog de son cousin, publié **hier**, n'apparaît nulle part.
+:::
+
+::: tableau Situation 3 : à vous
+1. Pourquoi n'ont-ils pas les mêmes résultats ?
+2. Le premier résultat de Lina est-il le meilleur ?
+3. Pourquoi le blog d'hier n'apparaît-il pas ?
+4. **Et toi ?** Comment choisis-tu le site sur lequel tu cliques ?
+:::
+
+::: question 7
+**a)** Pourquoi Lina et Hugo n'ont-ils pas les mêmes résultats ?
+
+**b)** Le premier résultat de Lina est-il forcément le meilleur ? Pourquoi ?
+
+**c)** Pourquoi le blog publié hier n'apparaît-il pas ?
+
+**d)** Et toi ? Comment choisis-tu le site sur lequel tu cliques ?
+:::
+
+::: reponse 6
+a) Chaque moteur a ses **robots**, son **index** et sa façon de **classer** les pages : les résultats sont différents. b) **Non** : « Sponsorisé » veut dire **publicité payée**. Le vendeur a payé pour être en haut, ce n'est pas un classement de qualité. c) Les **robots** ne sont **pas encore passés** sur le blog (ils parcourent le Web de lien en lien) : il n'est pas encore dans l'**index**, où le moteur cherche. d) Débat : regarder qui publie (nom de domaine), sauter les résultats sponsorisés, comparer plusieurs sources, la date.
+:::
+
+::: dire
+**Discussion** : faire expliquer l'**index** avec une image qu'ils connaissent : « l'index à la fin d'un livre ; le moteur ne lit pas tout le Web quand vous tapez, il cherche dans son index, préparé à l'avance par les robots ». C'est la question c) qui le fait comprendre. Mots à écrire dans la colonne 3 : **robots**, **index**, **classement**, **sponsorisé = publicité**.
+:::
+
+::: activite 8 min | Les baskets qui me suivent | binome
+Lisez la situation. À deux, répondez sur la fiche (3 min). Puis on en discute.
+:::
+
+::: tableau Situation 4 : les baskets qui me suivent | fiche
+Le soir, sur l'ordinateur familial, Tom regarde des baskets sur un site de sport. Il a **accepté tous les cookies** sans lire. Le lendemain, sur un site d'actualités, il voit **une publicité pour ces baskets**. Pour son prochain achat, Tom décide : « J'utiliserai la **navigation privée** : comme ça, plus personne ne saura ce que je regarde, même pas le lycée quand je suis sur le Wi-Fi. »
+:::
+
+::: tableau Situation 4 : à vous
+1. Comment la publicité a-t-elle « suivi » Tom ?
+2. Qu'aurait-il pu faire dans la bannière de cookies ?
+3. A-t-il raison sur la navigation privée ?
+4. **Et toi ?** Que fais-tu, toi, face à une bannière de cookies ?
+:::
+
+::: question 8
+**a)** Comment la publicité a-t-elle « suivi » Tom d'un site à l'autre ?
+
+**b)** Qu'aurait-il pu faire dans la bannière de cookies ?
+
+**c)** A-t-il raison sur la navigation privée ? Explique.
+
+**d)** Et toi ? Que fais-tu face à une bannière de cookies ?
+:::
+
+::: reponse 6
+a) Sur le site de sport, une **régie publicitaire** a déposé un **cookie tiers** dans le navigateur. Le site d'actualités affiche les publicités de la même régie : elle **relit son cookie**, reconnaît le navigateur de Tom et montre une **publicité ciblée**. b) **Refuser** les cookies (ou « Continuer sans accepter », ou personnaliser et refuser la publicité) ; on peut aussi bloquer les cookies tiers dans les paramètres du navigateur. c) **Non** : la navigation privée n'efface que ce qui est **sur son appareil** (historique, cookies à la fermeture). Le **lycée**, la **box** et les **sites** voient toujours ce qu'il visite. d) Débat.
+:::
+
+::: dire
+**Discussion** : la plupart des élèves acceptent tout. Ne pas faire la morale : demander « Qu'est-ce que vous échangez contre ce clic ? ». Pour a), faire le schéma au tableau : site de sport → régie → cookie dans le navigateur → site d'actualités → la régie relit. Pour c), insister : la navigation privée protège **des autres utilisateurs de l'ordinateur**, pas du réseau. Mots à écrire dans la colonne 4 : **cookie tiers**, **régie**, **refuser**, **navigation privée = sur mon appareil seulement**.
 :::
 
 ## Bilan
 
 ::: retenir 5 min
-- Le **Web** est un service d'**Internet** : des pages reliées par des [[liens]].
-- Le **navigateur** (le client) envoie une [[requête]] ; le **serveur** envoie la page, le navigateur l'**affiche**. Une page personnelle est [[fabriquée par le serveur]] au moment de la demande.
-- `https` : les échanges sont [[chiffrés]], ce qui ne veut pas dire que le site est honnête.
-- Une licence se **lit** : NC interdit l'usage [[commercial]], ND interdit la [[modification]].
-- Un cookie **tiers** permet à une régie de me [[suivre]] d'un site à l'autre.
-- Les robots d'un moteur parcourent le Web de lien en lien et rangent les mots dans un [[index]].
+- Le **nom de domaine** se lit entre `://` et le premier `/`, **jusqu'au bout**. `https` : les échanges sont [[chiffrés]], ce qui ne veut pas dire que le site est honnête.
+- Une image trouvée sur Internet est protégée par le [[droit d'auteur]] : la **licence** dit ce qui est permis (BY : citer, NC : pas commercial, ND : pas de modification).
+- Le **navigateur** envoie une [[requête]] ; le **serveur** envoie la page. Modifier une page avec F12, c'est seulement chez soi.
+- Un moteur cherche dans son [[index]], préparé à l'avance par des robots qui vont de lien en lien. « Sponsorisé » = **publicité**.
+- Un cookie **tiers** permet à une régie de me [[suivre]] d'un site à l'autre. La navigation privée n'efface que ce qui est **sur mon appareil**.
 :::
 
 ::: dire
-Lire et commenter la trace écrite (2 min). Puis **distribuer la fiche de révision** : « Tout ce qui sera demandé le 11 est sur cette fiche. Relisez-la deux fois d'ici là : une fois ce week-end, une fois la veille. » Ramasser les fiches d'activités **à la porte** (elles ne sont pas notées, mais elles montrent qui a besoin d'aide) ou les laisser aux élèves pour réviser, au choix.
+Faire relire le tableau aux quatre colonnes : « Tous ces mots, ce sont les mots de l'interrogation. » Puis **distribuer la fiche de révision** : « Tout ce qui sera demandé le 11 est sur cette fiche. Relisez-la deux fois d'ici là : une fois ce week-end, une fois la veille. » Les élèves gardent leur fiche d'activités pour réviser.
 :::

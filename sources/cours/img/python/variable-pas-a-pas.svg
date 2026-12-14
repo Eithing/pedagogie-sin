@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" font-family="Calibri, Arial, sans-serif" font-size="15">
+  <rect width="760" height="290" fill="#ffffff"/>
+  <text x="380" y="26" text-anchor="middle" font-size="17" font-weight="bold">Une variable est une boîte : chaque ligne peut changer ce qu'il y a dedans</text>
+
+  <!-- Programme -->
+  <rect x="20" y="50" width="250" height="150" rx="6" fill="#f6f8fa" stroke="#bbb"/>
+  <text x="34" y="72" font-size="13" fill="#666">Le programme, lu de haut en bas</text>
+  <g font-family="Consolas, monospace" font-size="15">
+    <text x="34" y="102"><tspan fill="#999">1 </tspan>abonnes = 120</text>
+    <text x="34" y="132"><tspan fill="#999">2 </tspan>abonnes = abonnes + 30</text>
+    <text x="34" y="162"><tspan fill="#999">3 </tspan>abonnes = abonnes * 2</text>
+    <text x="34" y="192"><tspan fill="#999">4 </tspan>print(abonnes)</text>
+  </g>
+
+  <!-- Boites successives -->
+  <g>
+    <text x="365" y="72" text-anchor="middle" font-size="13" fill="#666">après la ligne 1</text>
+    <rect x="310" y="92" width="110" height="56" rx="6" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+    <rect x="322" y="80" width="86" height="24" rx="4" fill="#7c3aed"/>
+    <text x="365" y="97" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">abonnes</text>
+    <text x="365" y="136" text-anchor="middle" font-size="24" font-weight="bold">120</text>
+  </g>
+  <g>
+    <text x="510" y="72" text-anchor="middle" font-size="13" fill="#666">après la ligne 2</text>
+    <rect x="455" y="92" width="110" height="56" rx="6" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+    <rect x="467" y="80" width="86" height="24" rx="4" fill="#7c3aed"/>
+    <text x="510" y="97" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">abonnes</text>
+    <text x="510" y="136" text-anchor="middle" font-size="24" font-weight="bold">150</text>
+  </g>
+  <g>
+    <text x="655" y="72" text-anchor="middle" font-size="13" fill="#666">après la ligne 3</text>
+    <rect x="600" y="92" width="110" height="56" rx="6" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+    <rect x="612" y="80" width="86" height="24" rx="4" fill="#7c3aed"/>
+    <text x="655" y="97" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">abonnes</text>
+    <text x="655" y="136" text-anchor="middle" font-size="24" font-weight="bold">300</text>
+  </g>
+  <g stroke="#7c3aed" stroke-width="2" fill="none">
+    <path d="M422 120 L452 120"/><path d="M446 114 L452 120 L446 126"/>
+    <path d="M567 120 L597 120"/><path d="M591 114 L597 120 L591 126"/>
+  </g>
+  <text x="437" y="175" text-anchor="middle" font-size="13">on prend 120,</text>
+  <text x="437" y="191" text-anchor="middle" font-size="13">on ajoute 30</text>
+  <text x="582" y="175" text-anchor="middle" font-size="13">on prend 150,</text>
+  <text x="582" y="191" text-anchor="middle" font-size="13">on multiplie par 2</text>
+
+  <!-- Lecture du signe = -->
+  <rect x="20" y="222" width="720" height="52" rx="6" fill="#fff7ed" stroke="#f59e0b"/>
+  <text x="380" y="244" text-anchor="middle" font-size="15"><tspan font-weight="bold">Le signe = se lit « reçoit »</tspan> : on calcule d'abord ce qui est à droite,</text>
+  <text x="380" y="264" text-anchor="middle" font-size="15">puis on range le résultat dans la boîte de gauche. L'ancienne valeur est effacée.</text>
+</svg>

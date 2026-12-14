@@ -4,7 +4,7 @@ niveau: Term STI2D SIN
 sequence: C1
 court: Configurer le parking
 pronote:
-  pour: "TSTI2D2 + TSTI2D3, heure commune (vendredi 4 décembre)"
+  pour: "TSTI2D2 + TSTI2D3, heure commune (non faite : remplacée le 4 décembre par la reprise des conditions, à replacer si besoin)"
   titre: "C1 Mettre en réseau des objets — Séance notée : configurer le réseau du parking (adresses, masque, passerelle, dépannage)"
   description: "C1, fin de séquence, heure commune D2 + D3, sur table, sans PC : attribuer une adresse IP à de nouvelles machines, remplir leur fiche de configuration (masque, passerelle), dépanner trois pings. Défis bonus pour ceux qui finissent tôt. Fiche notée /20."
 type: cours
@@ -13,6 +13,22 @@ bareme: 20
 illustration: img/reseau/rues-parking.svg
 accroche: "Trois nouvelles machines arrivent au parking. Le technicien est absent : c'est vous qui les branchez. Une adresse, un masque, une passerelle, et ça doit marcher du premier coup."
 competences: [2.4.4b, 3.4.3c, 5.3.4a, CO3.2]
+grille:
+  - competence: "Choisir une adresse IP valide dans un réseau"
+    bo: 3.4.3c
+    questions: [1, 7]
+    acquis: "donne une adresse libre dans la bonne rue aux trois machines et justifie les deux refus"
+    maitrise: "tout juste, y compris le numéro 0 réservé (quiz) ; justifications précises (« déjà prise », « mauvaise rue »)"
+  - competence: "Configurer le masque et la passerelle d'une machine"
+    bo: 3.4.3c
+    questions: [2, 4, 5]
+    acquis: "masque juste et passerelle dans la rue de la machine pour au moins deux machines sur trois"
+    maitrise: "les trois configurations complètes justes, et les deux questions du quiz"
+  - competence: "Diagnostiquer une panne de configuration réseau"
+    bo: 3.4.3c
+    questions: [3, 6]
+    acquis: "prévoit juste le résultat des trois pings et trouve au moins une des deux erreurs avec sa correction"
+    maitrise: "les deux erreurs trouvées et corrigées, et le ticket C expliqué par la même rue"
 objectifs:
   - Choisir une adresse IP libre dans le bon réseau
   - Remplir la configuration complète d'une machine (adresse, masque, passerelle)
@@ -27,7 +43,7 @@ preparation:
 ---
 
 ::: prof
-**Pourquoi cette séance.** C'est la note qui ferme C1 (prévue comme « TP noté de configuration » le 4 décembre). Elle reste **sur table, sans PC**, avec le cadre qui a tenu le 27 : chacun seul, en silence, une mission à la fois, réponses au bleu, correction au vert (seul le bleu rapporte des points).
+**Pourquoi cette séance.** C'est la note qui ferme C1 (prévue comme « TP noté de configuration » le 4 décembre). Elle reste **sur table, sans PC**, avec le cadre qui a tenu le 27 : chacun seul, en silence, une mission à la fois, réponses au bleu, correction au vert (seul le bleu compte).
 
 **La différenciation, sans décourager les autres.** Le 27, certains ont fini très vite et se sont mis à déranger. Cette fois, chaque mission se termine par un **défi ★**, et une **mission expert** suit la mission 3. Les règles, à annoncer telles quelles :
 
@@ -37,18 +53,20 @@ preparation:
 
 Ceux qui peinent ne voient pas les autres « avancer » : tout le monde fait la même mission en même temps, seuls les rapides ont un travail en plus. Ce qui compte pour eux, c'est d'avoir **de quoi faire** jusqu'à la correction.
 
+**Évaluation par compétences** : on note **un niveau par compétence** (0 non acquis, 1 en cours, 2 acquis, 3 maîtrisé), à partir de la mission et des questions du quiz qui s'y rattachent. Le tableur `GRILLE_COURS_TermSIN_Reseau_Config.xlsx` (dossier prof) calcule la note sur 20 et donne le tableau des compétences par élève, D2 et D3 mêlés. Les **défis ★** ne changent pas les niveaux : on ajoute le bonus à la main sur la note du tableur (+0,5 par défi réussi, +2 au plus, plafond 20).
+
 **Note** : c'est une note de C1 à part entière (elle ne remplace pas celle du 27).
 :::
 
 ::: prof Barème
-| Mission | Questions | Ce qui est évalué | Points |
-| :--- | :--- | :--- | :---: |
-| 1. Une adresse pour chaque machine | Q1 | Adresse libre dans la bonne rue ; adresses refusées | 5 |
-| 2. La fiche de configuration | Q2 | Masque et passerelle de trois machines | 6 |
-| 3. Les tickets de panne | Q3 | Erreur trouvée et corrigée, ping prévu | 5 |
-| Quiz de sortie | Q4 à Q7 | Rue, masque, passerelle, switch | 4 |
-| **Total** | | | **20** |
-| Défis ★ (bonus) | défis 1 à 3 et mission expert | +0,5 chacun, note plafonnée à 20 | +2 |
+<!-- grille -->
+
+| Mission | Questions | Compétence |
+| :--- | :--- | :--- |
+| 1. Une adresse pour chaque machine | Q1, quiz Q7 | Choisir une adresse IP valide |
+| 2. La fiche de configuration | Q2, quiz Q4 et Q5 | Configurer masque et passerelle |
+| 3. Les tickets de panne | Q3, quiz Q6 | Diagnostiquer une panne |
+| Défis ★ (bonus) | défis 1 à 3 et mission expert | +0,5 chacun, ajoutés à la note, plafond 20 |
 :::
 
 ::: prof Corrigé des défis
@@ -130,7 +148,7 @@ Combien de machines, routeur **non compris**, peut-on brancher au maximum dans l
 ::::
 
 ::: reponse 0
-a) Toute adresse libre de la bonne rue : par exemple `192.168.20.60` (borne), `192.168.20.51` (caméra 2), `10.0.0.26` (poste 2). 1 pt par ligne ; 0 si le numéro est déjà pris, vaut 0, 1 ou 255, ou si la rue est fausse. b) Refusée : `.50` est déjà la caméra 1 (1 pt). Refusée : le poste est à l'accueil, il lui faut une adresse `10.0.0.x` (1 pt).
+a) Toute adresse libre de la bonne rue : par exemple `192.168.20.60` (borne), `192.168.20.51` (caméra 2), `10.0.0.26` (poste 2). Une adresse est fausse si le numéro est déjà pris, vaut 0, 1 ou 255, ou si la rue est fausse. b) Refusée : `.50` est déjà la caméra 1. Refusée : le poste est à l'accueil, il lui faut une adresse `10.0.0.x`. **En cours** : une ou deux adresses justes, ou les refus sans justification. **Acquis** : les trois adresses justes et les deux refus justifiés. **Maîtrisé** : en plus, Q7 juste.
 :::
 
 ::: dire
@@ -161,7 +179,7 @@ Masque `255.255.0.0` pour la borne `192.168.20.60` : quelle serait sa « rue » 
 ::::
 
 ::: reponse 0
-Masque `255.255.255.0` pour les trois (1 pt chacun). Passerelle `192.168.20.1` pour la borne et la caméra 2, `10.0.0.1` pour le poste de l'accueil 2 (1 pt chacune). Accepter `/24` pour le masque.
+Masque `255.255.255.0` pour les trois . Passerelle `192.168.20.1` pour la borne et la caméra 2, `10.0.0.1` pour le poste de l'accueil 2. Accepter `/24` pour le masque. Erreur typique : la passerelle `10.0.0.1` pour la borne (« le routeur de là où je veux aller »). **En cours** : masques justes, passerelles fausses ou absentes. **Acquis** : deux configurations complètes justes sur trois. **Maîtrisé** : les trois, plus Q4 et Q5.
 :::
 
 ## Mission 3 : les tickets de panne
@@ -215,7 +233,7 @@ Les bornes de recharge auront leur propre rue, `172.16.5.0` (masque /24), relié
 ::::
 
 ::: reponse 0
-**A** : non (0,5 pt) ; la passerelle de la borne est dans la rue de l'accueil ; il faut `192.168.20.1` (1,5 pt). **B** : non (0,5 pt) ; l'adresse du poste 2 n'est pas dans la rue de l'accueil (`10.0.1.x`) ; il faut `10.0.0.26` par exemple (1,5 pt). **C** : oui, même rue, envoi direct ; aucune erreur (1 pt).
+**A** : non ; la passerelle de la borne est dans la rue de l'accueil ; il faut `192.168.20.1`. **B** : non ; l'adresse du poste 2 n'est pas dans la rue de l'accueil (`10.0.1.x`) ; il faut `10.0.0.26` par exemple. **C** : oui, même rue, envoi direct ; aucune erreur. **En cours** : les pings prévus sans erreur trouvée. **Acquis** : les trois pings justes et une erreur trouvée et corrigée. **Maîtrisé** : les deux erreurs corrigées, C justifié par la même rue, et Q6 juste.
 :::
 
 ## Bilan

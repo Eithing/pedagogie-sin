@@ -19,6 +19,8 @@ Les sorties sont rangées **par classe puis par séquence** dans `output/<classe
 
 Champ **`fiche_docx: true`** du front matter (cours, TP, TD, autonomie) : la fiche élève est aussi produite en Word éditable, `eleve/ELEVE_<nom>.docx` (même contenu que le PDF, schémas en images, sans points), pour la retoucher sous Word ou LibreOffice.
 
+Champ **`grille:`** du front matter (évaluation par compétences) : chaque compétence liste ses questions et ce qu'on observe au niveau « acquis ». La ligne `<!-- grille -->` de la section Barème est remplacée par le tableau des niveaux, et la chaîne produit `prof/GRILLE_<nom>.xlsx` : une ligne par élève, un niveau de 0 à 3 par compétence, la note calculée, et la part de la classe qui a acquis chaque compétence.
+
 Champ **`rangement:`** du front matter (ex. `rangement: Eval/2nde`) : toutes les sorties du document sont rangées à plat dans ce dossier de `output/`. C'est le cas des évaluations et de leurs fiches de révision (`output/Eval/2nde/`, `output/Eval/Terminale/`). Ne jamais copier un fichier à la main dans `output/` : la génération complète efface ce qu'aucune source ne produit.
 
 `output/.manifest.json` mémorise ce que chaque source produit : une génération complète supprime d'elle-même les fichiers devenus inutiles (source renommée ou supprimée, ancien rangement).
@@ -63,6 +65,7 @@ Le PDF est produit par Chrome en mode headless (Edge refuse ce mode sur ce poste
 - Après avoir créé ou modifié une source : lancer `npm run build -- <fichier>` et **corriger toutes les erreurs** de validation avant de rendre la main, ainsi que les diapos signalées « trop longues ». Les avertissements doivent être justifiés.
 - Nommage des sources : `<TYPE>_<Niveau>_<Sujet>.md`, ex. `TP_TermSIN_I2C_ESP32_Temperature.md`, `COURS_SNT_TCP_IP.md`.
 - Respecter la charte : front matter complet (dont `sequence:`, `court:` et `pronote:`), pas de titre `#` dans le corps, `::: question N [x pt]` suivi de `::: reponse L`, somme des points = barème (TP/TD).
+- **Évaluer par compétences** (demande de l'enseignant, 3 décembre 2026) : toute nouvelle activité notée part des compétences. Chaque question notée évalue **une** compétence, dans une situation nouvelle (pas de « recopie ce qui s'affiche ») ; pas de question notée qui n'évalue rien. Champ `grille:` obligatoire dans ce cas, avec la ligne `<!-- grille -->` dans la section Barème ; dans les corrigés, décrire les niveaux (en cours, acquis, maîtrisé) plutôt qu'un détail de points. Les intitulés de compétences sont des phrases courtes ; seul `bo:` porte un code officiel.
 - **Cours = séance rythmée, jamais descendante** : alternance exposés courts / activités / trace écrite, vérifiée par la chaîne (≥ 40 % d'activités, ≤ 10 min sans activité). Rédiger des blocs `::: dire` concrets pour la fiche de déroulé.
 - **Personnaliser** : mise en situation incarnée (lieu, acteurs, chiffres, incident), illustration SVG de contexte, schémas SVG pour les notions clés, `accroche` et `illustration` dans le front matter. Jamais de schéma ASCII.
 - **Ne jamais inventer de codes de compétences officiels** : citer uniquement les identifiants de `referentiels/bo/*.yaml` (ex. `CO5.8-SIN2`, `2.4.2c`, `INT.1`). Si un programme manque, le construire depuis le texte officiel du BO, mot pour mot.

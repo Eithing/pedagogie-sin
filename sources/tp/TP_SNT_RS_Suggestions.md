@@ -4,10 +4,10 @@ niveau: SNT (2nde)
 sequence: S3
 court: Suggestions d'amis
 pronote:
-  - pour: "2nde, TP du 1er demi-groupe (vendredi 4 décembre, 8 h)"
+  - pour: "2nde, TP du 1er demi-groupe (date à fixer, après la série « Python pas à pas »)"
     titre: "Les réseaux sociaux — TP : « Vous connaissez peut-être… », le graphe d'un réseau d'amis (Python)"
     description: "S3 Les réseaux sociaux, TP en demi-groupe : lire le graphe d'un réseau d'amis (nombre d'amis, distance, amis d'amis), puis le programme Python qui fait les suggestions d'amis, et le modifier sur Basthon. Noté /20."
-  - pour: "2nde, TP du 2e demi-groupe (vendredi 11 décembre, 8 h)"
+  - pour: "2nde, TP du 2e demi-groupe (date à fixer, après la série « Python pas à pas »)"
     titre: "Les réseaux sociaux — TP : « Vous connaissez peut-être… », le graphe d'un réseau d'amis (Python)"
     description: "S3 Les réseaux sociaux, TP en demi-groupe : lire le graphe d'un réseau d'amis (nombre d'amis, distance, amis d'amis), puis le programme Python qui fait les suggestions d'amis, et le modifier sur Basthon. Noté /20."
 type: tp
@@ -21,7 +21,7 @@ fichiers: [fichiers/reseau_amis/reseau_amis_classe.py]
 ---
 
 ::: prof
-**Mise en œuvre** : premier TP du thème « Réseaux sociaux », en demi-groupe, **noté /20**. Le 1er groupe le vendredi 4 décembre à 8 h (juste avant la séance de révision du Web de 9 h ; l'interrogation Web est le 11 décembre), le 2e groupe le vendredi 11 décembre. Même sujet pour les deux groupes ; il ne demande **aucun cours préalable**.
+**Mise en œuvre** : deuxième TP du thème « Réseaux sociaux », en demi-groupe, **noté /20**. Date à fixer. Même sujet pour les deux groupes. Il vient **à la fin** de la série « Python pas à pas » (une notion par séance : variables, listes, conditions, boucles), à la demande de l'enseignant le 3 décembre ; le dictionnaire `amis[nom]` doit avoir été vu avant (dans la séance des boucles, ou au début de celle-ci). Aucun cours sur les graphes n'est nécessaire.
 
 **Déroulé** : partie A sur la fiche, **écrans éteints** (20 min) ; partie B sur Basthon (30 min) ; bilan (5 min). Les cases « validé par le professeur » se donnent sur l'écran de l'élève.
 

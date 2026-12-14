@@ -8,7 +8,7 @@
 
 Les points de chaque question doivent correspondre aux `[x pt]` des balises `::: question` (vérifié par `npm run validate`).
 
-**Grille critériée par compétence :**
+**Grille critériée par compétence :** de préférence, la générer avec le champ `grille:` du front matter et la ligne `<!-- grille -->` (voir la charte) : la chaîne produit aussi le tableur `GRILLE_<nom>.xlsx` des compétences par élève. Sinon, à la main :
 
 | Compétence | Critères observables | Non acquis (0) | En cours (⅓) | Acquis (⅔) | Maîtrisé (max) | Pts |
 | :--- | :--- | :--- | :--- | :--- | :--- | :---: |
