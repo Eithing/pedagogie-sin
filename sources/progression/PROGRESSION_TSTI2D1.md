@@ -30,12 +30,16 @@ sequences:
     debut: 2026-11-06
     fin: 2026-12-04
     ressources: [COURS_TermSIN_Lampadaire_Etats, AUTO_TermSIN_Lampadaire_Etats, AUTO_TermSIN_Lampadaire_Programme, COURS_TermSIN_Lampadaire_Programme, COURS_TermSIN_Lampadaire_PasAPas, COURS_TermSIN_Lampadaire_Panne, COURS_TermSIN_Lampadaire_Minuterie]
-  - { ref: T3, semaines: 6 }
+  - { ref: TW, semaines: 4, note: "D1 : le web commence **en avance, dès le vendredi 18 décembre** (premier cours), car la tutrice fait le TP site web le jeudi dès la rentrée. Mon heure du vendredi reste un cours / TD sur table (HTML, CSS, client / serveur)." }
+  - { ref: TR, semaines: 2 }
+  - { ref: TB, semaines: 2, note: "**À définir** : D1 n'a pas de TP de bac avec moi ; que faire dans mon heure pendant ces deux semaines (proposition : étude d'un sujet de bac sur table) ?" }
   - { ref: T4, semaines: 5 }
   - { ref: T5, semaines: fin }
 hors_perimetre:
-  - items: [2.4.4b, 2.4.4c, 3.4.3c, 3.4.3d, 5.3.4a, 5.3.4c, 5.3.3b, 5.3.3c, 5.3.2b, 2.4.3d, 6.1b]
-    raison: "Réseaux, client/serveur et objets connectés : traités en heure commune pour D2 et D3 ; pour D1, à confirmer avec l'équipe (collègue ou séquence ajoutée au 2e semestre)."
+  - items: [3.4.3b, 5.3.4b, 5.3.2a]
+    raison: "Liaisons série, bus de communication, afficheurs et constituants de dialogue : traités par la tutrice avec D1, en TP (décision du 14 décembre)."
+  - items: [5.3.4c, 5.3.3b, 5.3.3c, 5.3.2b, 2.4.3d, 6.1b]
+    raison: "Objets connectés, sans fil, compression, virtualisation : traités en heure commune pour D2 et D3 ; pour D1, à définir (avec la tutrice, ou une séquence au 2e semestre)."
   - items: [6.1a, 6.2a, 6.2b, 6.3a, 6.3b]
     raison: "Mis en œuvre dans le projet de 72 h, encadré par l'équipe (organisation à confirmer)."
 annulations:
@@ -73,10 +77,15 @@ journal:
     texte: "Le bac blanc de janvier porte sur la logique combinatoire (information d’un collègue). T2 se termine le 4 décembre avec la minuterie. Vendredis 11 et 18 décembre : séquence TL, logique combinatoire, comme les D2 et les D3 (séances à préparer ; la séance « le château d’eau qui décide seul » des D2 + D3 peut servir le 11). T3 est décalée à janvier."
   - date: 2026-12-14
     texte: "Vendredi 11 décembre : professeur malade, séance non assurée. Finalement, la logique combinatoire du bac blanc est traitée par un collègue avec les trois Terminales : elle sort de mes créneaux (séquences TL et CL retirées). T3 commence le vendredi 18 décembre."
+  - date: 2026-12-14
+    texte: "Rendez-vous avec la tutrice : elle traite les liaisons série et les bus avec les D1 en TP, donc T3 n'est pas faite dans mon heure. Nouveau plan, commun aux trois Terminales : le web (HTML, CSS, client / serveur) dès le vendredi 18 décembre, en cours sur table dans mon heure, pendant que la tutrice fait le TP site web à la rentrée, pour la journée portes ouvertes ; puis le réseau (OSI, IPv4, IPv6) sur 2 semaines ; puis 2 semaines pendant lesquelles les D2 font des TP de bac (contenu de mon heure à définir)."
+  - date: 2026-12-14
+    texte: "Précision : le premier cours web a lieu dès le vendredi 18 décembre (en avance sur D3 et le TP des D2), parce que la tutrice commence le TP site web des D1 le jeudi de la rentrée."
 ---
 
 ## Organisation
 
+- **Depuis le 14 décembre** : même calendrier que D2, D3 et l'heure commune (web, réseau, TP de bac), avec la tutrice qui fait les TP des D1 en parallèle (site web à la rentrée).
 - **Mêmes séquences pour les trois Terminales**, dans le même ordre et sur les mêmes semaines. La profondeur varie avec le volume horaire : D1 et D3 suivent l'essentiel (cours, TD, simulations courtes), D2 ajoute des TP longs et des mini-projets.
 - **D1 n'a qu'une heure par semaine avec moi** : chaque séance est un temps court et rythmé (rappel, activité, trace écrite). Les TP longs sont remplacés par des simulations guidées.
 - **Partage du programme SIN avec l'équipe : proposition à confirmer.** Je prends la chaîne d'information (acquisition, traitement, communication, régulation) ; réseaux et objets connectés sont traités en heure commune D2 + D3.

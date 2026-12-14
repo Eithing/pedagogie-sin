@@ -1,0 +1,6 @@
+﻿=== TSTI2D3 (mardi 15 décembre) ===
+Titre de la séance :
+T2 Traiter l'information par programme — TP guidé : les néons de la voiture (Wokwi, if / elif, bouton, buzzer)
+
+Description :
+T2, dernière séance avant les vacances, TP guidé en binôme sur Wokwi : des néons de voiture à quatre effets (clignotement, défilement, stroboscope au hasard, sirène) qu'un bouton fait défiler. Initiation facultative à la POO (Python et Lua) pour les volontaires. Non noté.

@@ -34,17 +34,24 @@ sequences:
     ressources: [EVAL_TermSIN_CAN, AUTO_TermSIN_TMP36_Tinkercad, AUTO_TermSIN_Cuve_Lissage, AUTO_TermSIN_CAN_CNA_Guide]
   - ref: T2
     semaines: 7
-    etat: fait
+    etat: en-cours
     debut: 2026-11-06
-    fin: 2026-12-04
+    fin: 2026-12-18
     ressources: [TP_TermSIN_Lampadaire_Wokwi, AUTO_TermSIN_Lampadaire_Wokwi, AUTO_TermSIN_Lampadaire_Pieton, COURS_TermSIN_Python_Jeu, COURS_TermSIN_Conditions_Parking, TP_TermSIN_Python_Reflexes, TP_TermSIN_Python_Memoire]
-  - ref: T3
-    semaines: 6
-    debut: 2026-12-18
-    ressources: [TP_TermSIN_I2C_Wokwi, COURS_TermSIN_I2C_PasAPas]
+  - { ref: TW, semaines: 3, note: "D2 : TP site web en groupes le vendredi après-midi, **à partir de janvier** (3 séances), à présenter à la journée portes ouvertes. **À définir** : en janvier, le TP prend-il tout l'après-midi, ou 1 h, les 2 autres heures restant au projet ?" }
+  - { ref: TR, semaines: 2, note: "D2 : TP réseau sur simulateur (Filius, Cisco Packet Tracer), avec rappels de cours (modèle OSI, IPv4, IPv6)." }
+  - { ref: TB, semaines: 2, note: "D2 : deux TP de la banque des épreuves (ecebac.fr), juste avant les vacances d'hiver. **À choisir** : quels sujets." }
+  - { ref: GO, semaines: 1 }
   - { ref: T4, semaines: 5 }
   - { ref: T5, semaines: fin }
   - { ref: P, piste: projet, semaines: fin }
+hors_perimetre:
+  - items: [3.4.3b, 5.3.4b]
+    raison: "Liaisons série et bus : vus en partie en novembre (TP « chambre froide », I2C pas à pas) ; la séquence T3 est abandonnée le 14 décembre (la tutrice les traite avec D1). **À définir** : faut-il les compléter ?"
+  - items: [5.3.2a]
+    raison: "Constituants sonores, visuels, tactiles : manipulés en T2 (LED, buzzer, boutons, lampe du lampadaire), sans cours dédié depuis l'abandon de T3. **À définir** : suffisant ?"
+  - items: [6.1b]
+    raison: "Virtualisation : prévue en C2 (serveur dans une machine virtuelle), remplacée le 14 décembre par le web en classe commune. **À définir** : la placer dans le web ou le réseau ?"
 annulations:
   - { date: 2026-12-11, raison: "professeur malade" }
 journal:
@@ -82,10 +89,15 @@ journal:
     texte: "Le bac blanc de janvier porte sur la logique combinatoire (information d’un collègue). Heure commune des 11 et 18 décembre : séquence CL, logique combinatoire, avec les D3 (3 entrées et plusieurs sorties, NON-ET / NON-OU le 11 ; entraînement noté au format du bac blanc le 18). C1 est close le 4 décembre, C2 décalée à janvier. Bloc de 3 h des 11 et 18 décembre : à décider."
   - date: 2026-12-14
     texte: "Vendredi 11 décembre : professeur malade, ni heure commune ni bloc de 3 h. Finalement, la logique combinatoire du bac blanc est traitée par un collègue avec les trois Terminales : elle sort de mes créneaux (séquences TL et CL retirées). Heure commune : C2 commence le vendredi 18 décembre. Bloc de 3 h : en réalité, la classe est restée sur T2 (programmer un microcontrôleur) jusqu'au 4 décembre (jeu des réflexes et Écho en Python) ; T2 est donc close le 4 décembre et T3 commence vraiment la semaine du 14 décembre (vendredi 18)."
+  - date: 2026-12-14
+    texte: "Rendez-vous avec la tutrice : la séquence T3 (liaisons série, bus) est abandonnée, la tutrice la fait avec les D1. Nouveau plan, commun aux trois Terminales : TP site web en groupes (4 semaines, lancement le 18 décembre puis 3 séances à la rentrée), pages présentées à la journée portes ouvertes ; TP réseau sur simulateur (2 séances) ; deux TP de bac (banque ecebac) avant les vacances d'hiver ; une séance de préparation au grand oral (date à fixer). L'heure commune suit le même fil en cours sur table."
+  - date: 2026-12-14
+    texte: "Précision : le web ne commence qu'en janvier pour le TP du vendredi après-midi. Le vendredi 18 décembre, les D2 finissent ce qu'ils ont commencé le 4 décembre (jeu des réflexes, Écho) : T2 se prolonge jusqu'au 18. À l'heure commune du 18, en revanche, premier cours web, le même que pour les D1, pour ne pas créer de décalage."
 ---
 
 ## Organisation
 
+- **Depuis le 14 décembre** : le vendredi après-midi suit le même calendrier que le cours des D1, des D3 et de l'heure commune (web, puis réseau, puis TP de bac) : les D2 en font la version TP.
 - **Mêmes séquences T que D1 et D3, sur les mêmes semaines**, mais approfondies.
   - **De septembre à décembre**, le bloc de 3 h du vendredi après-midi permet des TP longs et des mini-projets sur chaque séquence.
   - **De janvier à fin mai**, ce bloc devient 1 h de séquence + 2 h de projet (environ 32 h de projet sur mes créneaux, sur les 72 h prévues par le programme).

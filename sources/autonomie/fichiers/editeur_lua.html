@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Éditeur Lua — plusieurs fichiers</title>
+<style>
+  :root {
+    --fond: #f1f5f9; --carte: #ffffff; --texte: #1e293b; --doux: #64748b;
+    --bord: #cbd5e1; --accent: #2563eb; --accent-fonce: #1d4ed8; --code: #0f172a; --code-texte: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; background: var(--fond); color: var(--texte); display: flex; flex-direction: column; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 8px 16px; background: var(--carte); border-bottom: 1px solid var(--bord); }
+  header h1 { font-size: 16px; margin: 0 8px 0 0; color: var(--accent-fonce); }
+  .espace { flex: 1; }
+  button, label.bouton { font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--bord); background: var(--carte); cursor: pointer; }
+  button.principal { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  button:hover, label.bouton:hover { filter: brightness(0.95); }
+  main { flex: 1; display: grid; grid-template-columns: 3fr 2fr; gap: 12px; padding: 12px 16px; min-height: 0; }
+  .panneau { display: flex; flex-direction: column; min-height: 0; background: var(--carte); border: 1px solid var(--bord); border-radius: 8px; overflow: hidden; }
+  .onglets { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--bord); align-items: stretch; }
+  .onglet { display: flex; align-items: center; }
+  .onglet button { border: 0; border-radius: 0; background: transparent; padding: 8px 12px; color: var(--doux); }
+  .onglet.actif button.nom { color: var(--accent-fonce); font-weight: 700; box-shadow: inset 0 -3px 0 var(--accent); }
+  .onglet button.fermer { padding: 8px 8px 8px 0; color: #94a3b8; }
+  .onglets button.ajout { border: 0; border-radius: 0; background: transparent; padding: 8px 12px; color: var(--accent-fonce); font-weight: 600; }
+  .titre-panneau { display: flex; justify-content: space-between; padding: 8px 14px; font-weight: 700; color: var(--doux); border-bottom: 1px solid var(--bord); font-size: 14px; }
+  textarea { flex: 1; width: 100%; border: 0; resize: none; padding: 12px; font: 14px/1.5 Consolas, "Courier New", monospace; background: var(--code); color: var(--code-texte); tab-size: 2; outline: none; white-space: pre; }
+  pre#console { flex: 1; margin: 0; padding: 12px; overflow: auto; font: 14px/1.5 Consolas, "Courier New", monospace; background: #020617; color: #e2e8f0; white-space: pre-wrap; }
+  pre#console .erreur { color: #fca5a5; }
+  pre#console .info { color: #94a3b8; }
+  #etat { font-size: 12px; color: var(--doux); }
+  input[type=file] { display: none; }
+  @media (max-width: 760px) { main { grid-template-columns: 1fr; grid-template-rows: 3fr 2fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Éditeur Lua</h1>
+  <button class="principal" id="lancer" title="Ctrl + Entrée">▶ Lancer ce fichier</button>
+  <label class="bouton">Ouvrir des fichiers .lua<input type="file" id="ouvrir" accept=".lua,.txt" multiple></label>
+  <button id="enregistrer">Enregistrer ce fichier</button>
+  <span class="espace"></span>
+  <span id="etat">Chargement de Lua…</span>
+</header>
+<main>
+  <section class="panneau">
+    <div class="onglets" id="onglets"></div>
+    <textarea id="code" spellcheck="false"></textarea>
+  </section>
+  <section class="panneau">
+    <div class="titre-panneau"><span>Console</span><button id="effacer" style="padding:2px 8px;font-size:12px">Effacer</button></div>
+    <pre id="console"></pre>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/fengari-web@0.1.4/dist/fengari-web.js"></script>
+<script>
+// Editeur Lua a plusieurs fichiers : chaque onglet est un fichier .lua.
+// "Lancer" execute l'onglet affiche ; les autres onglets sont disponibles avec require("nom").
+// Lua est execute dans le navigateur par Fengari (Lua 5.3). Les fichiers sont gardes dans le navigateur (localStorage).
+const CLE = 'editeur_lua_fichiers';
+const DEPART = { 'main.lua': '-- main.lua : ton programme principal\n\nprint("Bonjour !")\n' };
+let fichiers = null;
+try { fichiers = JSON.parse(localStorage.getItem(CLE) || 'null'); } catch (e) { /* stockage indisponible */ }
+if (!fichiers) fichiers = { ...DEPART };
+let actif = Object.keys(fichiers)[0];
+const $ = (id) => document.getElementById(id);
+const zone = $('code'), sortie = $('console');
+
+function sauver() { try { localStorage.setItem(CLE, JSON.stringify(fichiers)); } catch (e) { /* stockage indisponible */ } }
+function ecrire(texte, classe) {
+  const s = document.createElement('span');
+  if (classe) s.className = classe;
+  s.textContent = texte + '\n';
+  sortie.appendChild(s);
+  sortie.scrollTop = sortie.scrollHeight;
+}
+function dessinerOnglets() {
+  const barre = $('onglets');
+  barre.innerHTML = '';
+  for (const nom of Object.keys(fichiers)) {
+    const o = document.createElement('div');
+    o.className = 'onglet' + (nom === actif ? ' actif' : '');
+    const b = document.createElement('button');
+    b.className = 'nom'; b.textContent = nom;
+    b.onclick = () => { actif = nom; afficher(); };
+    o.appendChild(b);
+    const x = document.createElement('button');
+    x.className = 'fermer'; x.textContent = '×'; x.title = 'Supprimer ce fichier';
+    x.onclick = () => {
+      if (!confirm('Supprimer le fichier ' + nom + ' ?')) return;
+      delete fichiers[nom];
+      if (!Object.keys(fichiers).length) fichiers = { ...DEPART };
+      actif = Object.keys(fichiers)[0]; sauver(); afficher();
+    };
+    o.appendChild(x);
+    barre.appendChild(o);
+  }
+  const plus = document.createElement('button');
+  plus.className = 'ajout'; plus.textContent = '+ Nouveau fichier';
+  plus.onclick = () => {
+    let nom = prompt('Nom du nouveau fichier (ex. : joueur.lua)', '');
+    if (!nom) return;
+    nom = nom.trim().replace(/\s+/g, '_');
+    if (!nom.endsWith('.lua')) nom += '.lua';
+    if (fichiers[nom] === undefined) fichiers[nom] = '-- ' + nom + '\n\n';
+    actif = nom; sauver(); afficher();
+  };
+  barre.appendChild(plus);
+}
+function afficher() { dessinerOnglets(); zone.value = fichiers[actif] ?? ''; zone.focus(); }
+
+zone.addEventListener('input', () => { fichiers[actif] = zone.value; sauver(); });
+zone.addEventListener('keydown', (e) => {
+  if (e.key === 'Tab') {
+    e.preventDefault();
+    const d = zone.selectionStart, f = zone.selectionEnd;
+    zone.setRangeText('  ', d, f, 'end');
+    fichiers[actif] = zone.value; sauver();
+  } else if (e.key === 'Enter' && e.ctrlKey) { e.preventDefault(); lancer(); }
+});
+$('ouvrir').addEventListener('change', async (e) => {
+  for (const f of e.target.files) fichiers[f.name] = await f.text();
+  if (e.target.files.length) actif = e.target.files[0].name;
+  e.target.value = ''; sauver(); afficher();
+});
+$('enregistrer').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([fichiers[actif]], { type: 'text/plain' }));
+  a.download = actif; a.click();
+};
+$('effacer').onclick = () => { sortie.innerHTML = ''; };
+$('lancer').onclick = () => lancer();
+
+function lancer() {
+  if (!window.fengari) { ecrire('Lua n\'est pas chargé : vérifie la connexion Internet, puis recharge la page.', 'erreur'); return; }
+  const { lua, lauxlib, lualib, to_luastring } = fengari;
+  const L = lauxlib.luaL_newstate();
+  lualib.luaL_openlibs(L);
+  // print ecrit dans la console de la page
+  lua.lua_pushcfunction(L, (L) => {
+    const n = lua.lua_gettop(L), morceaux = [];
+    for (let i = 1; i <= n; i++) { lauxlib.luaL_tolstring(L, i); morceaux.push(lua.lua_tojsstring(L, -1)); lua.lua_pop(L, 1); }
+    ecrire(morceaux.join('\t'));
+    return 0;
+  });
+  lua.lua_setglobal(L, to_luastring('print'));
+  // garde-fou contre les boucles infinies
+  let pas = 0;
+  lua.lua_sethook(L, (L) => { if (++pas > 2000) lauxlib.luaL_error(L, to_luastring('programme arrete : trop long (boucle infinie ?)')); }, lua.LUA_MASKCOUNT, 10000);
+  // les autres onglets deviennent des modules : require("joueur") charge joueur.lua
+  lua.lua_getglobal(L, to_luastring('package'));
+  lua.lua_getfield(L, -1, to_luastring('preload'));
+  for (const [nom, code] of Object.entries(fichiers)) {
+    if (nom === actif) continue;
+    const module = nom.replace(/\.lua$/, '');
+    if (lauxlib.luaL_loadbuffer(L, to_luastring(code), null, to_luastring('@' + nom)) !== lua.LUA_OK) {
+      ecrire('Erreur dans ' + nom + ' : ' + lua.lua_tojsstring(L, -1), 'erreur'); return;
+    }
+    lua.lua_setfield(L, -2, to_luastring(module));
+  }
+  lua.lua_pop(L, 2);
+  ecrire('--- ' + actif + ' ---', 'info');
+  let ok = lauxlib.luaL_loadbuffer(L, to_luastring(fichiers[actif]), null, to_luastring('@' + actif));
+  if (ok === lua.LUA_OK) ok = lua.lua_pcall(L, 0, 0, 0);
+  if (ok !== lua.LUA_OK) ecrire('Erreur : ' + lua.lua_tojsstring(L, -1), 'erreur');
+}
+
+afficher();
+$('etat').textContent = window.fengari ? 'Lua prêt. Ctrl + Entrée pour lancer.' : 'Lua non chargé : il faut Internet.';
+</script>
+</body>
+</html>

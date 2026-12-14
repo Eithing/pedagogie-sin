@@ -13,6 +13,22 @@ bareme: 20
 illustration: img/jeu/echo.svg
 accroche: "Quatre couleurs, quatre notes. Le jeu joue une suite, vous la répétez ; à chaque manche, une couleur de plus. Jusqu'où irez-vous ? Pour le savoir, il faut d'abord finir le programme."
 competences: [CO5.8-SIN2, 2.4.3b, 4.3.5a, 4.3.5b, 4.3.5c]
+grille:
+  - competence: "Lire un programme qui utilise des listes"
+    bo: 2.4.3b
+    questions: [1, 2]
+    acquis: "lit juste une case (NOMS[1], leds[2]) et explique, en citant le code, pourquoi le jeu montre toujours le vert"
+    maitrise: "tout juste, et relie ce qu'il voit en jouant à la ligne qui le provoque"
+  - competence: "Remplir et parcourir une liste"
+    bo: 4.3.5a
+    questions: [3, 4]
+    acquis: "liste vide, append d'une couleur au hasard et boucle for qui montre toute la séquence, validés à l'écran"
+    maitrise: "en plus, explique pourquoi une boucle et pas une ligne par couleur (la longueur change à chaque manche)"
+  - competence: "Programmer une vérification avec for, if et break"
+    bo: CO5.8-SIN2
+    questions: [5]
+    acquis: "vérification qui marche à l'écran : une erreur déclenche le game over, une suite juste passe à la manche suivante"
+    maitrise: "message avec le nom de la bonne couleur, en_jeu = False et break à leur place, sans carte indice"
 materiel: [Poste élève avec navigateur, Wokwi en MicroPython sur ESP32 (sans compte), "Fichiers fournis : diagram_jeu_memoire.json et jeu_memoire.py"]
 fichiers: [fichiers/jeu_memoire/diagram_jeu_memoire.json, fichiers/jeu_memoire/jeu_memoire.py]
 ---
@@ -23,6 +39,8 @@ fichiers: [fichiers/jeu_memoire/diagram_jeu_memoire.json, fichiers/jeu_memoire/j
 **Nouveau par rapport aux réflexes** : la **liste** (une boîte à cases numérotées à partir de 0), `append`, `len`, et la boucle **`for`** (« pour chaque couleur de la liste »). Le reste est connu : variables, `if / elif / else`, `while`, hasard.
 
 **Pour les relancer** : le **tableau des records** au tableau. Dès qu'un binôme a fini la mission 4, il vient écrire son meilleur score (la longueur de la suite réussie). La finale (10 dernières minutes) se joue entre les trois meilleurs scores, sur le poste projeté. **Pour les rapides** : deux **missions bonus** (score et vitesse, puis amélioration personnelle) : **+1 point chacune**, la note ne dépasse pas 20 ; on peut avoir 20 sans elles. Puis les défis ★, non notés, pour le tableau des records.
+
+**Évaluation par compétences** (règle du 3 décembre) : un **niveau par compétence** (0 non acquis, 1 en cours, 2 acquis, 3 maîtrisé), fixé surtout grâce aux **validations à l'écran** pendant la séance. Le tableur `GRILLE_TP_TermSIN_Python_Memoire.xlsx` (dossier prof) calcule la note sur 20 et donne le tableau des compétences par élève. Les bonus (+1 chacun, plafond 20) s'ajoutent à la main sur la note du tableur. Les missions et les fichiers ne changent pas.
 
 **Cartes indices** (à donner à l'oral, sans pénalité) :
 
@@ -85,7 +103,7 @@ Jouez une partie. **a)** Quelle couleur le jeu montre-t-il à chaque manche ? **
 :::
 
 ::: reponse 3
-a) Toujours le vert, une seule couleur (la case 0 de `[0, 1, 2]`) ; b) rien : le jeu ne vérifie pas, il affiche juste le bouton appuyé ; c) 3 manches, puis game over quoi qu'on fasse (0,5 pt chacune, 0,5 pt pour la validation).
+a) Toujours le vert, une seule couleur (la case 0 de `[0, 1, 2]`) ; b) rien : le jeu ne vérifie pas, il affiche juste le bouton appuyé ; c) 3 manches, puis game over quoi qu'on fasse.
 :::
 
 ### Mission 1 — Lire le code (10 min)
@@ -101,7 +119,7 @@ Répondez en citant les lignes du programme.
 :::
 
 ::: reponse 4
-a) `"ROUGE"` ; 523 (Hz) (1 pt). b) Broche 21, la LED bleue : `leds[2]` est la 3e case de la liste `leds`, et le bleu est le numéro 2 dans `NOMS` (1 pt). c) 3 ; `sequence[0]` vaut 0 ; le programme fait seulement `allumer(sequence[0], VITESSE)` : il ne montre que la première case, le vert (1 pt).
+a) `"ROUGE"` ; 523 (Hz). b) Broche 21, la LED bleue : `leds[2]` est la 3e case de la liste `leds`, et le bleu est le numéro 2 dans `NOMS`. c) 3 ; `sequence[0]` vaut 0 ; le programme fait seulement `allumer(sequence[0], VITESSE)` : il ne montre que la première case, le vert. Q1 et Q2 ensemble : **en cours**, la partie jouée et une ou deux cases lues ; **acquis**, les cases justes et le « toujours vert » expliqué par `sequence[0]` ; **maîtrisé**, tout juste, en reliant chaque observation de Q1 à sa ligne.
 :::
 
 ### Mission 2 — La séquence grandit (20 min)
@@ -119,7 +137,7 @@ sequence = []
     sequence.append(random.randint(0, 3))
     print(sequence)
 ```
-Liste vide (1 pt) ; `append` et `randint(0, 3)` (2 pt) ; c) trois listes de 1, 2 puis 3 couleurs, chacune commençant comme la précédente, par exemple `[2]`, `[2, 0]`, `[2, 0, 3]` (0,5 pt) ; validé à l'écran (0,5 pt).
+c) Trois listes de 1, 2 puis 3 couleurs, chacune commençant comme la précédente, par exemple `[2]`, `[2, 0]`, `[2, 0, 3]`.
 :::
 
 ### Mission 3 — Montrer toute la séquence (25 min)
@@ -135,7 +153,7 @@ Pour l'instant, le jeu ne montre que `sequence[0]`. Remplacez la ligne `allumer(
     for couleur in sequence:
         allumer(couleur, VITESSE)
 ```
-Boucle `for` juste, deux-points et décalage (2 pt). On ne sait pas à l'avance combien de couleurs aura la séquence : elle grandit à chaque manche ; la boucle s'adapte toute seule à la longueur de la liste (1 pt). Validé à l'écran (2 pt).
+On ne sait pas à l'avance combien de couleurs aura la séquence : elle grandit à chaque manche ; la boucle s'adapte toute seule à la longueur de la liste. Q3 et Q4 ensemble : **en cours**, la liste se remplit mais la boucle n'est pas validée (ou l'inverse) ; **acquis**, les deux validées à l'écran ; **maîtrisé**, en plus, l'explication de la boucle.
 :::
 
 ### Mission 4 — Vérifier le joueur (35 min)
@@ -156,7 +174,7 @@ Remplacez les lignes de `# TODO mission 4` (la lecture d'un seul appui, et les d
             en_jeu = False
             break
 ```
-Boucle `for` sur la séquence (1,5 pt) ; comparaison avec `!=` et message avec `NOMS[couleur]` (1,5 pt) ; `en_jeu = False` et `break` (1,5 pt) ; validé à l'écran (1,5 pt). Accepter un drapeau ou un `while` équivalent s'il fonctionne.
+Accepter un drapeau ou un `while` équivalent s'il fonctionne. **En cours** : la boucle lit les appuis mais l'erreur n'arrête pas le jeu (ou une suite juste est refusée). **Acquis** : validé à l'écran. **Maîtrisé** : validé, message avec `NOMS[couleur]`, `en_jeu = False` et `break` à leur place, sans carte indice.
 :::
 
 ### ★ Missions bonus : seulement si la mission 4 est validée
@@ -259,18 +277,11 @@ else:
 
 ## 4. Barème & Grille d'Évaluation
 
-| Mission | Question | Points |
-| :--- | :---: | :---: |
-| 0. Lancer le jeu | Q1 | 2 |
-| 1. Lire le code | Q2 | 3 |
-| 2. La séquence grandit | Q3 | 4 |
-| 3. Montrer la séquence | Q4 | 5 |
-| 4. Vérifier le joueur | Q5 | 6 |
-| **Total** | | **20** |
-| ★ Bonus 1 et 2 | | +1 chacun, note plafonnée à 20 |
+<!-- grille -->
 
-| Critère | Non acquis | En cours | Acquis | Maîtrisé |
-| :--- | :--- | :--- | :--- | :--- |
-| Utiliser une liste | confond l'indice et la valeur | lit une case, sans `append` ni `len` | crée, remplit et parcourt une liste | choisit la liste pour un besoin nouveau (bonus 2) |
-| Écrire une boucle `for` | erreurs de syntaxe bloquantes | boucle juste mais mal placée | boucle juste, au bon endroit | combine `for`, `if` et `break` sans aide |
-| Mettre au point | n'a pas lancé le programme | lance sans lire les messages | corrige grâce au message ou au `print(sequence)` | teste les cas limites (erreur au premier appui, longue suite) |
+| Mission | Questions | Compétence |
+| :--- | :--- | :--- |
+| 0 et 1. Lancer le jeu, lire le code | Q1, Q2 | Lire un programme qui utilise des listes |
+| 2 et 3. La séquence grandit, la montrer | Q3, Q4 | Remplir et parcourir une liste |
+| 4. Vérifier le joueur | Q5 | Programmer une vérification avec for, if et break |
+| ★ Bonus 1 et 2 | | +1 chacun, ajoutés à la note, plafond 20 |

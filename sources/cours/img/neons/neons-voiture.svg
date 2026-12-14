@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" font-family="Calibri, Arial, sans-serif" font-size="15">
+  <defs>
+    <linearGradient id="sol" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#111827"/><stop offset="1" stop-color="#1f2937"/>
+    </linearGradient>
+  </defs>
+  <rect width="760" height="310" fill="#ffffff"/>
+  <text x="380" y="26" text-anchor="middle" font-size="17" font-weight="bold">Les néons de la voiture : une carte, quatre LED, un bouton, un buzzer</text>
+
+  <!-- Garage -->
+  <rect x="20" y="44" width="300" height="200" rx="8" fill="url(#sol)"/>
+  <!-- Halo des neons -->
+  <ellipse cx="170" cy="200" rx="135" ry="16" fill="#a855f7" opacity="0.35"/>
+  <ellipse cx="170" cy="200" rx="105" ry="8" fill="#22d3ee" opacity="0.55"/>
+  <!-- Voiture -->
+  <path d="M48 178 L60 150 L110 142 L140 112 L215 112 L250 142 L292 150 L296 178 Z" fill="#e5e7eb" stroke="#0f172a" stroke-width="2"/>
+  <path d="M146 118 L211 118 L238 142 L120 142 Z" fill="#334155"/>
+  <line x1="178" y1="118" x2="178" y2="142" stroke="#e5e7eb" stroke-width="3"/>
+  <circle cx="98" cy="182" r="20" fill="#0f172a"/><circle cx="98" cy="182" r="9" fill="#9ca3af"/>
+  <circle cx="248" cy="182" r="20" fill="#0f172a"/><circle cx="248" cy="182" r="9" fill="#9ca3af"/>
+  <circle cx="288" cy="156" r="5" fill="#fde047"/>
+  <!-- 4 LED sous la voiture -->
+  <circle cx="125" cy="196" r="7" fill="#22c55e" stroke="#fff" stroke-width="1.5"/>
+  <circle cx="155" cy="196" r="7" fill="#ef4444" stroke="#fff" stroke-width="1.5"/>
+  <circle cx="185" cy="196" r="7" fill="#3b82f6" stroke="#fff" stroke-width="1.5"/>
+  <circle cx="215" cy="196" r="7" fill="#facc15" stroke="#fff" stroke-width="1.5"/>
+  <text x="170" y="232" text-anchor="middle" fill="#e5e7eb" font-size="13">4 LED sous la voiture</text>
+  <text x="170" y="70" text-anchor="middle" fill="#e5e7eb" font-weight="bold">ATELIER</text>
+
+  <!-- Carte -->
+  <rect x="370" y="110" width="120" height="80" rx="8" fill="#1e293b"/>
+  <text x="430" y="146" text-anchor="middle" fill="#fff" font-weight="bold">ESP32</text>
+  <text x="430" y="166" text-anchor="middle" fill="#cbd5e1" font-size="13">MicroPython</text>
+  <path d="M322 150 L366 150" stroke="#334155" stroke-width="2.5"/><path d="M330 144 L322 150 L330 156" fill="none" stroke="#334155" stroke-width="2.5"/>
+
+  <!-- Bouton et buzzer -->
+  <circle cx="580" cy="90" r="20" fill="#ef4444" stroke="#7f1d1d" stroke-width="3"/>
+  <text x="612" y="86" font-weight="bold">bouton MODE</text>
+  <text x="612" y="105" font-size="13" fill="#475569">change l'effet</text>
+  <path d="M494 128 L556 98" stroke="#334155" stroke-width="2"/>
+  <circle cx="580" cy="205" r="20" fill="#1e293b"/>
+  <path d="M610 195 Q620 205 610 215 M620 188 Q635 205 620 222" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <text x="642" y="201" font-weight="bold">buzzer</text>
+  <text x="642" y="220" font-size="13" fill="#475569">la sirène (mode 4)</text>
+  <path d="M494 172 L556 200" stroke="#334155" stroke-width="2"/>
+
+  <!-- Modes -->
+  <rect x="20" y="256" width="720" height="46" rx="6" fill="#f5f3ff" stroke="#7c3aed"/>
+  <text x="380" y="276" text-anchor="middle" font-size="14"><tspan font-weight="bold">1</tspan> tout clignote · <tspan font-weight="bold">2</tspan> défilement · <tspan font-weight="bold">3</tspan> stroboscope au hasard · <tspan font-weight="bold">4</tspan> sirène rouge / bleu</text>
+  <text x="380" y="294" text-anchor="middle" font-size="13" fill="#5b21b6">un appui sur MODE : on passe à l'effet suivant ; après le 4, retour au 1</text>
+</svg>

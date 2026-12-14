@@ -386,6 +386,7 @@
     "Term_STI2D_SIN/T2_Programmer_un_uC/eleve/T2_TP_Jeu-de-memoire/ELEVE_TP_TermSIN_Python_Memoire.pdf",
     "Term_STI2D_SIN/T2_Programmer_un_uC/prof/T2_TP_Jeu-de-memoire/PROF_TP_TermSIN_Python_Memoire.pdf",
     "Term_STI2D_SIN/T2_Programmer_un_uC/prof/T2_TP_Jeu-de-memoire/PRONOTE_TP_TermSIN_Python_Memoire.txt",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/prof/T2_TP_Jeu-de-memoire/GRILLE_TP_TermSIN_Python_Memoire.xlsx",
     "Term_STI2D_SIN/T2_Programmer_un_uC/eleve/T2_TP_Jeu-de-memoire/diagram_jeu_memoire.json",
     "Term_STI2D_SIN/T2_Programmer_un_uC/eleve/T2_TP_Jeu-de-memoire/jeu_memoire.py"
   ],
@@ -435,5 +436,35 @@
     "Term_STI2D_SIN/T2_Programmer_un_uC/slides/T2_Cours_Panneau-du-parking/SLIDES_COURS_TermSIN_Conditions_Parking.pdf",
     "Term_STI2D_SIN/T2_Programmer_un_uC/prof/T2_Cours_Panneau-du-parking/PRONOTE_COURS_TermSIN_Conditions_Parking.txt",
     "Term_STI2D_SIN/T2_Programmer_un_uC/prof/T2_Cours_Panneau-du-parking/GRILLE_COURS_TermSIN_Conditions_Parking.xlsx"
+  ],
+  "sources/cours/COURS_TermSIN_Guirlande_Noel.md": [
+    "Term_STI2D_SIN/T2_Programmer_un_uC/eleve/T2_Cours_Guirlande-de-Noel/ELEVE_COURS_TermSIN_Guirlande_Noel.pdf",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/prof/T2_Cours_Guirlande-de-Noel/PROF_COURS_TermSIN_Guirlande_Noel.pdf",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/prof/T2_Cours_Guirlande-de-Noel/DEROULE_COURS_TermSIN_Guirlande_Noel.pdf",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/slides/T2_Cours_Guirlande-de-Noel/COURS_TermSIN_Guirlande_Noel.html",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/slides/T2_Cours_Guirlande-de-Noel/SLIDES_COURS_TermSIN_Guirlande_Noel.pdf",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/prof/T2_Cours_Guirlande-de-Noel/PRONOTE_COURS_TermSIN_Guirlande_Noel.txt",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/eleve/T2_Cours_Guirlande-de-Noel/diagram_guirlande.json",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/eleve/T2_Cours_Guirlande-de-Noel/guirlande.py"
+  ],
+  "sources/cours/COURS_TermSIN_Neons_Tuning.md": [
+    "Term_STI2D_SIN/T2_Programmer_un_uC/eleve/T2_Cours_Neons-de-la-voiture/ELEVE_COURS_TermSIN_Neons_Tuning.pdf",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/prof/T2_Cours_Neons-de-la-voiture/PROF_COURS_TermSIN_Neons_Tuning.pdf",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/prof/T2_Cours_Neons-de-la-voiture/DEROULE_COURS_TermSIN_Neons_Tuning.pdf",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/slides/T2_Cours_Neons-de-la-voiture/COURS_TermSIN_Neons_Tuning.html",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/slides/T2_Cours_Neons-de-la-voiture/SLIDES_COURS_TermSIN_Neons_Tuning.pdf",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/prof/T2_Cours_Neons-de-la-voiture/PRONOTE_COURS_TermSIN_Neons_Tuning.txt",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/eleve/T2_Cours_Neons-de-la-voiture/diagram_neons.json",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/eleve/T2_Cours_Neons-de-la-voiture/neons.py"
+  ],
+  "sources/autonomie/AUTO_TermSIN_POO_NanosWorld.md": [
+    "Term_STI2D_SIN/T2_Programmer_un_uC/eleve/T2_Distanciel_POO-en-Lua/ELEVE_AUTO_TermSIN_POO_NanosWorld.pdf",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/prof/T2_Distanciel_POO-en-Lua/PROF_AUTO_TermSIN_POO_NanosWorld.pdf",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/prof/T2_Distanciel_POO-en-Lua/PRONOTE_AUTO_TermSIN_POO_NanosWorld.txt",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/eleve/T2_Distanciel_POO-en-Lua/editeur_lua.html",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/eleve/T2_Distanciel_POO-en-Lua/voiture.lua",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/eleve/T2_Distanciel_POO-en-Lua/main_voiture.lua",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/eleve/T2_Distanciel_POO-en-Lua/main_partie.lua",
+    "Term_STI2D_SIN/T2_Programmer_un_uC/eleve/T2_Distanciel_POO-en-Lua/partie_nanos.lua"
   ]
 }

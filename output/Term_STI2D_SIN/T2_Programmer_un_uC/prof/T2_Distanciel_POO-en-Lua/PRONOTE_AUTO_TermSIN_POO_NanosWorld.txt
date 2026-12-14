@@ -1,0 +1,31 @@
+﻿=== TSTI2D3, deux ou trois volontaires (parcours hors cadre) ===
+Titre de la séance :
+T2 Traiter l'information par programme — Travail en autonomie : la programmation objet en Lua (volontaires)
+
+Description :
+T2, parcours facultatif pour les volontaires qui codent en Lua : classes, objets, propriétés et méthodes sur un exemple, puis un serveur de jeu en trois classes (joueurs, races) dans un éditeur en ligne. Travail maison facultatif : le porter dans nanos world. Non noté.
+
+=== Travail à faire (à coller dans Pronote) ===
+La programmation objet en Lua : de l'éditeur en ligne à nanos world
+Un joueur rejoint le serveur : le programme fabrique son personnage, orc, elfe ou nain, avec sa vie et sa force. Ce sont des objets, et c'est toi qui écris leurs plans.
+
+📄 Documents joints :
+- ELEVE_AUTO_TermSIN_POO_NanosWorld.pdf (la fiche)
+- editeur_lua.html
+- voiture.lua
+- main_voiture.lua
+- main_partie.lua
+- partie_nanos.lua
+
+✏️ Consignes :
+- Parcours facultatif, pour ceux qui ont envie d'aller plus loin. Rien n'est noté, rien n'est à écrire sur papier : tu codes, tu lances, tu regardes.
+- Tout se fait dans editeur_lua.html : ouvre-le avec Chrome, Edge ou Firefox. Tes fichiers restent dans le navigateur, mais enregistre-les quand même (bouton « Enregistrer ce fichier »).
+- Les étapes 1 à 3 se font en classe ou chez toi. L'étape 4, dans nanos world, est le travail maison : facultatif.
+
+📤 À rendre :
+- Facultatif : tes fichiers .lua (et une capture de la console du serveur nanos world, si tu as fait l'étape 4) sur la messagerie de l'ENT.
+- Pas de date limite. Ce travail n'est pas noté.
+
+💬 Besoin d'aide ?
+- Une erreur que tu ne comprends pas ? Envoie-moi sur la messagerie de l'ENT une capture de la console (le message en rouge) et tes fichiers.
+- La documentation officielle de nanos world, en anglais : docs.nanos-world.com (rubriques Getting Started, puis Scripting Reference).

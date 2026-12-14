@@ -28,16 +28,24 @@ sequences:
     ressources: [TD_TermSIN_CAN_QualiteAir, EVAL_TermSIN_CAN, AUTO_TermSIN_CAN_CNA_Guide]
   - ref: T2
     semaines: 7
-    etat: fait
+    etat: en-cours
     debut: 2026-11-03
-    fin: 2026-12-08
-    ressources: [COURS_TermSIN_Lampadaire_Etats, AUTO_TermSIN_Lampadaire_Programme, COURS_TermSIN_Lampadaire_PasAPas, COURS_TermSIN_Conditions_Parking]
-  - { ref: T3, semaines: 6 }
+    fin: 2026-12-15
+    ressources: [COURS_TermSIN_Lampadaire_Etats, AUTO_TermSIN_Lampadaire_Programme, COURS_TermSIN_Lampadaire_PasAPas, COURS_TermSIN_Conditions_Parking, COURS_TermSIN_Neons_Tuning, AUTO_TermSIN_POO_NanosWorld]
+  - { ref: TW, semaines: 3, note: "D3 : le mardi en TP / TD allégé sur 1 h (une page plutôt qu'un site), **à partir de janvier**, au même rythme que les D2. **À définir** : les pages des D3 vont-elles aussi à la journée portes ouvertes ?" }
+  - { ref: TR, semaines: 2 }
+  - { ref: TB, semaines: 2, note: "**À définir** : les D3 n'ont pas de TP de bac ; que faire le mardi pendant ces deux semaines (proposition : étude d'un sujet de bac sur table) ?" }
   - { ref: T4, semaines: 5 }
   - { ref: T5, semaines: fin }
 hors_perimetre:
+  - items: [3.4.3b, 5.3.4b]
+    raison: "Liaisons série et bus : la séquence T3 est abandonnée le 14 décembre (la tutrice la traite avec D1 seulement). **À définir** : faut-il les voir quand même ?"
   - items: [6.1a, 6.2a, 6.2b, 6.3a, 6.3b]
     raison: "Mis en œuvre dans le projet de 72 h, encadré par l'équipe (organisation à confirmer)."
+  - items: [5.3.2a]
+    raison: "Constituants sonores, visuels, tactiles : manipulés en T2 (LED, buzzer, boutons, lampe du lampadaire), sans cours dédié depuis l'abandon de T3. **À définir** : suffisant ?"
+  - items: [6.1b]
+    raison: "Virtualisation : prévue en C2 (serveur dans une machine virtuelle), remplacée le 14 décembre par le web en classe commune. **À définir** : la placer dans le web ou le réseau ?"
 annulations:
   - { date: 2026-12-11, piste: commun, raison: "professeur malade" }
 journal:
@@ -79,10 +87,17 @@ journal:
     texte: "Le bac blanc de janvier porte sur la logique combinatoire (information d’un collègue, qui a fourni ses documents). Mardi 8 décembre : dernière heure pour finir « le lampadaire pas à pas » (la plupart ne l’avaient pas fini le 1er décembre), fiche notée /20 ; ceux qui ont fini commencent la logique en autonomie avec un simulateur de portes (non noté). T2 se termine le 8. Heure commune : séquence CL, vrai cours de logique combinatoire le vendredi 11 avec les D2 (« le château d’eau qui décide seul », noté /20), entraînement noté au format du bac blanc le 18 ; C1 close le 4 décembre, C2 décalée à janvier. Mardi 15 : Karnaugh (séquence TL)."
   - date: 2026-12-14
     texte: "Mardi 8 décembre : dernière heure du « lampadaire pas à pas » (fiche notée), T2 est close. Vendredi 11 décembre : professeur malade, heure commune non assurée. Finalement, la logique combinatoire du bac blanc est traitée par un collègue avec les trois Terminales : elle sort de mes créneaux (séquences TL et CL retirées). Mardi : T3 commence le 15 décembre. Heure commune : C2 commence le vendredi 18 décembre."
+  - date: 2026-12-14
+    texte: "Rendez-vous avec la tutrice : T3 (liaisons série, bus) est abandonnée, la tutrice la fait avec les D1. Le mardi suit maintenant le calendrier des D2 en TP / TD allégé : web (4 semaines, dès le 15 décembre), réseau (2 semaines), puis 2 semaines à définir pendant les TP de bac des D2. L'heure commune passe au web (cours sur table) dès le 18 décembre, puis au réseau."
+  - date: 2026-12-14
+    texte: "Précision : le web ne commence qu'en janvier le mardi. Le mardi 15 décembre : séance à définir (autre sujet, avant les vacances). À l'heure commune du vendredi 18, premier cours web, le même que pour les D1, pour ne pas créer de décalage."
+  - date: 2026-12-14
+    texte: "Mardi 15 décembre : T2 se prolonge d'une séance avant les vacances, avec « les néons de la voiture » (Wokwi : quatre effets avec elif, un bouton, une sirène), simple et ludique, non notée, qui reprend le elif du crépuscule. Initiation facultative à la programmation objet (Python puis Lua) pour les deux ou trois élèves qui codent déjà en Lua (Garry's Mod, nanos world)."
 ---
 
 ## Organisation
 
+- **Depuis le 14 décembre** : le mardi suit le même calendrier que D1 et D2 (web, réseau, TP de bac), en version TP / TD allégée sur 1 h.
 - **Deux pistes indépendantes.**
   - Le **mardi** suit les séquences T, communes aux trois Terminales et sur les mêmes semaines.
   - L'**heure commune du vendredi** (avec D2, 26 élèves en labo, 1 poste pour 2) suit un fil propre : réseaux, client/serveur, objets connectés. Ce fil ne dépend pas de l'avancement de chaque classe, donc le décalage entre D2 et D3 ne gêne plus.

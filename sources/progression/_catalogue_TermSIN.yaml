@@ -137,6 +137,116 @@ sequences:
     evaluation: "Revues de projet (grilles communes à l'équipe)."
     note: "Le projet de 72 h est partagé avec l'équipe : dates des revues et répartition des heures à confirmer."
 
+  # ---------------- Plan du 14 décembre 2026 (rendez-vous avec la tutrice) ----------------
+  # Liaisons série et bus (T3) : traités par la tutrice avec D1, abandonnés pour D2 et D3.
+  # Même calendrier pour les trois classes et l'heure commune : web (4 sem.), réseau (2), TP de bac (2).
+  - id: TW
+    titre: Créer un site web pour la journée portes ouvertes
+    court: Site web JPO
+    couleur: "#ea580c"
+    theme: "Faire connaître le lycée"
+    problematique: Comment présenter une association ou une filière du lycée sur une page web que les visiteurs de la journée portes ouvertes auront envie de lire ?
+    programme: [2.4.4c, 3.4.3d, 4.3.5b]
+    competences: [CO4.1, CO4.3, CO5.1]
+    activites:
+      socle:
+        - "D1 (mon heure) : cours / TD sur table, comme l'heure commune (HTML, CSS, client / serveur), premier cours dès le 18 décembre ; leur TP site web est fait par la tutrice le jeudi, à la rentrée"
+        - "D3 (mardi, 1 h) : TP / TD allégé, même sujet que D2, une page au lieu d'un site"
+        - "Sujets (liste de la tutrice) : Baggio asso solidarité, asso sport, MDL, spécialité STI2D, soutien scolaire (jeu ludique), résultats du bac, poursuite d'études, une autre passion, semaine de l'orientation"
+      approfondissement:
+        - "D2 (vendredi après-midi) : TP site web en groupes, 3 séances à partir de janvier, pages présentées à la journée portes ouvertes"
+    outils: [éditeur de texte, navigateur, outils de développement (F12)]
+    evaluation: "Pages évaluées sur grille de compétences (structure HTML, mise en forme CSS, contenu, présentation orale à la JPO) : à construire, si possible commune avec la tutrice."
+    note: "**Plan du 14 décembre, ouvert au changement.** À définir : date de la journée portes ouvertes ; où les pages seront hébergées et montrées (postes du labo, serveur du lycée) ; droit à l'image et validation du contenu par chaque association."
+
+  - id: TR
+    titre: "Mettre en réseau : modèle OSI, IPv4 et IPv6"
+    court: Reseau OSI IPv4 IPv6
+    couleur: "#0d9488"
+    theme: "Gérer la ville du futur (smart city)"
+    problematique: Comment une machine du lycée trouve-t-elle et joint-elle une autre machine, ici ou à l'autre bout d'Internet ?
+    programme: [2.4.4b, 2.4.4a, 3.4.3a, 3.4.3c, 5.3.4a]
+    competences: [CO3.2, CO7.3-SIN2]
+    activites:
+      socle:
+        - "Rappels : modèle OSI et encapsulation (à revoir), adressage IPv4, masque, passerelle"
+        - "Typologie des transmissions : câble, fibre, sans fil ; simplex, half et full duplex ; débit"
+        - "IPv6 : pourquoi, écriture, préfixe"
+        - "D1 : cours / TD sur table ; D3 : TP / TD allégé sur 1 h"
+      approfondissement:
+        - "D2 : TP réseau sur simulateur (Filius, Cisco Packet Tracer), 2 séances"
+    outils: [Filius, Cisco Packet Tracer]
+    evaluation: "À définir : TP noté par compétences (D2), TD noté sur table (D1, D3)."
+
+  - id: TB
+    titre: "S'entraîner aux épreuves : TP de bac"
+    court: TP type bac
+    couleur: "#475569"
+    problematique: Mener en temps limité un TP complet, du protocole à la conclusion, comme le jour de l'épreuve.
+    programme: [2.4.1]
+    competences: [CO7.2, CO6.3, CO4.3]
+    activites:
+      socle:
+        - "**À définir** pour D1 et D3 (pas de TP de bac) : proposition, étude d'un sujet de bac sur table (lire un dossier technique, répondre en temps limité), corrigée par compétences"
+      approfondissement:
+        - "D2 : deux TP issus de la banque des épreuves (ecebac.fr, filière STI2D 2I2D), 2 séances"
+    outils: ["Banque de sujets : https://ecebac.fr/listaca.php?fil=108&mat=112&spe=0&session=2026"]
+    evaluation: "TP noté au format de l'épreuve (D2)."
+
+  - id: GO
+    titre: Préparer le grand oral à partir du projet
+    court: Grand oral
+    couleur: "#9333ea"
+    problematique: Comment transformer son projet en une question à défendre seul, à l'oral, en quelques minutes ?
+    programme: [6.3b]
+    competences: [CO4.3]
+    activites:
+      socle:
+        - "Choisir une question, construire un plan, s'entraîner à l'oral (D2, 1 séance)"
+    evaluation: Formative.
+    note: "**À définir** : la date (pas de place avant les vacances d'hiver) et le lien avec le projet de 72 h."
+
+  - id: CW
+    titre: "Le web en classe commune : HTML, CSS, client / serveur"
+    court: Web HTML CSS
+    couleur: "#ea580c"
+    theme: "Faire connaître le lycée"
+    problematique: Que se passe-t-il entre le moment où l'on tape une adresse et celui où la page s'affiche, et comment cette page est-elle écrite ?
+    programme: [2.4.4c, 3.4.3d, 4.3.5b]
+    competences: [CO4.2, CO3.2]
+    activites:
+      socle:
+        - "Sur table, sans PC : cours et TD courts, exposé au tableau avec schémas puis petites activités (format du 4 décembre) ; premier cours le 18 décembre, le même que pour les D1"
+        - "Client / serveur, requête et réponse HTTP, URL"
+        - "Lire et écrire du HTML (balises, structure d'une page), mettre en forme avec CSS (sélecteurs, propriétés)"
+    evaluation: "À définir : TD noté par compétences en fin de séquence."
+
+  - id: CR
+    titre: "Le réseau en classe commune : OSI, IPv4, IPv6"
+    court: Cours reseau
+    couleur: "#0d9488"
+    theme: "Gérer la ville du futur (smart city)"
+    problematique: Comment une machine du lycée trouve-t-elle et joint-elle une autre machine, ici ou à l'autre bout d'Internet ?
+    programme: [2.4.4b, 2.4.4a, 3.4.3a, 3.4.3c, 5.3.4a]
+    competences: [CO3.2]
+    activites:
+      socle:
+        - "Sur table : modèle OSI et encapsulation, IPv4 (reprise de C1), IPv6"
+        - "Typologie des transmissions : câble, fibre, sans fil ; simplex, half et full duplex ; débit"
+    evaluation: "À définir."
+
+  - id: CB
+    titre: Lire un sujet de bac en classe commune
+    court: Sujet de bac
+    couleur: "#475569"
+    problematique: Comment aborder un sujet complet en temps limité ?
+    programme: [2.4.1]
+    competences: [CO3.1, CO4.2]
+    activites:
+      socle:
+        - "**Proposition, à définir** : pendant les TP de bac des D2, l'heure commune étudie une partie SIN d'un sujet de bac, sur table"
+    evaluation: Formative.
+
   # ---------------- Piste partagée « commun » : heure commune TSTI2D2 + TSTI2D3 ----------------
   - id: C0
     titre: Révisions et CAN en classe commune
@@ -381,6 +491,8 @@ pistes_partagees:
     sequences:
       - { ref: C0, semaines: 7, etat: fait, fin: 2026-10-16 }
       - { ref: C1, semaines: 7, etat: fait, debut: 2026-11-06, fin: 2026-12-04 }
-      - { ref: C2, semaines: 7 }
+      - { ref: CW, semaines: 4 }
+      - { ref: CR, semaines: 2 }
+      - { ref: CB, semaines: 2 }
       - { ref: C3, semaines: 6 }
       - { ref: C4, semaines: fin }
