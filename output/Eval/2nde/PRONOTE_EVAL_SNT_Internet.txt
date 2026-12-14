@@ -3,3 +3,17 @@ Internet — Interrogation : paquets, routage et DNS
 
 Description :
 S1 Internet : interrogation écrite de 30 min, deux sujets (A/B), sur les paquets, les adresses IP, le routage et le DNS. Notée.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (30 min) : évaluation.
+
+Déroulé :
+- Partie 1 — Connaissances
+- Partie 2 — Routage
+- Partie 3 — TCP
+
+Compétences et connaissances du programme :
+- INT.1 : Protocole TCP/IP : paquets, routage des paquets
+- INT.2 : Adresses symboliques et serveurs DNS
+
+Activité notée.

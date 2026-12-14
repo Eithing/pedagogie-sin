@@ -3,3 +3,22 @@ T2 Traiter l'information par programme — TP : le lampadaire autonome sur ESP32
 
 Description :
 T2, TP de 3 h au lycée : reprise du CAN sur un capteur de lumière (code, tension, seuil), hystérésis, détecteur de présence et temporisation non bloquante, programmation d'un diagramme d'états en MicroPython sur Wokwi. Non noté (barème d'auto-évaluation).
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (3 h 00 min) : travaux pratiques.
+
+Déroulé :
+- Partie A — Mesurer la lumière (reprise du CAN, 50 min)
+- Partie B — Le jour et la nuit (35 min)
+- Partie C — Détecter les piétons, compter le temps (60 min)
+- Partie D — Valider et conclure (25 min)
+- Bilan
+
+Compétences et connaissances du programme :
+- CO5.8-SIN2 : Concevoir — Rechercher et écrire l'algorithme de fonctionnement puis programmer la réponse logicielle relative au traitement d'une problématique posée.
+- CO7.3-SIN1 : Expérimenter — Des moyens matériels d'acquisition, de traitement, de stockage et de restitution de l'information pour aider à la conception d'une chaîne d'information.
+- CO6.5-SIN1 : Interpréter les résultats d'une simulation et conclure sur la performance de la solution — Simulation d'un comportement informationnel faisant intervenir un ou plusieurs constituants matériels et/ou traitements logiciels simples d'une chaîne d'information.
+- CO7.2 : Mettre en œuvre un scénario de validation devant intégrer un protocole d'essais, de mesures et/ou d'observations sur le prototype ou la maquette, interpréter les résultats et qualifier le produit.
+- CO3.3 : Identifier et caractériser le fonctionnement temporel d'un produit ou d'un processus.
+
+Activité notée.

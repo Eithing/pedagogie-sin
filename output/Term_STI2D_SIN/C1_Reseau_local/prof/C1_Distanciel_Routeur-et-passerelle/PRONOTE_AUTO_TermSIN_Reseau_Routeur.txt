@@ -5,6 +5,25 @@ C1 Mettre en réseau des objets — Travail à distance : relier deux réseaux, 
 Description :
 C1 (distanciel, blocus) : rappel guidé sur le switch, le routeur et le masque, puis rôle de la passerelle, configuration et test de deux réseaux reliés par un routeur sur un simulateur sans compte. Non noté, rendu obligatoire.
 
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : travail en autonomie.
+
+Déroulé :
+- Étape 1 — Ce qu'il faut savoir pour commencer (10 min)
+- Étape 2 — La passerelle (10 min)
+- Étape 3 — Configurer et tester, pas à pas (20 min)
+- Étape 4 — Trouver la panne (10 min)
+- Étape 5 — Ce que je retiens, puis je dépose (5 min)
+
+Compétences et connaissances du programme :
+- 2.4.4b : Architecture d'un réseau informatique.
+- 5.3.4a : Constituants d'un réseau.
+- 3.4.3c : Configuration d'un réseau : routage de l'information ; adressage statique, dynamique.
+- CO3.2 : Identifier et caractériser l'agencement matériel et/ou logiciel d'un produit.
+- CO7.3-SIN2 : Expérimenter — Des architectures matérielles et logicielles en réponse à une problématique posée.
+
+Activité non notée : retour du professeur sur le travail déposé.
+
 === Travail à faire (à coller dans Pronote) ===
 Relier deux réseaux — le routeur et la passerelle, pas à pas
 Les capteurs du parking marchent, mais l'écran de l'accueil n'affiche rien. Il manque une seule ligne de configuration.

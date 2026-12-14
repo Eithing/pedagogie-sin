@@ -4,6 +4,28 @@ Le Web — Travail à distance : du clic à la page (URL, client / serveur, HTTP
 Description :
 S2 Le Web (distanciel, blocus) : reprise d'Internet et du Web, décomposition d'une URL, puis dialogue client / serveur et lecture d'une requête HTTP. Fiche autonome, non notée, rendu obligatoire.
 
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : travail en autonomie.
+
+Déroulé :
+- Étape 1 — Ce que je sais encore sur Internet (8 min)
+- Étape 2 — Le Web n'est pas Internet (10 min)
+- Étape 3 — Lire une adresse : l'URL (10 min)
+- Étape 4 — Le clic, au ralenti (7 min)
+- Étape 5 — Le dialogue client / serveur (15 min)
+- Étape 6 — Ce que je retiens, puis je dépose (5 min)
+
+Compétences et connaissances du programme :
+- INT.1 : Protocole TCP/IP : paquets, routage des paquets
+- INT.2 : Adresses symboliques et serveurs DNS
+- WEB.1 : Repères historiques
+- WEB.3 : Hypertexte
+- WEB.5 : URL
+- WEB.6 : Requête HTTP
+- WEB.7 : Modèle client/serveur
+
+Activité non notée : retour du professeur sur le travail déposé.
+
 === Travail à faire (à coller dans Pronote) ===
 Du clic à la page — URL, client, serveur et requête HTTP
 Tu cliques sur « Menu de la cantine » et la page s'affiche en 0,3 seconde. Qui a parlé à qui ?

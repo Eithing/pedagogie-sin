@@ -11,3 +11,26 @@ T2 Traiter l'information par programme — TP : le jeu des réflexes, fin (missi
 
 Description :
 T2, sur Wokwi : fin du jeu des réflexes commencé le 27 novembre (meilleur temps et moyenne, amélioration personnelle), avec un programme de reprise à la mission 5 pour ceux qui l'ont perdu. Noté /20 (même fiche).
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (2 h 00 min) : travaux pratiques.
+
+Déroulé :
+- Contextualisation et Système Étudié
+- Mission 0 — Lancer le jeu (15 min)
+- Mission 1 — Lire le code (15 min)
+- Mission 2 — Régler le jeu (10 min)
+- Mission 3 — Le commentateur (20 min)
+- Mission 4 — L'anti-triche (20 min)
+- Mission 5 — Le record (20 min)
+- Mission 6 — Votre amélioration (20 min)
+- Bilan et Synthèse des Acquis
+
+Compétences et connaissances du programme :
+- CO5.8-SIN2 : Concevoir — Rechercher et écrire l'algorithme de fonctionnement puis programmer la réponse logicielle relative au traitement d'une problématique posée.
+- 2.4.3b : Algorithmique.
+- 2.4.5 : Organisation structurelle d'une application logicielle : (programme principal, interfaces, entrées-sorties, sous programmes, procédures, fonctions).
+- 4.3.5b : Codage dans un langage spécifique. Règles d'écriture (organisation du code, commentaires, documentation, etc.).
+- 4.3.5c : Mise au point.
+
+Activité notée.

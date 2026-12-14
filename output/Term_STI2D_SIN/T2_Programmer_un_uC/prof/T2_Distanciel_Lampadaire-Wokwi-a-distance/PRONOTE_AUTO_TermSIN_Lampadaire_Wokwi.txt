@@ -5,6 +5,25 @@ T2 Traiter l'information par programme — TP à distance : le lampadaire autono
 Description :
 T2 (distanciel, blocus) : reprise du CAN sur un capteur de lumière, hystérésis, détecteur de présence, temporisation non bloquante et programmation d'un diagramme d'états en MicroPython sur Wokwi. Non noté, rendu obligatoire.
 
+=== Contenu détaillé (cahier de textes) ===
+Modalités (3 h 00 min) : travail en autonomie.
+
+Déroulé :
+- Étape 1 — La situation, les documents et le démarrage (15 min)
+- Étape 2 — Mesurer la lumière, reprise du CAN (45 min)
+- Étape 3 — Le jour et la nuit (35 min)
+- Étape 4 — Détecter les piétons, compter le temps (60 min)
+- Étape 5 — Valider, conclure et déposer (25 min)
+
+Compétences et connaissances du programme :
+- CO5.8-SIN2 : Concevoir — Rechercher et écrire l'algorithme de fonctionnement puis programmer la réponse logicielle relative au traitement d'une problématique posée.
+- CO7.3-SIN1 : Expérimenter — Des moyens matériels d'acquisition, de traitement, de stockage et de restitution de l'information pour aider à la conception d'une chaîne d'information.
+- CO6.5-SIN1 : Interpréter les résultats d'une simulation et conclure sur la performance de la solution — Simulation d'un comportement informationnel faisant intervenir un ou plusieurs constituants matériels et/ou traitements logiciels simples d'une chaîne d'information.
+- CO7.2 : Mettre en œuvre un scénario de validation devant intégrer un protocole d'essais, de mesures et/ou d'observations sur le prototype ou la maquette, interpréter les résultats et qualifier le produit.
+- CO3.3 : Identifier et caractériser le fonctionnement temporel d'un produit ou d'un processus.
+
+Activité non notée : retour du professeur sur le travail déposé.
+
 === Travail à faire (à coller dans Pronote) ===
 Le lampadaire autonome — du capteur de lumière à la machine à états, sur ESP32
 Allumé à fond quand quelqu'un passe, en veille le reste de la nuit : c'est toi qui l'écris.

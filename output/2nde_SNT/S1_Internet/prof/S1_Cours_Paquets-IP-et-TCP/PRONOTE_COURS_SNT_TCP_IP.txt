@@ -3,3 +3,29 @@ Internet — Paquets, adresses IP et protocole TCP
 
 Description :
 S1 Internet : séance rythmée (jeu des paquets débranché, quiz projeté) sur le découpage en paquets, l'adressage IP et le rôle de TCP.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : séance de cours.
+
+Prérequis :
+- Notion d'octet (valeurs de 0 à 255)
+- Savoir qu'Internet relie des machines entre elles
+
+Objectifs :
+- Expliquer pourquoi une donnée est découpée en paquets
+- Distinguer le rôle d'IP (adresser, acheminer) et de TCP (numéroter, vérifier, redemander)
+- Reconnaître une adresse IPv4 valide
+- Trouver un chemin dans un réseau de routeurs et expliquer la tolérance aux pannes
+
+Déroulé :
+- Se poser la question (7 min) : présentation au tableau 3 min ; activité « Ce que je sais déjà » 4 min, individuel
+- Découper et envoyer : les paquets (28 min) : présentation au tableau 9 min ; activité « Le jeu des paquets » 12 min, en groupe ; activité « Lire une adresse IP » 7 min, en binôme
+- Trouver son chemin : le routage (10 min) : présentation au tableau 3 min ; activité « Trouver le chemin » 7 min, en binôme
+- Faire le bilan (10 min) : présentation au tableau 2 min ; activité « Quiz de sortie » 3 min, individuel ; trace écrite 5 min
+
+Compétences et connaissances du programme :
+- Thème 1 Internet : paquets, protocoles IP et TCP, routage, modèle en couches
+- Savoir-faire : identifier la structure d'une adresse IPv4
+- Savoir-faire : simuler le routage dans un réseau
+
+Activité non notée : évaluation formative, observation et questionnement oral pendant la séance.

@@ -5,6 +5,24 @@ T1 Acquérir une grandeur physique — Révision facultative : préparer l'éval
 Description :
 T1 : révision guidée et facultative du CAN et du CNA (nombre de codes, quantum, tension et code, binaire et hexadécimal), avec un entraînement autocorrigé, à faire en autonomie avant l'évaluation.
 
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : travail en autonomie.
+
+Déroulé :
+- Étape 1 — Les mots à connaître (7 min)
+- Étape 2 — Le nombre de codes et le quantum (10 min)
+- Étape 3 — De la tension au code, et du code à la tension (10 min)
+- Étape 4 — Écrire un code en binaire et en hexadécimal (8 min)
+- Étape 5 — L'entraînement autocorrigé (15 min)
+- Étape 6 — Ce que je retiens, puis je dépose (5 min)
+
+Compétences et connaissances du programme :
+- 2.4.2c : Conversion Analogique/Numérique (CAN).
+- 5.3.1d : Convertisseurs analogique-numérique.
+- 2.4.3a : Encodage de l'information : binaire, hexadécimal, ASCII.
+
+Activité non notée : retour du professeur sur le travail déposé.
+
 === Travail à faire (à coller dans Pronote) ===
 Préparer l'évaluation CAN et CNA, pas à pas
 Une méthode, un exemple, puis à toi : en une heure, tu sais faire chaque calcul de l'évaluation.

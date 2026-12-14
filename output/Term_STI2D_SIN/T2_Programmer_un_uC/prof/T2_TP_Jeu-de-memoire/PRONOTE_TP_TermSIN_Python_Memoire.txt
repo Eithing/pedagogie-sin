@@ -4,3 +4,28 @@ T2 Traiter l'information par programme — TP : Écho, programmer un jeu de mém
 
 Description :
 T2, sur Wokwi en MicroPython, suite du jeu des réflexes : un jeu de mémoire à quatre couleurs (LED, boutons, buzzer), complété mission par mission : listes, append, boucle for, vérification de la réponse ; score, vitesse et amélioration personnelle en bonus. Noté /20.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (2 h 00 min) : travaux pratiques.
+
+Déroulé :
+- Contextualisation et Système Étudié
+- Mission 0 — Lancer le jeu (10 min)
+- Mission 1 — Lire le code (10 min)
+- Mission 2 — La séquence grandit (20 min)
+- Mission 3 — Montrer toute la séquence (25 min)
+- Mission 4 — Vérifier le joueur (35 min)
+- ★ Missions bonus : seulement si la mission 4 est validée
+- Bilan et Synthèse des Acquis
+
+Compétences et connaissances du programme :
+- CO5.8-SIN2 : Concevoir — Rechercher et écrire l'algorithme de fonctionnement puis programmer la réponse logicielle relative au traitement d'une problématique posée.
+- 2.4.3b : Algorithmique.
+- 4.3.5a : Bilan et nature des entrées/sorties. Structures de programmation. Fonctions logicielles. Méthodes et propriétés utiles en lien avec les bibliothèques logicielles choisies. Types de variables. Diagrammes de description.
+- 4.3.5b : Codage dans un langage spécifique. Règles d'écriture (organisation du code, commentaires, documentation, etc.).
+- 4.3.5c : Mise au point.
+
+Évaluation par compétences (niveaux : non acquis, en cours, acquis, maîtrisé) :
+- Lire un programme qui utilise des listes (2.4.3b)
+- Remplir et parcourir une liste (4.3.5a)
+- Programmer une vérification avec for, if et break (CO5.8-SIN2)

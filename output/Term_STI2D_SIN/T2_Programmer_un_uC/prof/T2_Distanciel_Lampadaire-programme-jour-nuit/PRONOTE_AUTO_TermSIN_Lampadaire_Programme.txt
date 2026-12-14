@@ -12,6 +12,26 @@ T2 Traiter l'information par programme — Travail à distance : du diagramme d'
 Description :
 T2 (distanciel, blocus) : premier programme du lampadaire en MicroPython sur Wokwi, guidé pas à pas : lire un capteur, comparer à un seuil, décider avec if / elif / else. Non noté, rendu obligatoire.
 
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : travail en autonomie.
+
+Déroulé :
+- Étape 1 — Ce que le programme doit faire (5 min)
+- Étape 2 — Démarrer dans Wokwi (10 min)
+- Étape 3 — Lire le programme : décider avec if et else (10 min)
+- Étape 4 — Programmer le jour et la nuit (15 min)
+- Étape 5 — Ajouter le piéton (10 min)
+- Étape 6 — Ce que je retiens, puis je dépose (5 min)
+
+Compétences et connaissances du programme :
+- CO5.8-SIN2 : Concevoir — Rechercher et écrire l'algorithme de fonctionnement puis programmer la réponse logicielle relative au traitement d'une problématique posée.
+- 2.4.3b : Algorithmique.
+- 4.3.5b : Codage dans un langage spécifique. Règles d'écriture (organisation du code, commentaires, documentation, etc.).
+- 4.3.5c : Mise au point.
+- 3.4.2b : Diagramme d'états, d'activités.
+
+Activité non notée : retour du professeur sur le travail déposé.
+
 === Travail à faire (à coller dans Pronote) ===
 Du diagramme d'états au programme — le jour et la nuit, pas à pas
 Le diagramme d'états dit ce que le lampadaire doit faire. Aujourd'hui, tu l'écris en programme, ligne par ligne.

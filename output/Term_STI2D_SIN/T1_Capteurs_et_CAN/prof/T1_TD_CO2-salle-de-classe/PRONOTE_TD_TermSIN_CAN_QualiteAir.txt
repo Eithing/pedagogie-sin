@@ -3,3 +3,21 @@ T1 Acquérir une grandeur physique — TD : mesurer le CO₂ d'une salle de clas
 
 Description :
 T1 : chaîne d'acquisition d'un capteur de CO₂ (sensibilité, quantum, résolution, code au seuil, conditionnement). TD noté.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : travaux dirigés.
+
+Déroulé :
+- Contextualisation et Système Étudié
+- Travail Demandé : 6 questions
+- Bilan et Synthèse des Acquis
+
+Compétences et connaissances du programme :
+- CO7.3-SIN1 : Expérimenter — Des moyens matériels d'acquisition, de traitement, de stockage et de restitution de l'information pour aider à la conception d'une chaîne d'information.
+- CO3.1 : Identifier et caractériser les fonctions et les constituants d'un produit ainsi que ses entrées/sorties.
+- 2.4.2a : Acquisition d'une grandeur physique (principe, démarches et méthodes, notions requises).
+- 2.4.2b : Conditionnement d'une grandeur électrique (mise en forme, amplification, filtrage).
+- 2.4.2c : Conversion Analogique/Numérique (CAN).
+- 2.4.3a : Encodage de l'information : binaire, hexadécimal, ASCII.
+
+Activité notée.

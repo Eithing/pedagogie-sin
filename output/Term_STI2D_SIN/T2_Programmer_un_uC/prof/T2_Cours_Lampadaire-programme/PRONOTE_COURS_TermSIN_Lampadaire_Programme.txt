@@ -4,3 +4,29 @@ T2 Traiter l'information par programme — Séance : du diagramme d'états au pr
 
 Description :
 T2, retour en présentiel : premier programme du lampadaire en MicroPython sur Wokwi (lire un capteur, comparer à un seuil, décider avec if / elif / else). Fiche d'activités notée /20.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : séance de cours.
+
+Prérequis :
+- T1 : code N d'un CAN, seuil en code
+- T2 : diagramme d'états du lampadaire (séance ou fiche du 6 novembre)
+
+Objectifs :
+- Traduire des règles de fonctionnement en conditions (if / elif / else)
+- Comparer une mesure à un seuil pour prendre une décision
+- Programmer et tester la commande d'une lampe sur un microcontrôleur simulé
+
+Déroulé :
+- Se poser la question (8 min) : présentation au tableau 3 min ; activité « Échauffement : que fait la lampe ? » 5 min, individuel
+- Décider avec if et else (12 min) : présentation au tableau 5 min ; activité « Lire avant d'écrire » 7 min, individuel
+- Programmer et tester (28 min) : présentation au tableau 7 min ; activité « Le jour et la nuit » 11 min, en binôme ; activité « Le piéton » 10 min, en binôme
+- Faire le bilan (7 min) : activité « Quiz de sortie » 3 min, individuel ; trace écrite 4 min
+
+Compétences et connaissances du programme :
+- CO5.8-SIN2 : Concevoir — Rechercher et écrire l'algorithme de fonctionnement puis programmer la réponse logicielle relative au traitement d'une problématique posée.
+- 2.4.3b : Algorithmique.
+- 4.3.5b : Codage dans un langage spécifique. Règles d'écriture (organisation du code, commentaires, documentation, etc.).
+- 4.3.5c : Mise au point.
+
+Activité non notée : évaluation formative, observation et questionnement oral pendant la séance.

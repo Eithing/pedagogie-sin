@@ -5,6 +5,21 @@ Internet — Interrogation à distance : paquets, routage et DNS
 Description :
 S1 Internet (distanciel, blocus) : interrogation notée /20, individuelle et sans IA, sur les paquets, les adresses IP, le DNS, le routage et TCP, avec des valeurs propres à chaque élève. Une heure au plus, rendu dans le Casier de l'ENT.
 
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : travail en autonomie.
+
+Déroulé :
+- Étape 1 — Connaissances (8 min)
+- Étape 2 — Adresses IP et DNS (10 min)
+- Étape 3 — Routage (10 min)
+- Étape 4 — Paquets et TCP (7 min)
+
+Compétences et connaissances du programme :
+- INT.1 : Protocole TCP/IP : paquets, routage des paquets
+- INT.2 : Adresses symboliques et serveurs DNS
+
+Activité notée.
+
 === Travail à faire (à coller dans Pronote) ===
 Interrogation à distance — Internet : paquets, routage et DNS
 Ton sujet dépend de ton jour de naissance : personne n'a exactement les mêmes réponses que toi.

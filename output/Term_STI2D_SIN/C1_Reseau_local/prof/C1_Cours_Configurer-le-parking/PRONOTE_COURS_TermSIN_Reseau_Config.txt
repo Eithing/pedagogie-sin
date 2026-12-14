@@ -4,3 +4,32 @@ C1 Mettre en réseau des objets — Séance notée : configurer le réseau du pa
 
 Description :
 C1, fin de séquence, heure commune D2 + D3, sur table, sans PC : attribuer une adresse IP à de nouvelles machines, remplir leur fiche de configuration (masque, passerelle), dépanner trois pings. Défis bonus pour ceux qui finissent tôt. Fiche notée /20.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : séance de cours.
+
+Prérequis :
+- C1 : les quatre règles de la séance du 27 novembre (la rue et le numéro, direct ou routeur, la passerelle, l'aller et le retour)
+
+Objectifs :
+- Choisir une adresse IP libre dans le bon réseau
+- Remplir la configuration complète d'une machine (adresse, masque, passerelle)
+- Trouver et corriger l'erreur de configuration qui fait échouer un ping
+
+Déroulé :
+- Présentation (10 min) : présentation au tableau 10 min
+- Mission 1 : une adresse pour chaque machine (10 min) : activité « Mission 1 : une adresse pour chaque machine » 10 min, individuel
+- Mission 2 : la fiche de configuration (9 min) : activité « Mission 2 : la fiche de configuration » 9 min, individuel
+- Mission 3 : les tickets de panne (15 min) : présentation au tableau 3 min ; activité « Mission 3 : les tickets de panne » 12 min, individuel
+- Bilan (11 min) : activité « Quiz de sortie » 6 min, individuel ; trace écrite 5 min
+
+Compétences et connaissances du programme :
+- 2.4.4b : Architecture d'un réseau informatique.
+- 3.4.3c : Configuration d'un réseau : routage de l'information ; adressage statique, dynamique.
+- 5.3.4a : Constituants d'un réseau.
+- CO3.2 : Identifier et caractériser l'agencement matériel et/ou logiciel d'un produit.
+
+Évaluation par compétences (niveaux : non acquis, en cours, acquis, maîtrisé) :
+- Choisir une adresse IP valide dans un réseau (3.4.3c)
+- Configurer le masque et la passerelle d'une machine (3.4.3c)
+- Diagnostiquer une panne de configuration réseau (3.4.3c)

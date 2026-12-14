@@ -3,3 +3,17 @@ S2 Le Web — Interrogation : l'essentiel du thème
 
 Description :
 S2 Le Web : interrogation courte de 30 min (45 min avec tiers-temps), sujets A et B, questions de compréhension : Internet et Web, HTML, URL, client / serveur, licences (lecture d'un tableau), moteurs, cookies. Notée.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (30 min) : évaluation.
+
+Compétences et connaissances du programme :
+- WEB.2 : Notions juridiques
+- WEB.3 : Hypertexte
+- WEB.4 : Langages HTML et CSS
+- WEB.5 : URL
+- WEB.7 : Modèle client/serveur
+- WEB.8 : Moteurs de recherche : principes et usages
+- WEB.9 : Paramètres de sécurité d'un navigateur
+
+Activité notée.

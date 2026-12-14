@@ -5,6 +5,26 @@ C1 Mettre en réseau des objets — Travail à distance : le réseau du parking 
 Description :
 C1 (distanciel, blocus) : constituants d'un réseau local (switch, routeur), adresses MAC et IPv4, masque /24, puis test d'un réseau par ping sur un simulateur sans compte. Non noté, rendu obligatoire.
 
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : travail en autonomie.
+
+Déroulé :
+- Étape 1 — La situation (5 min)
+- Étape 2 — Les constituants d'un réseau (12 min)
+- Étape 3 — Adresse IP et masque (15 min)
+- Étape 4 — Tester le réseau sur le simulateur (18 min)
+- Étape 5 — Ce que je retiens, puis je dépose (5 min)
+
+Compétences et connaissances du programme :
+- 2.4.4b : Architecture d'un réseau informatique.
+- 5.3.4a : Constituants d'un réseau.
+- 3.4.3c : Configuration d'un réseau : routage de l'information ; adressage statique, dynamique.
+- 2.4.3a : Encodage de l'information : binaire, hexadécimal, ASCII.
+- CO3.2 : Identifier et caractériser l'agencement matériel et/ou logiciel d'un produit.
+- CO7.3-SIN2 : Expérimenter — Des architectures matérielles et logicielles en réponse à une problématique posée.
+
+Activité non notée : retour du professeur sur le travail déposé.
+
 === Travail à faire (à coller dans Pronote) ===
 Le parking connecté — switch, routeur, adresses MAC et IP, masque
 40 places, 40 capteurs, un écran à l'accueil qui affiche « 37 places libres ». Comment les relier ?

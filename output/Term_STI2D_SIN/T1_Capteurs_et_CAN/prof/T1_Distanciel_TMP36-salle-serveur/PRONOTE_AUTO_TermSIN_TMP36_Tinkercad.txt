@@ -4,6 +4,29 @@ T1 Acquérir une grandeur physique — TP : température d'une salle serveur (TM
 Description :
 T1 (distanciel) : chaîne d'acquisition de température simulée sur Tinkercad, programmation de la conversion et d'une alerte à seuil. TP noté (CO7.3-SIN1, CO5.8-SIN2).
 
+=== Contenu détaillé (cahier de textes) ===
+Modalités (2 h 45 min) : travail en autonomie.
+
+Déroulé :
+- Étape 1 — Découvrir la situation (10 min)
+- Étape 2 — Prévoir par le calcul (25 min)
+- Étape 3 — Réaliser le montage et mesurer (30 min)
+- Étape 4 — Programmer la conversion (30 min)
+- Étape 5 — Mesurer et analyser les écarts (25 min)
+- Étape 6 — Déclencher l'alerte (15 min)
+- Étape 7 — Améliorer la résolution (20 min)
+- Étape 8 — Bilan et dépôt (10 min)
+
+Compétences et connaissances du programme :
+- CO7.3-SIN1 : Expérimenter — Des moyens matériels d'acquisition, de traitement, de stockage et de restitution de l'information pour aider à la conception d'une chaîne d'information.
+- CO5.8-SIN2 : Concevoir — Rechercher et écrire l'algorithme de fonctionnement puis programmer la réponse logicielle relative au traitement d'une problématique posée.
+- CO7.2 : Mettre en œuvre un scénario de validation devant intégrer un protocole d'essais, de mesures et/ou d'observations sur le prototype ou la maquette, interpréter les résultats et qualifier le produit.
+- 2.4.2a : Acquisition d'une grandeur physique (principe, démarches et méthodes, notions requises).
+- 2.4.2c : Conversion Analogique/Numérique (CAN).
+- 5.3.1d : Convertisseurs analogique-numérique.
+
+Activité notée.
+
 === Travail à faire (à coller dans Pronote) ===
 Surveiller la température d'une salle serveur — capteur TMP36 et CAN de l'Arduino
 Une alerte avant que les serveurs ne chauffent.

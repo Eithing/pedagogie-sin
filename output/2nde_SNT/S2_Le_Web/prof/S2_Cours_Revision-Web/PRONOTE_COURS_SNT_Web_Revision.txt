@@ -3,3 +3,30 @@ S2 Le Web — Séance : retour sur le TP « coulisses » et situations à analys
 
 Description :
 S2, classe entière, révision avant l'interrogation du 11 décembre : retour sur les erreurs du TP « coulisses d'une page », vrai / faux, puis quatre situations de la vie courante analysées en binôme et discutées en classe (lien piégé, licence d'une image, moteur de recherche, cookies et navigation privée). Fiche de révision distribuée. Non noté.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : séance de cours.
+
+Prérequis :
+- S2 : TP « coulisses d'une page » (20 et 27 novembre), séances du 20 et du 27 novembre
+
+Objectifs :
+- Corriger les erreurs fréquentes du TP « coulisses d'une page »
+- Analyser une situation de la vie courante avec les notions du thème (URL, https, licences, client / serveur, moteurs, cookies)
+- Justifier une réponse avec les mots du cours, à l'oral puis à l'écrit
+
+Déroulé :
+- Le contrat (3 min) : présentation au tableau 3 min
+- Retour sur le TP « coulisses » (11 min) : présentation au tableau 5 min ; activité « Vrai ou faux ? » 6 min, individuel
+- Quatre situations à analyser (36 min) : présentation au tableau 2 min ; activité « Le concours trop beau » 9 min, en binôme ; activité « La photo de l'affiche » 8 min, en binôme ; activité « Pas les mêmes résultats » 9 min, en binôme ; activité « Les baskets qui me suivent » 8 min, en binôme
+- Bilan (5 min) : trace écrite 5 min
+
+Compétences et connaissances du programme :
+- WEB.2 : Notions juridiques
+- WEB.4 : Langages HTML et CSS
+- WEB.5 : URL
+- WEB.7 : Modèle client/serveur
+- WEB.8 : Moteurs de recherche : principes et usages
+- WEB.9 : Paramètres de sécurité d'un navigateur
+
+Activité non notée : évaluation formative, observation et questionnement oral pendant la séance.

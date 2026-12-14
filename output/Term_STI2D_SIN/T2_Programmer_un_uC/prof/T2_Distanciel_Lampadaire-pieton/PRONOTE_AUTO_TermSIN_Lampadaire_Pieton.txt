@@ -5,6 +5,25 @@ T2 Traiter l'information par programme — TP à distance : le lampadaire qui vo
 Description :
 T2 (distanciel, blocus) : détecteur de présence, temporisation non bloquante, programmation et validation du diagramme d'états, amélioration personnelle et bilan énergétique, en MicroPython sur Wokwi. Rendu obligatoire.
 
+=== Contenu détaillé (cahier de textes) ===
+Modalités (3 h 00 min) : travail en autonomie.
+
+Déroulé :
+- Étape 1 — Reprendre le lampadaire avec mes valeurs (20 min)
+- Étape 2 — Le détecteur de présence et le temps (25 min)
+- Étape 3 — Programmer l'état PRÉSENCE (60 min)
+- Étape 4 — Valider par un protocole de test (30 min)
+- Étape 5 — Mon amélioration personnelle (30 min)
+- Étape 6 — Bilan énergétique, puis dépôt (15 min)
+
+Compétences et connaissances du programme :
+- CO5.8-SIN2 : Concevoir — Rechercher et écrire l'algorithme de fonctionnement puis programmer la réponse logicielle relative au traitement d'une problématique posée.
+- CO6.5-SIN1 : Interpréter les résultats d'une simulation et conclure sur la performance de la solution — Simulation d'un comportement informationnel faisant intervenir un ou plusieurs constituants matériels et/ou traitements logiciels simples d'une chaîne d'information.
+- CO7.3-SIN2 : Expérimenter — Des architectures matérielles et logicielles en réponse à une problématique posée.
+- 2.4.3b : Algorithmique.
+
+Activité notée.
+
 === Travail à faire (à coller dans Pronote) ===
 Le lampadaire qui voit les piétons — du diagramme d'états au programme validé
 Tu as déjà le jour et la nuit. Il manque le piéton : à toi de le programmer.

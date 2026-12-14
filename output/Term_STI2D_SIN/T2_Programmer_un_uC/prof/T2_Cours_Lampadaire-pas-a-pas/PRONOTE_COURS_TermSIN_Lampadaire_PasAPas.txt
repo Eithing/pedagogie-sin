@@ -18,3 +18,32 @@ T2 Traiter l'information par programme — Séance : le lampadaire pas à pas, d
 
 Description :
 T2, dernière heure sur la fiche « lampadaire pas à pas » (le crépuscule, if / elif / else), notée /20 et ramassée en fin d'heure. Ceux qui ont fini commencent la logique combinatoire en autonomie (simulateur de portes logiques, non noté).
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : séance de cours.
+
+Prérequis :
+- T1 : code N d'un CAN, seuil en code (N augmente quand il fait sombre)
+- T2 : diagramme d'états du lampadaire
+
+Objectifs :
+- Exécuter à la main un programme simple (boucle, if / else) sur des valeurs données
+- Repérer et corriger les trois erreurs les plus fréquentes en Python
+- Reconnaître une variable, une affectation, une condition et une boucle
+- Programmer, en suivant le professeur, le lampadaire jour / nuit sur Wokwi
+- Modifier un programme pour ajouter un cas (elif) à la bonne place
+
+Déroulé :
+- Pourquoi on programme (17 min) : présentation au tableau 10 min ; activité « Être le microcontrôleur » 7 min, individuel
+- Écrire sans erreur (8 min) : présentation au tableau 3 min ; activité « La chasse aux erreurs » 5 min, individuel
+- Programmer ensemble (14 min) : présentation au tableau 2 min ; activité « Le jour et la nuit, ensemble » 12 min, en binôme
+- Un cas de plus (9 min) : présentation au tableau 2 min ; activité « Variante : le crépuscule » 7 min, individuel
+- Faire le bilan (7 min) : activité « Quiz de sortie » 3 min, individuel ; trace écrite 4 min
+
+Compétences et connaissances du programme :
+- CO5.8-SIN2 : Concevoir — Rechercher et écrire l'algorithme de fonctionnement puis programmer la réponse logicielle relative au traitement d'une problématique posée.
+- 2.4.3b : Algorithmique.
+- 4.3.5b : Codage dans un langage spécifique. Règles d'écriture (organisation du code, commentaires, documentation, etc.).
+- 4.3.5c : Mise au point.
+
+Activité non notée : évaluation formative, observation et questionnement oral pendant la séance.

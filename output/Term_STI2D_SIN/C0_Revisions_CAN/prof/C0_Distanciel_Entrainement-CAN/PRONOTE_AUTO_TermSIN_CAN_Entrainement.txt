@@ -4,6 +4,22 @@ C0 Révisions et CAN en classe commune — Entraînement autocorrigé sur le CAN
 Description :
 C0 (distanciel, heure commune) : entraînement sur le CAN avec un outil autocorrigé (valeurs propres à chaque élève, méthode affichée en cas d'erreur), puis rédaction détaillée de deux exercices. Non noté, rendu obligatoire.
 
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : travail en autonomie.
+
+Déroulé :
+- Étape 1 — Revoir les méthodes (10 min)
+- Étape 2 — S'entraîner avec l'outil (30 min)
+- Étape 3 — Rédiger deux exercices en entier (10 min)
+- Étape 4 — Déposer (5 min)
+
+Compétences et connaissances du programme :
+- 2.4.2c : Conversion Analogique/Numérique (CAN).
+- 2.4.3a : Encodage de l'information : binaire, hexadécimal, ASCII.
+- 5.3.1d : Convertisseurs analogique-numérique.
+
+Activité non notée : retour du professeur sur le travail déposé.
+
 === Travail à faire (à coller dans Pronote) ===
 Entraînement CAN — des exercices à tes valeurs, corrigés en direct
 Douze exercices, tes propres valeurs, une correction immédiate. Objectif : être prêt pour l'interrogation au retour.

@@ -4,7 +4,7 @@ import path from 'node:path';
 import * as yaml from 'js-yaml';
 import { lireDocument, valider, appliquerSujet, estNote } from './document.mjs';
 import { verifierFormules, RACINE } from './render.mjs';
-import { validerSeance } from './seance.mjs';
+import { validerSeance, MODALITES } from './seance.mjs';
 import { validerProgression } from './progression.mjs';
 import { validerGrille, insererGrille } from './grille.mjs';
 
@@ -98,15 +98,107 @@ export function textesPronote(meta, nom, config) {
     description: [meta.accroche, note].filter(Boolean).join(' '),
   }];
 }
-export function fichierPronote(meta, nom, config) {
-  const blocs = textesPronote(meta, nom, config).map((t) => [
+export function fichierPronote(meta, nom, config, { corps, seance } = {}) {
+  const textes = textesPronote(meta, nom, config);
+  const blocs = textes.map((t) => [
     t.pour ? `=== ${t.pour} ===` : null,
     'Titre de la séance :', t.titre, '',
     'Description :', t.description,
   ].filter((l) => l != null).join('\r\n'));
+  if (!['revision'].includes(meta.type)) blocs.push(contenuDetaille(meta, textes, config, corps, seance));
   if (meta.type === 'autonomie') blocs.push(travailAFaire(meta, nom));
   // BOM UTF-8 et fins de ligne Windows : le fichier s'ouvre proprement dans le Bloc-notes
   return '﻿' + blocs.join('\r\n\r\n') + '\r\n';
+}
+
+// Libellés officiels (referentiels/bo/*.yaml) par identifiant : « texte » d'une compétence, « contenu » d'une connaissance
+let libellesBo;
+function libelleBo(id, classe) {
+  if (!libellesBo) {
+    libellesBo = {};
+    const dossier = path.join(RACINE, 'referentiels', 'bo');
+    for (const f of fs.readdirSync(dossier).filter((f) => f.endsWith('.yaml'))) {
+      const m = new Map();
+      const parcourir = (n) => {
+        if (Array.isArray(n)) return n.forEach(parcourir);
+        if (!n || typeof n !== 'object') return;
+        if (n.id != null && (n.texte || n.contenu) && !m.has(String(n.id))) m.set(String(n.id), n.texte ?? n.contenu);
+        Object.values(n).forEach(parcourir);
+      };
+      parcourir(yaml.load(fs.readFileSync(path.join(dossier, f), 'utf8')));
+      libellesBo[f] = m;
+    }
+  }
+  // Le programme de la classe d'abord (SNT pour la 2nde), puis les autres
+  const fichiers = Object.keys(libellesBo).sort((a, b) => Number(!/snt/i.test(classe) === /snt/i.test(a)) - Number(!/snt/i.test(classe) === /snt/i.test(b)));
+  for (const f of fichiers) if (libellesBo[f].has(String(id))) return libellesBo[f].get(String(id));
+  return null;
+}
+
+// Texte brut pour Pronote : sans balises Markdown
+const brut = (t) => String(t).replace(/\*\*|__|`/g, '').replace(/\[\[([^\]]+)\]\]/g, '$1').replace(/\{[^}]*\}/g, '').trim();
+
+// Déroulé automatique : phases d'une séance (cours), ou sections « ## » du document (TP, TD, autonomie)
+function derouleAuto(meta, corps, seance) {
+  if (seance?.etapes?.length) {
+    const phases = [];
+    for (const e of seance.etapes) {
+      if (e.type === 'phase' || !phases.length) phases.push({ titre: e.type === 'phase' ? e.titre : 'Lancement', expose: 0, activites: [], retenir: 0 });
+      const p = phases.at(-1);
+      if (e.type === 'expose') p.expose += e.duree;
+      else if (e.type === 'activite') p.activites.push(e);
+      else if (e.type === 'retenir') p.retenir += e.duree;
+    }
+    return phases.map((p) => {
+      const parts = [
+        p.expose ? `présentation au tableau ${p.expose} min` : null,
+        ...p.activites.map((a) => `activité « ${brut(a.titre)} » ${a.duree} min${a.modalite ? `, ${MODALITES[a.modalite]}` : ''}`),
+        p.retenir ? `trace écrite ${p.retenir} min` : null,
+      ].filter(Boolean);
+      const total = p.expose + p.retenir + p.activites.reduce((s, a) => s + a.duree, 0);
+      return total ? `${brut(p.titre)} (${total} min) : ${parts.join(' ; ')}` : null;
+    }).filter(Boolean);
+  }
+  // TP, TD, autonomie : les missions ou étapes (« ### ») si le document en a, sinon les sections (« ## »)
+  const lignes = (corps ?? '').split('\n');
+  const nQuestions = lignes.filter((l) => /^::: question\b/.test(l)).length;
+  const propre = (t) => brut(t).replace(/^\d+\.\s*/, '').replace(/\s*&\s*/g, ' et ');
+  const sections = lignes.filter((l) => /^## /.test(l)).map((l) => propre(l.slice(3)))
+    .filter((t) => !/^(barème|bareme|correction|corrigé|annexe)/i.test(t));
+  const missions = lignes.filter((l) => /^### /.test(l)).map((l) => propre(l.slice(4)));
+  if (missions.length) {
+    return [sections.find((t) => /contexte|contextualisation/i.test(t)) ?? null, ...missions,
+      sections.find((t) => /bilan|synthèse/i.test(t)) ?? null].filter(Boolean);
+  }
+  return sections.map((t) => (/travail demandé|activité/i.test(t) && nQuestions ? `${t} : ${nQuestions} questions` : t));
+}
+
+// Contenu détaillé de la séance, pour le cahier de textes et l'inspection : modalités, objectifs, déroulé,
+// compétences et connaissances du programme (libellés officiels), évaluation.
+// Le champ « pronote: » peut fournir « objectifs: » et « deroule: » (listes) pour remplacer le texte tiré de la fiche,
+// par exemple pour garder un vocabulaire scolaire quand la fiche élève est habillée d'un thème.
+function contenuDetaille(meta, textes, config, corps, seance) {
+  const champ = (k) => textes.find((t) => t[k])?.[k];
+  const puces = (v) => [].concat(v ?? []).map((t) => `- ${brut(t)}`);
+  const type = { tp: 'travaux pratiques', td: 'travaux dirigés', cours: 'séance de cours', autonomie: 'travail en autonomie', cadrage: 'cadrage', evaluation: 'évaluation' }[meta.type] ?? meta.type;
+  const classe = dossierClasse(meta, config);
+  const grille = [].concat(meta.grille ?? []);
+  const evaluation = grille.length
+    ? ['Évaluation par compétences (niveaux : non acquis, en cours, acquis, maîtrisé) :', ...grille.map((c) => `- ${brut(c.competence)}${c.bo ? ` (${c.bo})` : ''}`)]
+    : [estNote(meta) && meta.type !== 'cours' ? 'Activité notée.'
+      : meta.type === 'autonomie' ? 'Activité non notée : retour du professeur sur le travail déposé.'
+        : 'Activité non notée : évaluation formative, observation et questionnement oral pendant la séance.'];
+  const deroule = champ('deroule') ?? derouleAuto(meta, corps, seance);
+  return [
+    '=== Contenu détaillé (cahier de textes) ===',
+    `Modalités${meta.duree ? ` (${meta.duree})` : ''} : ${champ('modalites') ? brut(champ('modalites')) : `${type}.`}`,
+    ...(meta.prerequis ? ['', 'Prérequis :', ...puces(meta.prerequis)] : []),
+    ...((champ('objectifs') ?? meta.objectifs) ? ['', 'Objectifs :', ...puces(champ('objectifs') ?? meta.objectifs)] : []),
+    ...(deroule.length ? ['', 'Déroulé :', ...puces(deroule)] : []),
+    ...(meta.competences ? ['', 'Compétences et connaissances du programme :',
+      ...[].concat(meta.competences).map((c) => `- ${c}${libelleBo(c, classe) ? ` : ${libelleBo(c, classe)}` : ''}`)] : []),
+    '', ...evaluation,
+  ].join('\r\n');
 }
 
 // « Travail à faire » d'un travail en autonomie, tiré de la fiche : documents à joindre, consignes, rendu, aide

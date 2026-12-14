@@ -4,3 +4,30 @@ C1 Mettre en réseau des objets — Séance : relier deux réseaux, le routeur e
 
 Description :
 C1, heure commune D2 + D3, retour en présentiel : rôle du routeur, adresse de réseau et masque /24, passerelle par défaut ; configuration et dépannage de deux réseaux sur un simulateur projeté, prévisions et explications sur papier. Fiche d'activités notée /20.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : séance de cours.
+
+Prérequis :
+- C1 : switch, routeur, adresses MAC et IP, masque (séance du parking connecté)
+
+Objectifs :
+- Déterminer si deux machines sont dans le même réseau à partir du masque /24
+- Expliquer le rôle du routeur et de la passerelle par défaut
+- Configurer deux réseaux reliés par un routeur et les tester par ping
+- Diagnostiquer une erreur de passerelle
+
+Déroulé :
+- Se poser la question (10 min) : présentation au tableau 3 min ; activité « Même réseau ? » 7 min, individuel
+- La passerelle (13 min) : présentation au tableau 4 min ; activité « Trouver la passerelle » 9 min, individuel
+- Configurer et dépanner (23 min) : présentation au tableau 3 min ; activité « Configurer et tester » 14 min, individuel ; activité « Trouver la panne » 6 min, individuel
+- Faire le bilan (9 min) : activité « Quiz de sortie » 4 min, individuel ; trace écrite 5 min
+
+Compétences et connaissances du programme :
+- 2.4.4b : Architecture d'un réseau informatique.
+- 5.3.4a : Constituants d'un réseau.
+- 3.4.3c : Configuration d'un réseau : routage de l'information ; adressage statique, dynamique.
+- CO3.2 : Identifier et caractériser l'agencement matériel et/ou logiciel d'un produit.
+- CO7.3-SIN2 : Expérimenter — Des architectures matérielles et logicielles en réponse à une problématique posée.
+
+Activité non notée : évaluation formative, observation et questionnement oral pendant la séance.

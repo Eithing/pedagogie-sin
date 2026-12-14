@@ -3,3 +3,39 @@ S2 Le Web — Séance : panique à la MDL, l'escape game du Web
 
 Description :
 S2, classe entière, révision par équipes avant l'interrogation du 4 décembre : cinq énigmes (lien piégé, journal d'un serveur, page HTML cassée, licence d'une image, cookies tiers et publicité) et un verrou final sur l'histoire du Web. Fiche d'activités notée /20.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : séance de cours.
+
+Prérequis :
+- S2 : séance de synthèse du 20 novembre et fiche de révision
+
+Objectifs :
+- Repérer un lien piégé en lisant le serveur d'une URL
+- Lire un dialogue HTTP (requêtes GET, codes 200 et 404) et distinguer client et serveur
+- Prévoir l'affichage d'un code HTML et CSS, et le corriger
+- Choisir une image selon sa licence Creative Commons
+- Distinguer cookie du site et cookie tiers, résultat sponsorisé et résultat naturel
+
+Déroulé :
+- L'alerte (5 min) : présentation au tableau 5 min
+- Énigme 1 : le lien piégé (7 min) : activité « Énigme 1 : le lien piégé » 7 min, en groupe
+- Énigme 2 : le journal du serveur (8 min) : activité « Énigme 2 : le journal du serveur » 8 min, en groupe
+- Énigme 3 : la page cassée (9 min) : activité « Énigme 3 : la page cassée » 9 min, en groupe
+- Énigme 4 : l'image de l'affiche (7 min) : activité « Énigme 4 : l'image de l'affiche » 7 min, en groupe
+- Énigme 5 : les cookies et le moteur (7 min) : activité « Énigme 5 : les cookies et le moteur » 7 min, en groupe
+- Le verrou final (6 min) : activité « Le verrou final » 6 min, en groupe
+- Faire le bilan (6 min) : présentation au tableau 2 min ; trace écrite 4 min
+
+Compétences et connaissances du programme :
+- WEB.1 : Repères historiques
+- WEB.2 : Notions juridiques
+- WEB.3 : Hypertexte
+- WEB.4 : Langages HTML et CSS
+- WEB.5 : URL
+- WEB.6 : Requête HTTP
+- WEB.7 : Modèle client/serveur
+- WEB.8 : Moteurs de recherche : principes et usages
+- WEB.9 : Paramètres de sécurité d'un navigateur
+
+Activité non notée : évaluation formative, observation et questionnement oral pendant la séance.

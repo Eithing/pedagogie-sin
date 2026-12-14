@@ -5,6 +5,22 @@ Internet — Révision facultative : préparer l'évaluation, pas à pas
 Description :
 S1 Internet : révision guidée et facultative des paquets, des protocoles IP et TCP, des adresses IPv4, du DNS et du routage, avec méthodes, exemples résolus et exercices corrigés, à faire en autonomie avant l'évaluation.
 
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : travail en autonomie.
+
+Déroulé :
+- Étape 1 — Les paquets, IP et TCP (12 min)
+- Étape 2 — Reconnaître une adresse IPv4 (10 min)
+- Étape 3 — Le DNS, l'annuaire d'Internet (10 min)
+- Étape 4 — Le routage (15 min)
+- Étape 5 — Les commandes, puis je fais le point (8 min)
+
+Compétences et connaissances du programme :
+- INT.1 : Protocole TCP/IP : paquets, routage des paquets
+- INT.2 : Adresses symboliques et serveurs DNS
+
+Activité non notée : retour du professeur sur le travail déposé.
+
 === Travail à faire (à coller dans Pronote) ===
 Préparer l'évaluation sur Internet, pas à pas
 Une méthode, un exemple, puis à toi : en une heure, tu sais répondre à chaque question de l'évaluation.

@@ -437,16 +437,6 @@
     "Term_STI2D_SIN/T2_Programmer_un_uC/prof/T2_Cours_Panneau-du-parking/PRONOTE_COURS_TermSIN_Conditions_Parking.txt",
     "Term_STI2D_SIN/T2_Programmer_un_uC/prof/T2_Cours_Panneau-du-parking/GRILLE_COURS_TermSIN_Conditions_Parking.xlsx"
   ],
-  "sources/cours/COURS_TermSIN_Guirlande_Noel.md": [
-    "Term_STI2D_SIN/T2_Programmer_un_uC/eleve/T2_Cours_Guirlande-de-Noel/ELEVE_COURS_TermSIN_Guirlande_Noel.pdf",
-    "Term_STI2D_SIN/T2_Programmer_un_uC/prof/T2_Cours_Guirlande-de-Noel/PROF_COURS_TermSIN_Guirlande_Noel.pdf",
-    "Term_STI2D_SIN/T2_Programmer_un_uC/prof/T2_Cours_Guirlande-de-Noel/DEROULE_COURS_TermSIN_Guirlande_Noel.pdf",
-    "Term_STI2D_SIN/T2_Programmer_un_uC/slides/T2_Cours_Guirlande-de-Noel/COURS_TermSIN_Guirlande_Noel.html",
-    "Term_STI2D_SIN/T2_Programmer_un_uC/slides/T2_Cours_Guirlande-de-Noel/SLIDES_COURS_TermSIN_Guirlande_Noel.pdf",
-    "Term_STI2D_SIN/T2_Programmer_un_uC/prof/T2_Cours_Guirlande-de-Noel/PRONOTE_COURS_TermSIN_Guirlande_Noel.txt",
-    "Term_STI2D_SIN/T2_Programmer_un_uC/eleve/T2_Cours_Guirlande-de-Noel/diagram_guirlande.json",
-    "Term_STI2D_SIN/T2_Programmer_un_uC/eleve/T2_Cours_Guirlande-de-Noel/guirlande.py"
-  ],
   "sources/cours/COURS_TermSIN_Neons_Tuning.md": [
     "Term_STI2D_SIN/T2_Programmer_un_uC/eleve/T2_Cours_Neons-de-la-voiture/ELEVE_COURS_TermSIN_Neons_Tuning.pdf",
     "Term_STI2D_SIN/T2_Programmer_un_uC/prof/T2_Cours_Neons-de-la-voiture/PROF_COURS_TermSIN_Neons_Tuning.pdf",

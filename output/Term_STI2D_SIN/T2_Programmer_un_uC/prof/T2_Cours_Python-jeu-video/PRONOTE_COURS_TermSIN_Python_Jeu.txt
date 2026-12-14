@@ -4,3 +4,31 @@ T2 Traiter l'information par programme — Séance : Python, le moteur des jeux 
 
 Description :
 T2, au tableau et sur table, sans PC : les bases de Python vues à travers un jeu vidéo (points de vie, game over, boucle de jeu, hasard), exécution à la main et tournoi des bugs, avant le TP « jeu des réflexes ». Non noté.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : séance de cours.
+
+Prérequis :
+- T2 : le lampadaire en MicroPython (if / else sur un seuil)
+
+Objectifs :
+- Utiliser une variable pour garder une valeur qui change (points de vie, score)
+- Prévoir ce que fait un if / elif / else, et choisir l'ordre des cas
+- Exécuter à la main une boucle while avec un tirage au hasard
+- Repérer les trois erreurs d'écriture les plus fréquentes
+
+Déroulé :
+- Présentation (4 min) : présentation au tableau 4 min
+- Outil 1 : la variable (9 min) : présentation au tableau 4 min ; activité « Le combat » 5 min, individuel
+- Outil 2 : si… sinon (11 min) : présentation au tableau 4 min ; activité « Ce que dit l'écran » 7 min, en binôme
+- Outil 3 : la boucle (12 min) : présentation au tableau 4 min ; activité « Joue la partie à la main » 8 min, en binôme
+- Les pièges (10 min) : présentation au tableau 3 min ; activité « Le tournoi des bugs » 7 min, en groupe
+- Bilan (9 min) : activité « Quiz de sortie » 5 min, individuel ; trace écrite 4 min
+
+Compétences et connaissances du programme :
+- CO5.8-SIN2 : Concevoir — Rechercher et écrire l'algorithme de fonctionnement puis programmer la réponse logicielle relative au traitement d'une problématique posée.
+- 2.4.3b : Algorithmique.
+- 4.3.5a : Bilan et nature des entrées/sorties. Structures de programmation. Fonctions logicielles. Méthodes et propriétés utiles en lien avec les bibliothèques logicielles choisies. Types de variables. Diagrammes de description.
+- 4.3.5b : Codage dans un langage spécifique. Règles d'écriture (organisation du code, commentaires, documentation, etc.).
+
+Activité non notée : évaluation formative, observation et questionnement oral pendant la séance.

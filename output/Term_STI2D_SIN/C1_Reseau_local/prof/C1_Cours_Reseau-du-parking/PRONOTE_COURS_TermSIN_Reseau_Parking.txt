@@ -3,3 +3,33 @@ C1 Mettre en réseau des objets — Séance : le réseau du parking connecté (c
 
 Description :
 C1, heure commune D2 + D3, retour en présentiel : constituants d'un réseau local (switch, routeur), adresses MAC et IPv4, masque /24, puis construction du réseau sur Filius et test par ping. Non noté ; échauffement CAN avant l'interrogation du 13 novembre.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : séance de cours.
+
+Prérequis :
+- SNT : adresse IPv4, paquets, routeurs
+- T1 : binaire et hexadécimal
+
+Objectifs :
+- Distinguer le rôle d'un switch et d'un routeur dans un réseau local
+- Distinguer l'adresse physique (MAC) et l'adresse logique (IPv4)
+- Déterminer si deux machines sont sur le même réseau à l'aide du masque
+- Configurer un réseau simulé sur Filius et le tester avec la commande ping
+
+Déroulé :
+- Se poser la question (9 min) : présentation au tableau 4 min ; activité « Échauffement CAN » 5 min, individuel
+- Les constituants d'un réseau local (10 min) : présentation au tableau 4 min ; activité « Lire le schéma du parking » 6 min, en binôme
+- Adresse IP et masque (11 min) : présentation au tableau 4 min ; activité « Adresser le parking » 7 min, en binôme
+- Simuler le réseau (16 min) : activité « Le réseau du parking sur Filius » 16 min, en binôme
+- Faire le bilan (9 min) : activité « Quiz de sortie » 4 min, individuel ; trace écrite 5 min
+
+Compétences et connaissances du programme :
+- 2.4.4b : Architecture d'un réseau informatique.
+- 5.3.4a : Constituants d'un réseau.
+- 3.4.3c : Configuration d'un réseau : routage de l'information ; adressage statique, dynamique.
+- 2.4.3a : Encodage de l'information : binaire, hexadécimal, ASCII.
+- CO3.2 : Identifier et caractériser l'agencement matériel et/ou logiciel d'un produit.
+- CO7.3-SIN2 : Expérimenter — Des architectures matérielles et logicielles en réponse à une problématique posée.
+
+Activité non notée : évaluation formative, observation et questionnement oral pendant la séance.

@@ -4,3 +4,29 @@ T2 Traiter l'information par programme — Séance : la minuterie du lampadaire 
 
 Description :
 T2, fin de séquence : 15 min de cours au tableau (compter le temps avec time.time(), pourquoi sleep bloque la carte), puis 30 min : exécuter la minuterie à la main, tournoi des bugs, programmer et tester la minuterie sur Wokwi. Fiche notée /20, avec visas du professeur.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : séance de cours.
+
+Prérequis :
+- T2 : variable, if / elif / else, grand N = nuit (séances « lampadaire » précédentes)
+
+Objectifs :
+- Mesurer une durée dans un programme avec l'heure de la carte (time.time())
+- Expliquer pourquoi time.sleep() bloque la carte, et le chronomètre non
+- Exécuter à la main une minuterie et prévoir l'état de la lampe
+- Programmer, tester et mettre au point la minuterie sur Wokwi
+
+Déroulé :
+- Présentation (5 min) : présentation au tableau 5 min
+- 15 minutes de cours (15 min) : présentation au tableau 11 min ; activité « Question éclair : le chronomètre » 2 min, individuel ; activité « Question éclair : le vigile qui dort » 2 min, individuel
+- 30 minutes pour programmer (30 min) : activité « Étape 1 : la minuterie à la main » 8 min, individuel ; activité « Étape 2 : le tournoi des bugs » 5 min, individuel ; activité « Étape 3 : programmer sur Wokwi » 17 min, en binôme
+- Bilan (5 min) : présentation au tableau 1 min ; trace écrite 4 min
+
+Compétences et connaissances du programme :
+- CO5.8-SIN2 : Concevoir — Rechercher et écrire l'algorithme de fonctionnement puis programmer la réponse logicielle relative au traitement d'une problématique posée.
+- 2.4.3b : Algorithmique.
+- 4.3.5a : Bilan et nature des entrées/sorties. Structures de programmation. Fonctions logicielles. Méthodes et propriétés utiles en lien avec les bibliothèques logicielles choisies. Types de variables. Diagrammes de description.
+- 4.3.5c : Mise au point.
+
+Activité non notée : évaluation formative, observation et questionnement oral pendant la séance.

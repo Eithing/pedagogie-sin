@@ -92,6 +92,13 @@ court: [nom court, 2 à 4 mots]   # nom du dossier du document : <séquence>_<Ty
 pronote:                          # cahier de textes : prof/<dossier>/PRONOTE_<nom>.txt
   titre: "T1 Acquérir une grandeur physique — TP : …"
   description: "1 à 2 lignes : séquence, modalité, notions, noté ou non."
+  # Facultatif : le fichier contient aussi un « Contenu détaillé » pour le cahier de textes et l'inspection
+  # (modalités, prérequis, objectifs, déroulé, compétences avec leur libellé du BO, évaluation), tiré de la fiche.
+  # Ces champs le remplacent quand la fiche est habillée d'un thème (jeu, voiture…) : vocabulaire scolaire,
+  # notions et démarche seulement.
+  modalites: "TP guidé en binôme sur simulateur…"
+  objectifs: ["…"]
+  deroule: ["Introduction (3 min) : …", "Activité 1 (8 min, binôme) : …"]
 type: [tp / td / cadrage]
 duree: [X h YY min]
 bareme: 20

@@ -142,7 +142,7 @@ async function construire(fichier, config, manifeste) {
   if (!progression && doc.meta.type !== 'contexte') {
     const cible = path.join(dossierDe(doc.meta, nom, config, 'prof'), `PRONOTE_${nom}.txt`);
     fs.mkdirSync(path.dirname(cible), { recursive: true });
-    fs.writeFileSync(cible, fichierPronote(doc.meta, nom, config));
+    fs.writeFileSync(cible, fichierPronote(doc.meta, nom, config, { corps: doc.corps, seance: seance?.seance }));
     produits.push(cible);
     console.log(`    → ${relSortie(cible)}`);
   }

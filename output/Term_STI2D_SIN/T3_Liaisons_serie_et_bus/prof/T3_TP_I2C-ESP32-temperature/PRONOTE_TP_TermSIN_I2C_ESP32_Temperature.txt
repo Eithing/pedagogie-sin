@@ -3,3 +3,26 @@ T3 Faire dialoguer les constituants — TP : température d'une chambre froide p
 
 Description :
 T3 : acquisition d'une température par un capteur numérique sur bus I2C avec un ESP32, au service d'une surveillance HACCP. TP noté.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (3 h 00 min) : travaux pratiques.
+
+Déroulé :
+- Contextualisation et Système Étudié
+- 2 La solution étudiée
+- 3 Documents ressources
+- Partie A — Analyse de la chaîne d'information et du bus I2C (≈ 35 min)
+- Partie B — Mise en œuvre et observation du bus (≈ 35 min)
+- Partie C — Conversion de la donnée brute (≈ 25 min)
+- Partie D — Programmation de l'acquisition et de l'alarme (≈ 55 min)
+- Partie E — Validation expérimentale (≈ 30 min)
+- Bilan et Synthèse des Acquis
+
+Compétences et connaissances du programme :
+- CO5.8-SIN1 : Concevoir — Proposer/choisir l'architecture d'une solution logicielle et matérielle au regard de la définition d'un produit.
+- CO5.8-SIN2 : Concevoir — Rechercher et écrire l'algorithme de fonctionnement puis programmer la réponse logicielle relative au traitement d'une problématique posée.
+- CO7.3-SIN1 : Expérimenter — Des moyens matériels d'acquisition, de traitement, de stockage et de restitution de l'information pour aider à la conception d'une chaîne d'information.
+- CO3.3 : Identifier et caractériser le fonctionnement temporel d'un produit ou d'un processus.
+- CO7.2 : Mettre en œuvre un scénario de validation devant intégrer un protocole d'essais, de mesures et/ou d'observations sur le prototype ou la maquette, interpréter les résultats et qualifier le produit.
+
+Activité notée.

@@ -12,6 +12,22 @@ T1 Acquérir une grandeur physique — Le CAN pas à pas (remédiation, D2 + D3)
 Description :
 T1 (distanciel, heure commune) : remédiation sur la conversion analogique-numérique (quantum, code N, binaire et hexadécimal), avec un simulateur de CAN. Non noté, rendu obligatoire.
 
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : travail en autonomie.
+
+Déroulé :
+- Étape 1 — À quoi sert un CAN ? (5 min)
+- Étape 2 — Les marches de l'escalier : n bits et quantum q (15 min)
+- Étape 3 — De la tension au code, et retour (15 min)
+- Étape 4 — Écrire le code en binaire et en hexadécimal (10 min)
+- Étape 5 — Choisir son CAN, puis je fais le bilan (10 min)
+
+Compétences et connaissances du programme :
+- 2.4.2c : Conversion Analogique/Numérique (CAN).
+- 5.3.1d : Convertisseurs analogique-numérique.
+
+Activité non notée : retour du professeur sur le travail déposé.
+
 === Travail à faire (à coller dans Pronote) ===
 Le CAN pas à pas — de la tension au code
 Une idée à la fois, un exemple résolu, puis à toi. Le simulateur te dit si tu as juste.

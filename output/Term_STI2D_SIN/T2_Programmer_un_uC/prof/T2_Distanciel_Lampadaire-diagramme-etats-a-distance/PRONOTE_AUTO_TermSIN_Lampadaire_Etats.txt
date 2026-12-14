@@ -5,6 +5,26 @@ T2 Traiter l'information par programme — Travail à distance : le lampadaire a
 Description :
 T2 (distanciel, blocus) : reprise du CAN sur le capteur de lumière d'un lampadaire (quantum, seuil, code N), puis description de son comportement par un diagramme d'états. Non noté, rendu obligatoire.
 
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : travail en autonomie.
+
+Déroulé :
+- Étape 1 — La situation et trois questions pour démarrer (8 min)
+- Étape 2 — Du capteur au nombre : régler le seuil (17 min)
+- Étape 3 — Décrire un comportement : le diagramme d'états (12 min)
+- Étape 4 — Je vérifie, puis je déroule un scénario (13 min)
+- Étape 5 — Ce que je retiens, puis je dépose (5 min)
+
+Compétences et connaissances du programme :
+- 2.4.2c : Conversion Analogique/Numérique (CAN).
+- 2.4.3a : Encodage de l'information : binaire, hexadécimal, ASCII.
+- 3.4.2b : Diagramme d'états, d'activités.
+- 1.2.2d : Spécification technique, conception de l'architecture. États, séquences. Fonctionnalités, structure physique, flux internes/externes.
+- CO4.2 : Décrire le fonctionnement et/ou l'exploitation d'un produit en utilisant l'outil de description le plus pertinent.
+- CO3.3 : Identifier et caractériser le fonctionnement temporel d'un produit ou d'un processus.
+
+Activité non notée : retour du professeur sur le travail déposé.
+
 === Travail à faire (à coller dans Pronote) ===
 Le lampadaire autonome — seuil jour / nuit et diagramme d'états
 Douze lampadaires allumés toute la nuit pour une allée vide. Tu vas leur apprendre à décider seuls.

@@ -16,7 +16,7 @@
   header h1 { font-size: 16px; margin: 0 8px 0 0; color: var(--accent-fonce); }
   .espace { flex: 1; }
   button, label.bouton { font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--bord); background: var(--carte); cursor: pointer; }
-  button.principal { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  button.principal { background: var(--accent); border-color: var(--accent); color: #fff; }
   button:hover, label.bouton:hover { filter: brightness(0.95); }
   main { flex: 1; display: grid; grid-template-columns: 3fr 2fr; gap: 12px; padding: 12px 16px; min-height: 0; }
   .panneau { display: flex; flex-direction: column; min-height: 0; background: var(--carte); border: 1px solid var(--bord); border-radius: 8px; overflow: hidden; }
@@ -25,9 +25,25 @@
   .onglet button { border: 0; border-radius: 0; background: transparent; padding: 8px 12px; color: var(--doux); }
   .onglet.actif button.nom { color: var(--accent-fonce); font-weight: 700; box-shadow: inset 0 -3px 0 var(--accent); }
   .onglet button.fermer { padding: 8px 8px 8px 0; color: #94a3b8; }
-  .onglets button.ajout { border: 0; border-radius: 0; background: transparent; padding: 8px 12px; color: var(--accent-fonce); font-weight: 600; }
+  .onglets button.ajout { border: 0; border-radius: 0; background: transparent; padding: 8px 12px; color: var(--accent-fonce); }
   .titre-panneau { display: flex; justify-content: space-between; padding: 8px 14px; font-weight: 700; color: var(--doux); border-bottom: 1px solid var(--bord); font-size: 14px; }
-  textarea { flex: 1; width: 100%; border: 0; resize: none; padding: 12px; font: 14px/1.5 Consolas, "Courier New", monospace; background: var(--code); color: var(--code-texte); tab-size: 2; outline: none; white-space: pre; }
+  /* Zone de code : la zone de texte (transparente) est posee sur un calque colore qui suit le defilement */
+  .editeur { flex: 1; position: relative; min-height: 0; background: var(--code); }
+  .editeur textarea, .editeur pre { position: absolute; inset: 0; margin: 0; padding: 12px; border: 0;
+    font: 14px/1.5 Consolas, "Courier New", monospace; tab-size: 2; white-space: pre; overflow-wrap: normal; }
+  .editeur textarea { width: 100%; height: 100%; resize: none; outline: none; background: transparent;
+    color: transparent; caret-color: #f8fafc; overflow: auto; z-index: 1; }
+  .editeur textarea::selection { background: rgba(96, 165, 250, 0.35); color: transparent; }
+  .editeur pre { overflow: hidden; color: var(--code-texte); pointer-events: none; }
+  .editeur pre code { display: block; font: inherit; will-change: transform; }
+  .t-mot { color: #c084fc; }        /* local, function, if, then, end, return... */
+  .t-fonc { color: #60a5fa; }                         /* nom d'une fonction ou d'une methode */
+  .t-base { color: #22d3ee; }                         /* print, require, setmetatable, ipairs... */
+  .t-self { color: #f472b6; }     /* self */
+  .t-chaine { color: #86efac; }                       /* "texte" */
+  .t-nombre { color: #fdba74; }                       /* 42, 3.5 */
+  .t-valeur { color: #fdba74; }     /* true, false, nil */
+  .t-comm { color: #64748b; }     /* -- commentaire */
   pre#console { flex: 1; margin: 0; padding: 12px; overflow: auto; font: 14px/1.5 Consolas, "Courier New", monospace; background: #020617; color: #e2e8f0; white-space: pre-wrap; }
   pre#console .erreur { color: #fca5a5; }
   pre#console .info { color: #94a3b8; }
@@ -48,7 +64,10 @@
 <main>
   <section class="panneau">
     <div class="onglets" id="onglets"></div>
-    <textarea id="code" spellcheck="false"></textarea>
+    <div class="editeur">
+      <pre aria-hidden="true"><code id="coloration"></code></pre>
+      <textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+    </div>
   </section>
   <section class="panneau">
     <div class="titre-panneau"><span>Console</span><button id="effacer" style="padding:2px 8px;font-size:12px">Effacer</button></div>
@@ -110,15 +129,51 @@ function dessinerOnglets() {
   };
   barre.appendChild(plus);
 }
-function afficher() { dessinerOnglets(); zone.value = fichiers[actif] ?? ''; zone.focus(); }
+// Coloration syntaxique : decoupe le code Lua en morceaux (commentaires, chaines, nombres, mots-cles...)
+const MOTS = new Set(['and', 'break', 'do', 'else', 'elseif', 'end', 'for', 'function', 'goto', 'if', 'in',
+  'local', 'not', 'or', 'repeat', 'return', 'then', 'until', 'while']);
+const VALEURS = new Set(['true', 'false', 'nil']);
+const BASE = new Set(['print', 'require', 'setmetatable', 'getmetatable', 'ipairs', 'pairs', 'type', 'tostring',
+  'tonumber', 'error', 'assert', 'pcall', 'select', 'next', 'rawget', 'rawset', 'table', 'string', 'math', 'os', 'io']);
+const JETON = /(--\[(=*)\[[\s\S]*?(?:\]\2\]|$)|--[^\n]*)|("(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?|\[(=*)\[[\s\S]*?(?:\]\4\]|$))|(0[xX][0-9a-fA-F]+|\d+\.?\d*(?:[eE][+-]?\d+)?|\.\d+)|([A-Za-z_]\w*)/g;
+const echapper = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function colorer(code) {
+  let html = '', fin = 0, m;
+  JETON.lastIndex = 0;
+  while ((m = JETON.exec(code))) {
+    html += echapper(code.slice(fin, m.index));
+    const [t, comm, , chaine, , nombre, mot] = m;
+    let classe = null;
+    if (comm) classe = 't-comm';
+    else if (chaine) classe = 't-chaine';
+    else if (nombre) classe = 't-nombre';
+    else if (mot) {
+      if (MOTS.has(mot)) classe = 't-mot';
+      else if (VALEURS.has(mot)) classe = 't-valeur';
+      else if (mot === 'self') classe = 't-self';
+      else if (BASE.has(mot) && code[m.index - 1] !== '.' && code[m.index - 1] !== ':') classe = 't-base';
+      else if (/^[ \t]*\(/.test(code.slice(JETON.lastIndex, JETON.lastIndex + 20))) classe = 't-fonc';
+    }
+    html += classe ? `<span class="${classe}">${echapper(t)}</span>` : echapper(t);
+    fin = JETON.lastIndex;
+  }
+  // l'espace final garde la derniere ligne vide visible
+  return html + echapper(code.slice(fin)) + ' ';
+}
+const calque = $('coloration');
+function recolorer() { calque.innerHTML = colorer(zone.value); suivre(); }
+function suivre() { calque.style.transform = `translate(${-zone.scrollLeft}px, ${-zone.scrollTop}px)`; }
+zone.addEventListener('scroll', suivre);
 
-zone.addEventListener('input', () => { fichiers[actif] = zone.value; sauver(); });
+function afficher() { dessinerOnglets(); zone.value = fichiers[actif] ?? ''; zone.scrollTop = 0; recolorer(); zone.focus(); }
+
+zone.addEventListener('input', () => { fichiers[actif] = zone.value; sauver(); recolorer(); });
 zone.addEventListener('keydown', (e) => {
   if (e.key === 'Tab') {
     e.preventDefault();
     const d = zone.selectionStart, f = zone.selectionEnd;
     zone.setRangeText('  ', d, f, 'end');
-    fichiers[actif] = zone.value; sauver();
+    fichiers[actif] = zone.value; sauver(); recolorer();
   } else if (e.key === 'Enter' && e.ctrlKey) { e.preventDefault(); lancer(); }
 });
 $('ouvrir').addEventListener('change', async (e) => {

@@ -12,6 +12,25 @@ T1 Acquérir une grandeur physique — TP : le voyant « Aérez ! » (CO₂, Wok
 Description :
 T1 (distanciel) : application de la remédiation CAN, du capteur de CO₂ au voyant d'aération, avec calculs guidés et programmation sur Wokwi (ESP32, MicroPython). Non noté, rendu obligatoire.
 
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : travail en autonomie.
+
+Déroulé :
+- Étape 1 — Découvrir la situation (5 min)
+- Étape 2 — Prévoir par le calcul, pas à pas (15 min)
+- Étape 3 — Construire la simulation (10 min)
+- Étape 4 — Programmer la conversion (10 min)
+- Étape 5 — Allumer le voyant (10 min)
+- Étape 6 — Conclure, puis déposer (5 min)
+
+Compétences et connaissances du programme :
+- CO7.3-SIN1 : Expérimenter — Des moyens matériels d'acquisition, de traitement, de stockage et de restitution de l'information pour aider à la conception d'une chaîne d'information.
+- CO5.8-SIN2 : Concevoir — Rechercher et écrire l'algorithme de fonctionnement puis programmer la réponse logicielle relative au traitement d'une problématique posée.
+- 2.4.2c : Conversion Analogique/Numérique (CAN).
+- 5.3.1d : Convertisseurs analogique-numérique.
+
+Activité non notée : retour du professeur sur le travail déposé.
+
 === Travail à faire (à coller dans Pronote) ===
 Le voyant « Aérez ! » — du capteur de CO₂ au programme, sur Wokwi
 Ta salle de classe sature en CO₂. Programme le voyant qui dira quand ouvrir les fenêtres.

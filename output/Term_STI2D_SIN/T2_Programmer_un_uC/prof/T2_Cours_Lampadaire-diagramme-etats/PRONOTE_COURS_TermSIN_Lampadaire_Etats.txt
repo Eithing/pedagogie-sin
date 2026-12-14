@@ -11,3 +11,31 @@ T2 Traiter l'information par programme — Séance : le lampadaire autonome (rep
 
 Description :
 T2, retour en présentiel : reprise du CAN sur le capteur de lumière d'un lampadaire (quantum, seuil, code N), puis description de son comportement par un diagramme d'états. Non noté ; prépare l'interrogation CAN du vendredi 13 novembre.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : séance de cours.
+
+Prérequis :
+- T1 : chaîne d'acquisition, quantum, code N, binaire et hexadécimal
+
+Objectifs :
+- Calculer un quantum et le code N associé à une tension (révision)
+- Fixer un seuil jour / nuit à partir de la documentation du capteur
+- Compléter un diagramme d'états
+- Dérouler un scénario sur ce diagramme
+
+Déroulé :
+- Se poser la question (9 min) : présentation au tableau 4 min ; activité « Échauffement CAN » 5 min, individuel
+- Reprise : du capteur au nombre (13 min) : présentation au tableau 4 min ; activité « Régler le seuil jour / nuit » 9 min, en binôme
+- Du besoin au comportement : le diagramme d'états (23 min) : présentation au tableau 6 min ; activité « Le diagramme d'états du lampadaire » 10 min, en binôme ; activité « Dérouler un scénario » 7 min, en binôme
+- Faire le bilan (10 min) : activité « Quiz de sortie » 5 min, individuel ; trace écrite 5 min
+
+Compétences et connaissances du programme :
+- 2.4.2c : Conversion Analogique/Numérique (CAN).
+- 2.4.3a : Encodage de l'information : binaire, hexadécimal, ASCII.
+- 3.4.2b : Diagramme d'états, d'activités.
+- 1.2.2d : Spécification technique, conception de l'architecture. États, séquences. Fonctionnalités, structure physique, flux internes/externes.
+- CO4.2 : Décrire le fonctionnement et/ou l'exploitation d'un produit en utilisant l'outil de description le plus pertinent.
+- CO3.3 : Identifier et caractériser le fonctionnement temporel d'un produit ou d'un processus.
+
+Activité non notée : évaluation formative, observation et questionnement oral pendant la séance.

@@ -11,3 +11,25 @@ Le Web — TP : dans les coulisses d'une page web (code source, requêtes HTTP, 
 
 Description :
 S2 Le Web, TP en demi-groupe au lycée, avant l'interrogation : lire et modifier le code d'une page avec les outils du navigateur, observer les requêtes HTTP, décomposer une URL et vérifier une page sécurisée, inspecter les cookies d'un site. Noté /20.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : travaux pratiques.
+
+Déroulé :
+- Contextualisation et Système Étudié
+- Étape 1 — Lire le code envoyé par le serveur (10 min)
+- Étape 2 — Modifier la page… chez soi seulement (12 min)
+- Étape 3 — Observer les requêtes HTTP (13 min)
+- Étape 4 — L'adresse et le cadenas (8 min)
+- Étape 5 — Les cookies d'un site (10 min)
+- Étape 6 — Bilan (2 min)
+- Bilan et Synthèse des Acquis
+
+Compétences et connaissances du programme :
+- WEB.4 : Langages HTML et CSS
+- WEB.5 : URL
+- WEB.6 : Requête HTTP
+- WEB.7 : Modèle client/serveur
+- WEB.9 : Paramètres de sécurité d'un navigateur
+
+Activité notée.

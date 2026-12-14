@@ -5,8 +5,20 @@ sequence: T2
 court: POO en Lua
 pronote:
   pour: "TSTI2D3, deux ou trois volontaires (parcours hors cadre)"
-  titre: "T2 Traiter l'information par programme — Travail en autonomie : la programmation objet en Lua (volontaires)"
-  description: "T2, parcours facultatif pour les volontaires qui codent en Lua : classes, objets, propriétés et méthodes sur un exemple, puis un serveur de jeu en trois classes (joueurs, races) dans un éditeur en ligne. Travail maison facultatif : le porter dans nanos world. Non noté."
+  titre: "T2 Traiter l'information par programme — Travail en autonomie : initiation à la programmation orientée objet en Lua (approfondissement)"
+  description: "T2, parcours d'approfondissement facultatif pour les élèves avancés : programmation orientée objet en Lua (classe, constructeur, objet, attributs, méthodes, modules), étude d'un exemple commenté puis conception d'un programme en trois classes réparties dans des fichiers séparés. Non noté."
+  modalites: "Travail en autonomie, individuel, en classe pour les élèves en avance ou à la maison, sur un éditeur Lua fourni (navigateur, sans installation). Parcours guidé : l'élève exécute, observe, lit l'explication, puis modifie le code. Différenciation pour les élèves qui programment déjà en Lua."
+  objectifs:
+    - "Distinguer une classe (le modèle) et un objet (une instance) ; écrire un constructeur"
+    - "Définir des attributs propres à chaque objet et des méthodes qui les utilisent (self)"
+    - "Organiser un programme en modules : une classe par fichier, require et return"
+    - "Concevoir plusieurs classes qui coopèrent : un objet qui contient un autre objet, une liste d'objets parcourue par une boucle"
+    - "Mettre au point : lire un message d'erreur (appel de méthode, module non renvoyé) et le corriger"
+  deroule:
+    - "Étape 1, étude d'un exemple commenté (20 min) : une classe et son programme principal, vocabulaire de la POO (classe, constructeur, objet, attribut, méthode, self)"
+    - "Étape 2, modification de l'exemple (20 min) : créer un nouvel objet, ajouter une méthode et un attribut, provoquer et expliquer deux erreurs courantes"
+    - "Étape 3, conception (60 min) : à partir d'un programme principal vide, écrire trois classes dans trois fichiers (données caractéristiques, objet qui contient un autre objet, gestion d'une liste d'objets), puis des méthodes qui modifient l'état des objets (boucle while, conditions)"
+    - "Étape 4, prolongement facultatif à la maison (60 min) : réutiliser les classes écrites dans un environnement de programmation Lua extérieur, à partir de sa documentation technique en anglais"
 type: autonomie
 duree: 2 h 00 min
 illustration: img/nanos/classes-partie.svg

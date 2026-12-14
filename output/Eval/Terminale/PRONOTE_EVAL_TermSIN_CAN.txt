@@ -3,3 +3,21 @@ T1 Acquérir une grandeur physique — Interrogation sur le CAN et le CNA
 
 Description :
 T1 : interrogation écrite de 40 min, deux sujets (A/B), sur le CAN et le CNA (quantum, code N, binaire et hexadécimal, caractéristique de transfert, choix du nombre de bits). Notée.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (40 min) : évaluation.
+
+Déroulé :
+- Partie 1 — Vocabulaire
+- Partie 2 — Calculs
+- Partie 3 — Caractéristique de transfert
+- Partie 4 — Le CNA
+- Partie 5 — Choisir un CAN
+
+Compétences et connaissances du programme :
+- 2.4.2c : Conversion Analogique/Numérique (CAN).
+- 5.3.1d : Convertisseurs analogique-numérique.
+- 2.4.3a : Encodage de l'information : binaire, hexadécimal, ASCII.
+- CO7.3-SIN1 : Expérimenter — Des moyens matériels d'acquisition, de traitement, de stockage et de restitution de l'information pour aider à la conception d'une chaîne d'information.
+
+Activité notée.

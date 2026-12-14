@@ -4,3 +4,36 @@ Le Web — Séance de synthèse : tout le thème avant l'interrogation
 
 Description :
 S2 Le Web, retour en présentiel : synthèse de tout le thème (histoire, droit d'auteur et licences, HTML / CSS, URL, HTTP et client / serveur, moteurs de recherche, cookies et navigation privée) pour préparer l'interrogation du 27 novembre. Fiche d'activités notée /20.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : séance de cours.
+
+Prérequis :
+- S2 : séances et fiches du Web (découverte, page web, du clic à la page, moteurs de recherche)
+
+Objectifs :
+- Revoir les notions du thème Web dans l'ordre du programme
+- Dire ce qu'on a le droit de faire d'une œuvre trouvée en ligne
+- Lire une URL, une requête HTTP et du code HTML / CSS
+- Expliquer le rôle des cookies et les limites de la navigation privée
+
+Déroulé :
+- Repartir de ce qu'on sait (6 min) : présentation au tableau 1 min ; activité « Ce que je sais encore » 5 min, individuel
+- Histoire et droit d'auteur (9 min) : présentation au tableau 4 min ; activité « Ai-je le droit ? » 5 min, en binôme
+- Le code et l'adresse (11 min) : présentation au tableau 5 min ; activité « Lire le code et l'adresse » 6 min, en binôme
+- Le dialogue et la recherche (12 min) : présentation au tableau 5 min ; activité « Le dialogue et la recherche » 7 min, en binôme
+- Les cookies (9 min) : présentation au tableau 4 min ; activité « Vrai ou faux ? » 5 min, individuel
+- Faire le bilan (8 min) : activité « Quiz de sortie » 3 min, individuel ; trace écrite 5 min
+
+Compétences et connaissances du programme :
+- WEB.1 : Repères historiques
+- WEB.2 : Notions juridiques
+- WEB.3 : Hypertexte
+- WEB.4 : Langages HTML et CSS
+- WEB.5 : URL
+- WEB.6 : Requête HTTP
+- WEB.7 : Modèle client/serveur
+- WEB.8 : Moteurs de recherche : principes et usages
+- WEB.9 : Paramètres de sécurité d'un navigateur
+
+Activité non notée : évaluation formative, observation et questionnement oral pendant la séance.

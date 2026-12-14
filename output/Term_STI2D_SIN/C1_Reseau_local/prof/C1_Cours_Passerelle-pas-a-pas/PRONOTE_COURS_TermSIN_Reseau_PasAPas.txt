@@ -4,3 +4,31 @@ C1 Mettre en réseau des objets — Séance : le réseau du parking en quatre r�
 
 Description :
 C1, heure commune D2 + D3, sur table, sans PC : quatre règles montrées au tableau, chacune suivie d'un exercice individuel (la rue et le numéro d'une adresse /24, direct ou routeur, la passerelle, l'aller et le retour d'un ping). Fiche notée /20.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : séance de cours.
+
+Prérequis :
+- C1 : switch, routeur, adresse IP, masque /24 (séances du parking connecté et du 20 novembre)
+
+Objectifs :
+- Lire une adresse IP /24 comme une adresse postale (la rue, puis le numéro)
+- Décider si un paquet va directement à son destinataire ou passe par le routeur
+- Donner la passerelle d'une machine
+- Expliquer l'échec d'un ping par l'aller ou le retour
+
+Déroulé :
+- Présentation (5 min) : présentation au tableau 5 min
+- Règle 1 : la rue et le numéro (9 min) : présentation au tableau 3 min ; activité « Exercice 1 : la rue et le numéro » 6 min, individuel
+- Règle 2 : même rue ou pas ? (9 min) : présentation au tableau 3 min ; activité « Exercice 2 : direct ou routeur ? » 6 min, individuel
+- Règle 3 : la passerelle (11 min) : présentation au tableau 3 min ; activité « Exercice 3 : la passerelle » 8 min, individuel
+- Règle 4 : l'aller et le retour (12 min) : présentation au tableau 3 min ; activité « Exercice 4 : l'aller et le retour » 9 min, individuel
+- Bilan (9 min) : activité « Quiz de sortie » 5 min, individuel ; trace écrite 4 min
+
+Compétences et connaissances du programme :
+- 2.4.4b : Architecture d'un réseau informatique.
+- 5.3.4a : Constituants d'un réseau.
+- 3.4.3c : Configuration d'un réseau : routage de l'information ; adressage statique, dynamique.
+- CO3.2 : Identifier et caractériser l'agencement matériel et/ou logiciel d'un produit.
+
+Activité non notée : évaluation formative, observation et questionnement oral pendant la séance.

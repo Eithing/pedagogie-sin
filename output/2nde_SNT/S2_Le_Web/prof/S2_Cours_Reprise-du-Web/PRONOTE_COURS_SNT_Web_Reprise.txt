@@ -3,3 +3,33 @@ Le Web — Séance : du clic à la page (URL, client / serveur, HTTP)
 
 Description :
 S2 Le Web, retour en présentiel : reprise de la découverte faite à distance (Internet et le Web, URL), puis dialogue client / serveur et requête HTTP ; révision express d'Internet avant l'interrogation. Non noté.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : séance de cours.
+
+Prérequis :
+- Thème Internet : adresse IP, paquets, rôle du DNS
+
+Objectifs :
+- Distinguer Internet (le réseau) et le Web (un service qui l'utilise)
+- Décomposer une URL et reconnaître une adresse sécurisée
+- Décrire les étapes entre un clic et l'affichage d'une page (DNS, requête, réponse)
+- Lire une requête HTTP et identifier la page demandée et ses paramètres
+
+Déroulé :
+- Repartir de ce qu'on sait (9 min) : présentation au tableau 3 min ; activité « Internet : ce que je sais encore » 6 min, individuel
+- Le Web n'est pas Internet (9 min) : présentation au tableau 3 min ; activité « Internet ou Web ? » 6 min, en binôme
+- Lire une adresse : l'URL (9 min) : présentation au tableau 3 min ; activité « Décomposer des URL » 6 min, en binôme
+- Le dialogue client / serveur (17 min) : présentation au tableau 4 min ; activité « Le clic, au ralenti » 7 min, classe entière ; activité « Lire une requête HTTP » 6 min, en binôme
+- Faire le bilan (11 min) : présentation au tableau 2 min ; activité « Quiz de sortie » 4 min, individuel ; trace écrite 5 min
+
+Compétences et connaissances du programme :
+- INT.1 : Protocole TCP/IP : paquets, routage des paquets
+- INT.2 : Adresses symboliques et serveurs DNS
+- WEB.1 : Repères historiques
+- WEB.3 : Hypertexte
+- WEB.5 : URL
+- WEB.6 : Requête HTTP
+- WEB.7 : Modèle client/serveur
+
+Activité non notée : évaluation formative, observation et questionnement oral pendant la séance.

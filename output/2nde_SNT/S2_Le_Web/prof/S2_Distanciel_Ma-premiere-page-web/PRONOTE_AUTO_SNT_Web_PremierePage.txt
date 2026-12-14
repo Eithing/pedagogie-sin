@@ -4,6 +4,22 @@ Le Web — TP : ma première page web en HTML et CSS
 Description :
 S2 Le Web (distanciel) : créer une page web personnelle, en distinguant le contenu (HTML) du style (CSS). TP noté sur grille.
 
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : travail en autonomie.
+
+Déroulé :
+- Étape 1 — Ouvrir l'éditeur (5 min)
+- Étape 2 — Comprendre : contenu et style (10 min)
+- Étape 3 — Construire ma page en HTML (25 min)
+- Étape 4 — Habiller ma page en CSS (10 min)
+- Étape 5 — Répondre dans ma page, puis déposer (5 min)
+
+Compétences et connaissances du programme :
+- WEB.3 : Hypertexte
+- WEB.4 : Langages HTML et CSS
+
+Activité notée.
+
 === Travail à faire (à coller dans Pronote) ===
 Ma première page web — le contenu en HTML, le style en CSS
 Crée ta propre page web sur un sujet qui te passionne, sans rien installer.

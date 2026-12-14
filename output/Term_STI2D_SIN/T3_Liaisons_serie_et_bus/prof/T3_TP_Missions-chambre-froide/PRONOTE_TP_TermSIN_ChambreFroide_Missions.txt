@@ -4,3 +4,22 @@ T3 Faire dialoguer les constituants — TP : sauver la chambre froide, quatre mi
 
 Description :
 T3, suite et fin guidée du TP du 20 novembre, sur Wokwi : trouver et identifier un capteur I2C, lire une température négative, programmer une alarme à deux seuils. Noté /20.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (2 h 00 min) : travaux pratiques.
+
+Déroulé :
+- Contextualisation et Système Étudié
+- Mission 1 — Trouver le capteur (20 min)
+- Mission 2 — Vérifier son identité (15 min)
+- Mission 3 — Lire la température (40 min)
+- Mission 4 — Donner l'alarme (35 min)
+- Bilan et Synthèse des Acquis
+
+Compétences et connaissances du programme :
+- 5.3.4b : Caractéristiques des bus de communication.
+- 2.4.3a : Encodage de l'information : binaire, hexadécimal, ASCII.
+- CO5.8-SIN1 : Concevoir — Proposer/choisir l'architecture d'une solution logicielle et matérielle au regard de la définition d'un produit.
+- CO7.3-SIN2 : Expérimenter — Des architectures matérielles et logicielles en réponse à une problématique posée.
+
+Activité notée.

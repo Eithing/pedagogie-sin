@@ -5,6 +5,22 @@ Le Web — Travail à distance : cookies et confidentialité, régler son naviga
 Description :
 S2 Le Web (distanciel, blocus) : rôle des cookies et des traqueurs, bannières de consentement, limites de la navigation privée, réglages de confidentialité du navigateur. Non noté, rendu obligatoire.
 
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : travail en autonomie.
+
+Déroulé :
+- Étape 1 — Un cookie, c'est quoi ? (10 min)
+- Étape 2 — Enquête sur une bannière de cookies (12 min)
+- Étape 3 — Voir les cookies d'un site (8 min)
+- Étape 4 — La navigation privée cache-t-elle tout ? (10 min)
+- Étape 5 — Régler mon navigateur (10 min)
+- Étape 6 — Ce que je retiens, puis je dépose (5 min)
+
+Compétences et connaissances du programme :
+- WEB.9 : Paramètres de sécurité d'un navigateur
+
+Activité non notée : retour du professeur sur le travail déposé.
+
 === Travail à faire (à coller dans Pronote) ===
 Cookies et confidentialité — qui te suit quand tu navigues ?
 Tu regardes des baskets sur un site, et elles te suivent ensuite partout en publicité. Comment ce site sait-il que c'est toi ?

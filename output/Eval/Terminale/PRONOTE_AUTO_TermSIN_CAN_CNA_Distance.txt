@@ -12,6 +12,22 @@ T1 Acquérir une grandeur physique — Interrogation à distance : le CAN et le 
 Description :
 T1 (distanciel, blocus) : interrogation notée /20, individuelle et sans IA, sur le CAN et le CNA (quantum, code N, binaire et hexadécimal, CNA, choix du nombre de bits), avec des valeurs propres à chaque élève. Une heure au plus, rendu dans le Casier de l'ENT.
 
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : travail en autonomie.
+
+Déroulé :
+- Étape 1 — Mes valeurs personnelles (5 min)
+- Étape 2 — Le CAN (20 min)
+- Étape 3 — Le CNA et le choix d'un CAN (15 min)
+
+Compétences et connaissances du programme :
+- 2.4.2c : Conversion Analogique/Numérique (CAN).
+- 5.3.1d : Convertisseurs analogique-numérique.
+- 2.4.3a : Encodage de l'information : binaire, hexadécimal, ASCII.
+- CO7.3-SIN1 : Expérimenter — Des moyens matériels d'acquisition, de traitement, de stockage et de restitution de l'information pour aider à la conception d'une chaîne d'information.
+
+Activité notée.
+
 === Travail à faire (à coller dans Pronote) ===
 Interrogation à distance — le CAN et le CNA, avec tes valeurs personnelles
 Tes valeurs dépendent de ton jour de naissance : personne n'a exactement le même sujet que toi.

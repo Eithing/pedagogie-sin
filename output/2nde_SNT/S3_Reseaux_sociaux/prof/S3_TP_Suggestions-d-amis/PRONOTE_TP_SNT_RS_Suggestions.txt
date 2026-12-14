@@ -11,3 +11,19 @@ Les réseaux sociaux — TP : « Vous connaissez peut-être… », le graphe d'u
 
 Description :
 S3 Les réseaux sociaux, TP en demi-groupe : lire le graphe d'un réseau d'amis (nombre d'amis, distance, amis d'amis), puis le programme Python qui fait les suggestions d'amis, et le modifier sur Basthon. Noté /20.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : travaux pratiques.
+
+Déroulé :
+- Contextualisation et Système Étudié
+- Partie A — Lire le graphe, écrans éteints (20 min)
+- Partie B — Le programme des suggestions, sur Basthon (30 min)
+- Bilan et Synthèse des Acquis
+
+Compétences et connaissances du programme :
+- RS.4 : Rayon, diamètre et centre d'un graphe
+- RS.5 : Notion de « petit monde » ; expérience de Milgram
+- PY.1 : Affectations, variables ; séquences ; instructions conditionnelles ; boucles bornées et non bornées ; définitions et appels de fonctions
+
+Activité notée.

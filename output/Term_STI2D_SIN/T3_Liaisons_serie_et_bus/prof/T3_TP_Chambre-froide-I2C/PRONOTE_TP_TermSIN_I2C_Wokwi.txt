@@ -4,3 +4,26 @@ T3 Faire dialoguer les constituants — TP : la chambre froide surveillée, liai
 
 Description :
 T3, TP de 3 h au lycée : typologie des communications, décodage d'une trame série (UART, ASCII) et d'une trame I2C, lecture d'un capteur I2C sur ESP32 (scan, registres, complément à 2) et alarme à hystérésis en MicroPython sur Wokwi. Noté /20.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (3 h 00 min) : travaux pratiques.
+
+Déroulé :
+- Contextualisation et Système Étudié
+- Étape 1 — Situer les deux liaisons (15 min)
+- Étape 2 — Décoder une trame série (35 min)
+- Étape 3 — Lire une trame I2C (20 min)
+- Étape 4 — Sur Wokwi : trouver et identifier le capteur (35 min)
+- Étape 5 — Lire la température (45 min)
+- Étape 6 — Déclencher l'alarme (25 min)
+- Bilan et Synthèse des Acquis
+
+Compétences et connaissances du programme :
+- 3.4.3a : Typologies des communications.
+- 3.4.3b : Liaisons séries : protocoles de communication, sens du flux de données, débit et rapidité de transmission.
+- 5.3.4b : Caractéristiques des bus de communication.
+- 2.4.3a : Encodage de l'information : binaire, hexadécimal, ASCII.
+- CO5.8-SIN1 : Concevoir — Proposer/choisir l'architecture d'une solution logicielle et matérielle au regard de la définition d'un produit.
+- CO7.3-SIN2 : Expérimenter — Des architectures matérielles et logicielles en réponse à une problématique posée.
+
+Activité notée.

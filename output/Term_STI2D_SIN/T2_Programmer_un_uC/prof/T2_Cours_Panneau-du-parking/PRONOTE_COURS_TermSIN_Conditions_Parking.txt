@@ -4,3 +4,33 @@ T2 Traiter l'information par programme — Séance : le panneau du parking, if /
 
 Description :
 Reprise des conditions, heure commune D2 + D3, sur table, sans PC : six temps au tableau avec schémas, chacun suivi d'une courte activité (exécuter à la main, trouver pourquoi l'ordre des tests fait mentir le panneau, écrire le calcul du tarif). Fiche notée /20 par compétences, défis bonus.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : séance de cours.
+
+Prérequis :
+- Avoir déjà vu if / else (D2 : « le moteur des jeux vidéo » et le jeu des réflexes ; D3 : le lampadaire pas à pas)
+
+Objectifs :
+- Prévoir ce qu'affiche un programme avec if / elif / else
+- Expliquer pourquoi l'ordre des tests change le résultat, et le corriger
+- Écrire un if / elif / else qui respecte un cahier des charges, bornes comprises
+
+Déroulé :
+- Une décision : if / else (9 min) : présentation au tableau 6 min ; activité « La barrière » 3 min, individuel
+- Trois cas : elif (9 min) : présentation au tableau 5 min ; activité « Le panneau, à la main » 4 min, individuel
+- Piège n° 1 : l'ordre des tests (10 min) : présentation au tableau 5 min ; activité « Le bug du samedi » 5 min, individuel
+- Piège n° 2 : deux if, ce n'est pas elif (8 min) : présentation au tableau 4 min ; activité « La version à deux if » 4 min, individuel
+- Écrire ses propres conditions (12 min) : présentation au tableau 4 min ; activité « Le tarif du parking » 8 min, individuel
+- Bilan (7 min) : activité « Quiz de sortie » 4 min, individuel ; trace écrite 3 min
+
+Compétences et connaissances du programme :
+- CO5.8-SIN2 : Concevoir — Rechercher et écrire l'algorithme de fonctionnement puis programmer la réponse logicielle relative au traitement d'une problématique posée.
+- 2.4.3b : Algorithmique.
+- 4.3.5b : Codage dans un langage spécifique. Règles d'écriture (organisation du code, commentaires, documentation, etc.).
+- 4.3.5c : Mise au point.
+
+Évaluation par compétences (niveaux : non acquis, en cours, acquis, maîtrisé) :
+- Prévoir ce qu'affiche un if / elif / else (2.4.3b)
+- Trouver et corriger une erreur dans l'ordre ou l'enchaînement des tests (4.3.5c)
+- Écrire un if / elif / else à partir d'un cahier des charges (CO5.8-SIN2)
