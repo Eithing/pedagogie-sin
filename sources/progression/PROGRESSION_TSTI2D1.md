@@ -26,7 +26,7 @@ sequences:
     evaluation: "Interrogation sur le CAN et le CNA (sujet A, 40 min), vendredi 13 novembre (reportée à cause du blocus)."
   - ref: T2
     semaines: 7
-    etat: en-cours
+    etat: fait
     debut: 2026-11-06
     fin: 2026-12-04
     ressources: [COURS_TermSIN_Lampadaire_Etats, AUTO_TermSIN_Lampadaire_Etats, AUTO_TermSIN_Lampadaire_Programme, COURS_TermSIN_Lampadaire_Programme, COURS_TermSIN_Lampadaire_PasAPas, COURS_TermSIN_Lampadaire_Panne, COURS_TermSIN_Lampadaire_Minuterie]
@@ -38,6 +38,8 @@ hors_perimetre:
     raison: "Réseaux, client/serveur et objets connectés : traités en heure commune pour D2 et D3 ; pour D1, à confirmer avec l'équipe (collègue ou séquence ajoutée au 2e semestre)."
   - items: [6.1a, 6.2a, 6.2b, 6.3a, 6.3b]
     raison: "Mis en œuvre dans le projet de 72 h, encadré par l'équipe (organisation à confirmer)."
+annulations:
+  - { date: 2026-12-11, raison: "professeur malade" }
 journal:
   - date: 2026-10-07
     texte: "Blocus du lycée : plusieurs séances perdues début octobre dans toutes les classes (dates exactes à préciser), aucune note posée. Évaluations programmées avant les vacances de la Toussaint."
@@ -67,6 +69,10 @@ journal:
     texte: "Bilan du 27 novembre : la séance « panne dans l'allée » (15 min de cours, 30 min d'activité, visas) s'est plutôt bien passée ; on garde ce format. Vendredi 4 décembre, 12 h : « le piéton dans le noir », la minuterie du lampadaire (temporisation non bloquante, mise au point par le moniteur série), fiche notée /20 avec visas. Elle clôt T2 ; T3 commence le 11 décembre."
   - date: 2026-12-02
     texte: "Vendredi 4 décembre, 12 h : la « panne dans l'allée » du 27 est corrigée ; la séance prévue, « le piéton dans le noir » (minuterie), est maintenue. Pour un élève beaucoup plus rapide que les autres : trois défis bonus en fin de fiche, non obligatoires (+0,5 chacun, note plafonnée à 20) : un fondu de la lampe, un premier objet en Python (classe Minuterie) et la même décision écrite en C++ sur papier."
+  - date: 2026-12-07
+    texte: "Le bac blanc de janvier porte sur la logique combinatoire (information d’un collègue). T2 se termine le 4 décembre avec la minuterie. Vendredis 11 et 18 décembre : séquence TL, logique combinatoire, comme les D2 et les D3 (séances à préparer ; la séance « le château d’eau qui décide seul » des D2 + D3 peut servir le 11). T3 est décalée à janvier."
+  - date: 2026-12-14
+    texte: "Vendredi 11 décembre : professeur malade, séance non assurée. Finalement, la logique combinatoire du bac blanc est traitée par un collègue avec les trois Terminales : elle sort de mes créneaux (séquences TL et CL retirées). T3 commence le vendredi 18 décembre."
 ---
 
 ## Organisation

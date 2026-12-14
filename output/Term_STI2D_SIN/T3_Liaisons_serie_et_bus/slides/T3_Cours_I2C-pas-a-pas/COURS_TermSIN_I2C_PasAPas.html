@@ -472,6 +472,8 @@ body.document.type-revision { font-size: 10pt; line-height: 1.28; }
 /* « \newpage » dans la source ; en autonomie, chaque étape commence une nouvelle page */
 .saut-page { break-after: page; height: 0; }
 .type-autonomie .doc-corps > h2 { break-before: page; }
+/* « compact: true » : fiche courte, sans plan de travail ni saut de page entre les étapes */
+.type-autonomie.compact .doc-corps > h2 { break-before: auto; }
 @media screen {
   .saut-page { border-top: 1px dashed var(--bordure); margin: 8mm 0; }
 }

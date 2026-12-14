@@ -11,3 +11,10 @@ T2 Traiter l'information par programme — Séance : le lampadaire pas à pas, s
 
 Description :
 T2, suite de la séance du 24 novembre sur la même fiche : finir le programme jour / nuit sur Wokwi, puis ajouter un cas (if / elif / else). Fiche notée /20, ramassée en fin d'heure.
+
+=== TSTI2D3 (mardi 8 décembre, fin) ===
+Titre de la séance :
+T2 Traiter l'information par programme — Séance : le lampadaire pas à pas, dernière heure pour finir (Wokwi)
+
+Description :
+T2, dernière heure sur la fiche « lampadaire pas à pas » (le crépuscule, if / elif / else), notée /20 et ramassée en fin d'heure. Ceux qui ont fini commencent la logique combinatoire en autonomie (simulateur de portes logiques, non noté).

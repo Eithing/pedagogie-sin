@@ -4,6 +4,7 @@ Crée ou **met à jour** une progression annuelle (une par classe), au format at
 
 Fichiers :
 - `sources/progression/PROGRESSION_<classe>.md` : une classe (créneaux, profondeur, état d'avancement, journal).
+- `sources/progression/PROGRESSION_Terminales.md` : progression groupée des trois Terminales (`regroupe:`), à régénérer après toute modification d'une progression de Terminale ou du catalogue ; rien à y saisir.
 - `sources/progression/_catalogue_TermSIN.yaml` : séquences partagées par les trois Terminales, dont la piste partagée « commun » (heure commune D2 + D3, à mettre à jour **une seule fois** pour les deux classes).
 - `referentiels/calendrier_2026-2027.yaml` : vacances, jours fériés, examens (zone B).
 - `referentiels/bo/*.yaml` : programmes officiels (texte du BO mot pour mot), avec les identifiants cités dans `programme:`.
@@ -17,6 +18,7 @@ L'enseignant décrit en langage courant ce qui s'est passé, par exemple « D2 a
    - séquence terminée → `etat: fait` + `fin: AAAA-MM-JJ` (date réelle de la dernière séance) ;
    - séquence commencée → `etat: en-cours` + `debut: AAAA-MM-JJ` si la date diffère du plan ;
    - séance annulée → entrée dans `annulations:` `{ date, piste (facultatif), raison }` ;
+   - séquence remplacée (ex. un collègue la traite déjà) → remplacer `ref:` par une séquence de rechange du catalogue (`R1`… avec `rechange: true`) et ses `semaines` ; ligne de journal ;
    - séquence rallongée ou raccourcie → modifier `semaines` ; ajout ou retrait d'une séquence → l'insérer ou la retirer de la liste ;
    - ajouter une ligne datée au `journal:` qui explique **pourquoi** (c'est ce que lira l'inspecteur).
 3. Lancer `npm run build -- sources/progression/<fichier>.md` (ou `npm run build` si le catalogue a changé) et corriger toute erreur.

@@ -49,10 +49,12 @@ h1.partie {
   line-height: 5mm;
 }
 .g-sem { text-align: center; color: var(--texte-doux); font-size: 6pt; line-height: 4mm; border-left: 1px solid #f1f5f9; background: #fff; }
-.g-sem.g-vac { background: #e2e8f0; }
+.g-sem.g-vac { background: #475569; color: #fff; font-weight: 700; }
 .g-sem.g-ferie { color: #dc2626; font-weight: 700; }
 .g-fond-vac {
-  background: repeating-linear-gradient(135deg, #f1f5f9 0 4px, #e2e8f0 4px 8px);
+  background: repeating-linear-gradient(135deg, #e2e8f0 0 3px, #cbd5e1 3px 6px);
+  border-left: 1.5px solid #475569;
+  border-right: 1.5px solid #475569;
   position: relative;
   z-index: 0;
 }
@@ -60,7 +62,8 @@ h1.partie {
   position: absolute; top: 2px; left: 50%;
   transform: translateX(-50%);
   writing-mode: vertical-rl;
-  font-size: 6.5pt; color: #64748b; white-space: nowrap;
+  font-size: 6.5pt; font-weight: 700; color: #334155; white-space: nowrap;
+  background: rgba(255, 255, 255, 0.85); padding: 3px 1px; border-radius: 2px;
 }
 .g-vide { background: repeating-linear-gradient(90deg, transparent 0 3px, #fecaca 3px 4px); opacity: 0.7; }
 .g-piste {
@@ -86,6 +89,9 @@ h1.partie {
   border: 1.5px solid var(--c);
 }
 .g-barre b { font-size: 7.5pt; }
+/* Séquence interrompue par des vacances : bord coupé de part et d'autre */
+.g-barre.g-coupee { border-top-right-radius: 0; border-bottom-right-radius: 0; border-right-style: dotted; margin-right: 0; }
+.g-barre.g-suite { border-top-left-radius: 0; border-bottom-left-radius: 0; border-left-style: dotted; margin-left: 0; }
 .g-barre span { font-size: 6.5pt; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .g-barre.etat-fait { background: var(--c); color: #fff; }
 .g-barre.etat-en-cours {
@@ -122,7 +128,7 @@ h1.partie {
 .l-fait::before { background: var(--accent); }
 .l-en-cours::before { background: repeating-linear-gradient(135deg, var(--accent-doux) 0 3px, var(--accent-pale) 3px 6px); border: 2px solid var(--accent); }
 .l-prevu::before { background: var(--accent-pale); border: 1.5px dashed var(--accent); }
-.l-vac::before { background: repeating-linear-gradient(135deg, #f1f5f9 0 3px, #e2e8f0 3px 6px); }
+.l-vac::before { background: repeating-linear-gradient(135deg, #e2e8f0 0 2px, #cbd5e1 2px 4px); border: 1.5px solid #475569; }
 .l-vide::before { background: repeating-linear-gradient(90deg, transparent 0 3px, #fecaca 3px 4px); }
 .l-auj::before { width: 2px !important; background: #dc2626; }
 
@@ -198,3 +204,19 @@ table.journal { font-size: 8.5pt !important; }
 
 .g-fond-fin { background: #f1f5f9; position: relative; }
 .g-fond-fin span { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 7pt; color: #64748b; white-space: nowrap; }
+
+/* ---------- Progression groupée (plusieurs classes) ---------- */
+table.seq-classes { width: auto !important; margin: 3px 10px 0 !important; font-size: 7.5pt !important; border-collapse: collapse; }
+table.seq-classes td { padding: 1px 8px 1px 0 !important; border: 0 !important; background: none !important; }
+table.seq-classes td:first-child { font-weight: 700; color: var(--accent-fonce); }
+
+/* ---------- Séquences de rechange ---------- */
+.rechange-intro { font-size: 8.5pt; margin: 0 0 6px; }
+.rechange-intro code { font-size: 7.5pt; }
+table.rechange-tab { font-size: 7.5pt !important; margin-bottom: 10px; }
+table.rechange-tab td, table.rechange-tab th { padding: 2px 5px !important; vertical-align: top; }
+table.rechange-tab td:first-child { white-space: nowrap; font-weight: 700; }
+table.rechange-tab .seq-id { font-size: 8.5pt; }
+.rechange-bilan { font-size: 8pt; padding: 3px 10px 0; background: #f8fafc; border-bottom: 1px solid var(--bordure); }
+.rechange-bilan p { margin: 2px 0; }
+.rechange-bilan ul { margin: 0 0 3px; padding-left: 16px; }

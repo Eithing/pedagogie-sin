@@ -28,9 +28,9 @@ sequences:
     ressources: [TD_TermSIN_CAN_QualiteAir, EVAL_TermSIN_CAN, AUTO_TermSIN_CAN_CNA_Guide]
   - ref: T2
     semaines: 7
-    etat: en-cours
+    etat: fait
     debut: 2026-11-03
-    fin: 2026-12-04
+    fin: 2026-12-08
     ressources: [COURS_TermSIN_Lampadaire_Etats, AUTO_TermSIN_Lampadaire_Programme, COURS_TermSIN_Lampadaire_PasAPas]
   - { ref: T3, semaines: 6 }
   - { ref: T4, semaines: 5 }
@@ -38,6 +38,8 @@ sequences:
 hors_perimetre:
   - items: [6.1a, 6.2a, 6.2b, 6.3a, 6.3b]
     raison: "Mis en œuvre dans le projet de 72 h, encadré par l'équipe (organisation à confirmer)."
+annulations:
+  - { date: 2026-12-11, piste: commun, raison: "professeur malade" }
 journal:
   - date: 2026-10-07
     texte: "Blocus du lycée : plusieurs séances perdues début octobre dans toutes les classes (dates exactes à préciser), aucune note posée. Évaluations programmées avant les vacances de la Toussaint."
@@ -71,6 +73,10 @@ journal:
     texte: "Le 24 novembre, les élèves ont peu avancé sur « le lampadaire pas à pas ». Mardi 1er décembre : ils reprennent la même fiche pour la finir, à la place de la minuterie, qui n'est pas faite. Cette séance clôt T2 ; T3 commence le 8 décembre."
   - date: 2026-12-02
     texte: "Mardi 1er décembre : les D3 ont repris « le lampadaire pas à pas » (lire, décider, agir) ; presque tous sont arrivés à la dernière étape (le crépuscule), sans la finir. Mardi 8 décembre : repartir de là (séance à préparer) ; T2 se prolonge donc d'une semaine pour les D3. Heure commune du 4 décembre inchangée."
+  - date: 2026-12-07
+    texte: "Le bac blanc de janvier porte sur la logique combinatoire (information d’un collègue, qui a fourni ses documents). Mardi 8 décembre : dernière heure pour finir « le lampadaire pas à pas » (la plupart ne l’avaient pas fini le 1er décembre), fiche notée /20 ; ceux qui ont fini commencent la logique en autonomie avec un simulateur de portes (non noté). T2 se termine le 8. Heure commune : séquence CL, vrai cours de logique combinatoire le vendredi 11 avec les D2 (« le château d’eau qui décide seul », noté /20), entraînement noté au format du bac blanc le 18 ; C1 close le 4 décembre, C2 décalée à janvier. Mardi 15 : Karnaugh (séquence TL)."
+  - date: 2026-12-14
+    texte: "Mardi 8 décembre : dernière heure du « lampadaire pas à pas » (fiche notée), T2 est close. Vendredi 11 décembre : professeur malade, heure commune non assurée. Finalement, la logique combinatoire du bac blanc est traitée par un collègue avec les trois Terminales : elle sort de mes créneaux (séquences TL et CL retirées). Mardi : T3 commence le 15 décembre. Heure commune : C2 commence le vendredi 18 décembre."
 ---
 
 ## Organisation

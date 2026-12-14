@@ -36,16 +36,17 @@ sequences:
     semaines: 7
     etat: fait
     debut: 2026-11-06
-    fin: 2026-11-13
+    fin: 2026-12-04
     ressources: [TP_TermSIN_Lampadaire_Wokwi, AUTO_TermSIN_Lampadaire_Wokwi, AUTO_TermSIN_Lampadaire_Pieton, COURS_TermSIN_Python_Jeu, TP_TermSIN_Python_Reflexes, TP_TermSIN_Python_Memoire]
   - ref: T3
     semaines: 6
-    etat: en-cours
-    debut: 2026-11-20
+    debut: 2026-12-18
     ressources: [TP_TermSIN_I2C_Wokwi, COURS_TermSIN_I2C_PasAPas]
   - { ref: T4, semaines: 5 }
   - { ref: T5, semaines: fin }
   - { ref: P, piste: projet, semaines: fin }
+annulations:
+  - { date: 2026-12-11, raison: "professeur malade" }
 journal:
   - date: 2026-10-07
     texte: "Blocus du lycée : plusieurs séances perdues début octobre dans toutes les classes (dates exactes à préciser), aucune note posée. Évaluations programmées avant les vacances de la Toussaint."
@@ -75,6 +76,10 @@ journal:
     texte: "Bilan du 27 novembre : le TP « jeu des réflexes » était correct ; on continue dans ce genre, sans heure de cours avant. Bloc de 3 h du 4 décembre : 15 min au tableau sur les listes (l'« Écho humain »), puis TP noté « Écho, un jeu de mémoire » sur Wokwi (listes, append, boucle for, break). Heure commune : « le parking s'agrandit », note de fin de C1, sur table, avec des défis bonus pour ceux qui finissent vite."
   - date: 2026-12-02
     texte: "Le 27 novembre, les élèves se sont arrêtés vers les missions 4 et 5 du jeu des réflexes. Bloc du 4 décembre : 1re heure pour finir les réflexes (missions 5 et 6), avec un programme de reprise à la mission 5 pour ceux qui ont perdu le leur ; puis « Écho » ramené à 2 h : 5 missions notées /20, score et amélioration en bonus (+1 chacun, note plafonnée à 20), défis non notés pour les plus rapides."
+  - date: 2026-12-07
+    texte: "Le bac blanc de janvier porte sur la logique combinatoire (information d’un collègue). Heure commune des 11 et 18 décembre : séquence CL, logique combinatoire, avec les D3 (3 entrées et plusieurs sorties, NON-ET / NON-OU le 11 ; entraînement noté au format du bac blanc le 18). C1 est close le 4 décembre, C2 décalée à janvier. Bloc de 3 h des 11 et 18 décembre : à décider."
+  - date: 2026-12-14
+    texte: "Vendredi 11 décembre : professeur malade, ni heure commune ni bloc de 3 h. Finalement, la logique combinatoire du bac blanc est traitée par un collègue avec les trois Terminales : elle sort de mes créneaux (séquences TL et CL retirées). Heure commune : C2 commence le vendredi 18 décembre. Bloc de 3 h : en réalité, la classe est restée sur T2 (programmer un microcontrôleur) jusqu'au 4 décembre (jeu des réflexes et Écho en Python) ; T2 est donc close le 4 décembre et T3 commence vraiment la semaine du 14 décembre (vendredi 18)."
 ---
 
 ## Organisation

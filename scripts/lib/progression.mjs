@@ -9,6 +9,7 @@ import path from 'node:path';
 import * as yaml from 'js-yaml';
 import { md, esc } from './markdown.mjs';
 import { page, RACINE } from './render.mjs';
+import { lireDocument } from './document.mjs';
 
 const JOURS = { lundi: 1, mardi: 2, mercredi: 3, jeudi: 4, vendredi: 5 };
 const ETATS = { fait: 'Réalisée', 'en-cours': 'En cours', prevu: 'Prévue' };
@@ -76,6 +77,7 @@ function actif(piste, sem) {
 // ---------- Chargement ----------
 export function charger(doc) {
   const m = doc.meta;
+  if (m.regroupe) return chargerGroupe(doc);
   const erreurs = [];
   const avert = [];
   const cal = calendrier(m.calendrier ?? 'referentiels/calendrier_2026-2027.yaml', m.fin_cours);
@@ -84,6 +86,11 @@ export function charger(doc) {
   const parId = new Map((catalogue.sequences ?? []).map((s) => [s.id, s]));
   const items = new Map(programme.groupes.flatMap((g) => g.items.map((i) => [String(i.id), { ...i, groupe: g }])));
   const competences = new Map((programme.competences ?? []).map((c) => [c.id, c]));
+  // Séquences de rechange du catalogue : mêmes contrôles que les séquences prévues
+  for (const s of (catalogue.sequences ?? []).filter((x) => x.rechange)) {
+    for (const r of s.programme ?? []) if (!items.has(String(r))) erreurs.push({ ligne: null, msg: `Rechange ${s.id} : élément de programme « ${r} » inconnu dans ${m.programme}` });
+    for (const r of s.competences ?? []) if (competences.size && !competences.has(r)) erreurs.push({ ligne: null, msg: `Rechange ${s.id} : compétence « ${r} » inconnue dans ${m.programme}` });
+  }
 
   // Pistes propres à la classe + pistes partagées décrites dans le catalogue (ex. heure commune D2+D3)
   const pistes = (m.pistes ?? []).map((p) => {
@@ -116,7 +123,44 @@ export function charger(doc) {
     const annulees = new Set((m.annulations ?? []).filter((a) => !a.piste || a.piste === p.id).map((a) => iso(date(a.date))));
     placer(p, cal, aujourdhui, avert, annulees);
   }
-  return { m, cal, programme, items, competences, pistes, aujourdhui, erreurs, avertissements: avert };
+  return { m, cal, programme, items, competences, pistes, aujourdhui, erreurs, avertissements: avert, catalogue, hors: m.hors_perimetre ?? [] };
+}
+
+// Progression groupée (champ « regroupe: [PROGRESSION_A, PROGRESSION_B…] ») : une seule frise
+// pour plusieurs classes. Chaque classe est calculée avec ses propres annulations ; une piste
+// partagée (heure commune) n'apparaît qu'une fois.
+function chargerGroupe(doc) {
+  const m = doc.meta;
+  const dossier = path.dirname(doc.fichier);
+  const erreurs = [];
+  const avert = [];
+  const sous = [].concat(m.regroupe).map((nom) => {
+    const fichier = path.join(dossier, `${nom}.md`);
+    if (!fs.existsSync(fichier)) { erreurs.push({ ligne: null, msg: `regroupe : « ${nom} » introuvable dans ${path.relative(RACINE, dossier)}` }); return null; }
+    const d = lireDocument(fichier);
+    return { nom, m: d.meta, p: charger(d) };
+  }).filter(Boolean);
+  const pistes = [];
+  const partagees = new Map();
+  for (const s of sous) {
+    const qui = s.m.classe ?? s.nom;
+    s.p.erreurs.forEach((e) => erreurs.push({ ...e, msg: `${qui} — ${e.msg}` }));
+    s.p.avertissements.forEach((a) => { if (!avert.some((x) => x.msg === a.msg)) avert.push(a); });
+    for (const pi of s.p.pistes) {
+      const piste = { ...pi, classes: [qui], profondeur: s.m.profondeur ?? 'socle' };
+      if (!pi.partagee) pistes.push(piste);
+      else if (partagees.has(pi.id)) partagees.get(pi.id).classes.push(qui);
+      else partagees.set(pi.id, piste);
+    }
+  }
+  pistes.push(...partagees.values());
+  const base = sous[0]?.p ?? charger({ ...doc, meta: { ...m, regroupe: undefined, pistes: [] } });
+  const catalogue = m.catalogue ? lireYaml(m.catalogue) : base.catalogue;
+  // « Hors périmètre » d'une classe : gardé seulement si aucune autre piste du groupe ne le couvre
+  const couverts = new Set(pistes.flatMap((pi) => pi.sequences.flatMap((s) => (s.programme ?? []).map(String))));
+  const hors = sous.flatMap((s) => (s.m.hors_perimetre ?? []).map((h) => ({ ...h, items: (h.items ?? []).filter((i) => !couverts.has(String(i))), raison: `${s.m.classe} : ${h.raison}` })))
+    .filter((h) => h.items.length);
+  return { m, cal: base.cal, programme: base.programme, items: base.items, competences: base.competences, pistes, aujourdhui: base.aujourdhui, erreurs, avertissements: avert, catalogue, hors, sous, groupe: true };
 }
 
 // Place les séquences d'une piste sur le calendrier.
@@ -164,10 +208,10 @@ function placer(piste, cal, aujourdhui, avert, annulees) {
 export function validerProgression(doc) {
   const p = charger(doc);
   const m = doc.meta;
-  for (const champ of ['titre', 'classe', 'niveau', 'pistes']) if (!m[champ]) p.erreurs.push({ ligne: null, msg: `Front matter : champ « ${champ} » manquant` });
+  for (const champ of ['titre', 'classe', 'niveau', m.regroupe ? 'regroupe' : 'pistes']) if (!m[champ]) p.erreurs.push({ ligne: null, msg: `Front matter : champ « ${champ} » manquant` });
   // Couverture du programme
   const couverts = new Set(p.pistes.flatMap((pi) => pi.sequences.flatMap((s) => (s.programme ?? []).map(String))));
-  const hors = new Set((m.hors_perimetre ?? []).flatMap((h) => h.items ?? []).map(String));
+  const hors = new Set(p.hors.flatMap((h) => h.items ?? []).map(String));
   const manquants = [...p.items.keys()].filter((k) => !couverts.has(k) && !hors.has(k));
   if (manquants.length) p.avertissements.push({ ligne: null, msg: `Programme non couvert : ${manquants.join(', ')}` });
   return p;
@@ -209,7 +253,20 @@ function gantt(p) {
     pi.capacites.forEach((c, i) => { if (!c && !S[i].vacances && !S[i].apres && actif(pi, S[i])) cellules.push(`<div class="g-vide" style="grid-row:${row};grid-column:${i + 2}"></div>`); });
     for (const s of pi.sequences) {
       if (s.iDebut == null || s.iFin < s.iDebut) continue;
-      cellules.push(`<div class="g-barre etat-${s.etat}" style="grid-row:${row};grid-column:${s.iDebut + 2}/${s.iFin + 3};--c:${s.couleur ?? 'var(--accent)'}" title="${esc(s.titre)}"><b>${esc(s.id)}</b><span>${esc(s.court ?? s.titre)}</span></div>`);
+      // Une barre par bloc de semaines de cours : la séquence s'interrompt pendant les vacances
+      const blocs = [];
+      for (let k = s.iDebut; k <= s.iFin; k++) {
+        if (S[k].vacances || S[k].apres) continue;
+        const dernier = blocs.at(-1);
+        if (dernier && dernier[1] === k - 1) dernier[1] = k; else blocs.push([k, k]);
+      }
+      // Le titre va sur le plus long morceau ; les autres ne portent que l'identifiant
+      const principal = blocs.reduce((m, [a, b], j) => (b - a > blocs[m][1] - blocs[m][0] ? j : m), 0);
+      blocs.forEach(([a, b], j) => {
+        const coupe = (j > 0 ? ' g-suite' : '') + (j < blocs.length - 1 ? ' g-coupee' : '');
+        const etiquette = j === principal ? `<b>${esc(s.id)}</b><span>${esc(s.court ?? s.titre)}</span>` : `<b>${esc(s.id)}</b>`;
+        cellules.push(`<div class="g-barre etat-${s.etat}${coupe}" style="grid-row:${row};grid-column:${a + 2}/${b + 3};--c:${s.couleur ?? 'var(--accent)'}" title="${esc(s.titre)}">${etiquette}</div>`);
+      });
     }
   });
 
@@ -235,22 +292,21 @@ function gantt(p) {
 
 const badge = (e) => `<span class="badge etat-${e}">${ETATS[e]}</span>`;
 
-function ficheSequences(p) {
-  const prof = p.m.profondeur ?? 'socle';
-  return p.pistes.map((pi) => `
-    <h2>${esc(pi.nom ?? pi.id)}${pi.resume ? ` <small>— ${esc(pi.resume)}</small>` : ''}</h2>
-    ${pi.sequences.map((s) => {
-      const prog = (s.programme ?? []).map((r) => { const it = p.items.get(String(r)); return `<li><b>${esc(r)}</b> ${it ? esc(it.contenu) : ''}</li>`; }).join('');
-      const comp = (s.competences ?? []).map((c) => `<li><b>${esc(c)}</b> ${esc(p.competences.get(c)?.texte ?? '')}</li>`).join('');
-      const act = s.activites ?? {};
-      const listes = Array.isArray(act) ? act : [...(act.socle ?? []), ...(prof === 'approfondi' ? (act.approfondissement ?? []).map((a) => `**[approfondissement]** ${a}`) : [])];
-      return `<section class="seq etat-${s.etat}">
+function carteSequence(p, s, prof, occurrences = null) {
+  const prog = (s.programme ?? []).map((r) => { const it = p.items.get(String(r)); return `<li><b>${esc(r)}</b> ${it ? esc(it.contenu) : ''}</li>`; }).join('');
+  const comp = (s.competences ?? []).map((c) => `<li><b>${esc(c)}</b> ${esc(p.competences.get(c)?.texte ?? '')}</li>`).join('');
+  const act = s.activites ?? {};
+  const listes = Array.isArray(act) ? act : [...(act.socle ?? []), ...(prof === 'approfondi' ? (act.approfondissement ?? []).map((a) => `**[approfondissement]** ${a}`) : [])];
+  const dates = (x) => `${x.dateDebut ? `${fr(x.dateDebut)} → ${fr(x.dateFin)}` : ''} · ${x.semainesEff} sem. · ${fmtH(x.heures)} h`;
+  const etat = occurrences?.length ? (occurrences.some((o) => o.s.etat === 'en-cours') ? 'en-cours' : occurrences.every((o) => o.s.etat === 'fait') ? 'fait' : 'prevu') : s.etat;
+  const calendrier = occurrences?.length ? `<table class="seq-classes"><tbody>${occurrences.map((o) => `<tr><td>${esc(o.pi.nom ?? o.pi.id)}</td><td>${badge(o.s.etat)}</td><td>${dates(o.s)}</td></tr>`).join('')}</tbody></table>` : '';
+  return `<section class="seq etat-${etat}">
         <header class="seq-tete" style="--c:${s.couleur ?? 'var(--accent)'}">
           <span class="seq-id">${esc(s.id)}</span>
           <span class="seq-titre">${esc(s.titre)}</span>
-          ${badge(s.etat)}
-          <span class="seq-dates">${s.dateDebut ? `${fr(s.dateDebut)} → ${fr(s.dateFin)}` : ''} · ${s.semainesEff} sem. · ${fmtH(s.heures)} h</span>
+          ${occurrences ? '' : `${badge(s.etat)}<span class="seq-dates">${dates(s)}</span>`}
         </header>
+        ${calendrier}
         <div class="seq-corps">
           <div class="seq-col">
             ${s.theme ? `<p class="seq-theme">${inline(s.theme)}</p>` : ''}
@@ -267,12 +323,75 @@ function ficheSequences(p) {
           </div>
         </div>
       </section>`;
-    }).join('')}`).join('');
+}
+
+function ficheSequences(p) {
+  if (p.groupe) {
+    // Une seule carte par séquence, quelle que soit la classe ; ses dates classe par classe
+    const parId = new Map();
+    for (const pi of p.pistes) for (const s of pi.sequences) { if (!parId.has(s.id)) parId.set(s.id, []); parId.get(s.id).push({ pi, s }); }
+    return [...parId.values()].map((occ) => carteSequence(p, occ[0].s, occ.some((o) => o.pi.profondeur === 'approfondi') ? 'approfondi' : 'socle', occ)).join('');
+  }
+  const prof = p.m.profondeur ?? 'socle';
+  return p.pistes.map((pi) => `
+    <h2>${esc(pi.nom ?? pi.id)}${pi.resume ? ` <small>— ${esc(pi.resume)}</small>` : ''}</h2>
+    ${pi.sequences.map((s) => carteSequence(p, s, prof)).join('')}`).join('');
+}
+
+// Séquences de rechange du catalogue (« rechange: true ») : ce qu'elles apportent, et ce que
+// la progression perdrait si elles remplaçaient une séquence prévue, classe par classe.
+function rechange(p) {
+  const liste = (p.catalogue?.sequences ?? []).filter((s) => s.rechange);
+  if (!liste.length) return '';
+  const classes = p.sous ?? [{ m: p.m, p }];
+  const progDe = (s) => new Set((s?.programme ?? []).map(String));
+  const parId = new Map((p.catalogue.sequences ?? []).map((s) => [s.id, s]));
+  const codes = (ids) => ids.map((i) => `<b title="${esc(p.items.get(i)?.contenu ?? '')}">${esc(i)}</b>`).join(', ');
+  // Pour chaque classe qui a X au programme : éléments de X que R ne couvre pas et qu'aucune autre séquence de la classe ne couvre
+  const bilan = (r, x) => {
+    const perdus = new Map();
+    let concernees = 0;
+    for (const c of classes) {
+      const seqs = c.p.pistes.flatMap((pi) => pi.sequences);
+      if (!seqs.some((s) => s.id === x)) continue;
+      concernees++;
+      const ailleurs = new Set(seqs.filter((s) => s.id !== x).flatMap((s) => (s.programme ?? []).map(String)));
+      for (const i of progDe(parId.get(x))) if (!progDe(r).has(i) && !ailleurs.has(i)) perdus.set(i, [...(perdus.get(i) ?? []), c.m.classe]);
+    }
+    if (!concernees) return `<li><b>à la place de ${esc(x)}</b> : aucune classe ne l'a encore au programme.</li>`;
+    const lignes = [...perdus.entries()].map(([i, qui]) => `${codes([i])}${qui.length < concernees ? ` (${qui.map(esc).join(', ')})` : ''}`);
+    return `<li><b>à la place de ${esc(x)}</b> : ${lignes.length ? `ne seraient plus traités ${lignes.join(', ')}` : 'rien du programme ne serait perdu'}.</li>`;
+  };
+  const nouveaux = (r) => {
+    const couverts = new Set(p.pistes.flatMap((pi) => pi.sequences.flatMap((s) => (s.programme ?? []).map(String))));
+    return [...progDe(r)].filter((i) => !couverts.has(i));
+  };
+  const tableau = `<table class="rechange-tab"><thead><tr><th>Séquence</th><th>Problématique</th><th>Durée</th><th>Peut remplacer</th><th>Programme (BO)</th></tr></thead><tbody>${liste.map((r) => `<tr>
+    <td style="--c:${r.couleur ?? 'var(--accent)'}"><span class="seq-id">${esc(r.id)}</span> ${esc(r.court ?? r.titre)}</td>
+    <td>${inline(r.problematique ?? '')}</td><td>${esc(String(r.semaines ?? '?'))} sem.</td>
+    <td>${esc([].concat(r.remplace ?? []).join(', '))}</td><td>${codes((r.programme ?? []).map(String))}</td></tr>`).join('')}</tbody></table>`;
+  const cartes = liste.map((r) => {
+    const n = nouveaux(r);
+    const echange = `<div class="rechange-bilan">
+      ${r.pourquoi ? `<p><b>Pourquoi elle :</b> ${inline(r.pourquoi)}</p>` : ''}
+      ${n.length ? `<p><b>Éléments du programme qu'aucune séquence prévue ne traite encore :</b> ${codes(n)}.</p>` : ''}
+      ${[].concat(r.remplace ?? []).length ? `<p><b>Si on l'échange :</b></p><ul>${[].concat(r.remplace).map((x) => bilan(r, x)).join('')}</ul>` : ''}
+    </div>`;
+    return carteSequence(p, { ...r, etat: 'prevu' }, 'approfondi', []).replace('</header>', `<span class="seq-dates">${esc(String(r.semaines ?? '?'))} semaines conseillées</span></header>${echange}`);
+  }).join('');
+  return `<p class="rechange-intro">Séquences prêtes à prendre la place d'une séquence prévue, par exemple si un collègue traite déjà le sujet avec une classe. Toutes s'appuient sur le programme officiel et sur les outils du labo (simulation). Pour échanger : dans la progression de la classe, remplacer <code>{ ref: T3, semaines: 6 }</code> par <code>{ ref: R3, semaines: 5 }</code> (ou demander « /progression les D1 font R3 à la place de T3 ») ; les dates suivantes se recalent seules.</p>
+  ${tableau}${cartes}`;
 }
 
 function couverture(p) {
-  const seqs = p.pistes.flatMap((pi) => pi.sequences);
-  const hors = new Map((p.m.hors_perimetre ?? []).flatMap((h) => (h.items ?? []).map((i) => [String(i), h.raison])));
+  const toutes = p.pistes.flatMap((pi) => pi.sequences);
+  const parId = new Map();
+  for (const s of toutes) if (!parId.has(s.id)) parId.set(s.id, s);
+  const rangEtat = { fait: 3, 'en-cours': 2, prevu: 1 };
+  // Dans un document groupé, une séquence prend l'état le plus avancé atteint dans une classe
+  for (const s of toutes) if (rangEtat[s.etat] > rangEtat[parId.get(s.id).etat]) parId.set(s.id, { ...parId.get(s.id), etat: s.etat });
+  const seqs = [...parId.values()];
+  const hors = new Map(p.hors.flatMap((h) => (h.items ?? []).map((i) => [String(i), h.raison])));
   const rang = { fait: 3, 'en-cours': 2, prevu: 1 };
   const lignes = p.programme.groupes.map((g) => {
     const rows = g.items.map((it) => {
@@ -285,7 +404,7 @@ function couverture(p) {
     }).join('');
     return `<tr class="c-groupe"><td colspan="${seqs.length + 2}">${esc(g.titre)}</td></tr>${rows}`;
   }).join('');
-  const raisons = (p.m.hors_perimetre ?? []).map((h) => `<li><b>${esc((h.items ?? []).join(', '))}</b> : ${inline(h.raison)}</li>`).join('');
+  const raisons = p.hors.map((h) => `<li><b>${esc((h.items ?? []).join(', '))}</b> : ${inline(h.raison)}</li>`).join('');
   return `<table class="couverture">
     <thead><tr><th>Programme officiel — ${esc(p.programme.reference ?? '')}</th>${seqs.map((s) => `<th class="c-case" title="${esc(s.titre)}">${esc(s.id)}</th>`).join('')}<th>Statut</th></tr></thead>
     <tbody>${lignes}</tbody></table>
@@ -301,8 +420,12 @@ export function rendreProgression(doc, p, config) {
   const semRest = p.cal.semaines.filter((s) => s.lundi > p.aujourdhui && s.jours.length).length;
 
   const creneaux = p.pistes.map((pi) => `<li><b>${esc(pi.nom ?? pi.id)}</b> : ${(pi.creneaux ?? []).map((c) => esc(c.libelle ?? `${c.jour ?? ''} ${fmtH(c.heures)} h`)).join(' ; ')}</li>`).join('');
-  const annul = (m.annulations ?? []).map((a) => ({ date: a.date, texte: `Séance annulée${a.piste ? ` (${a.piste})` : ''} : ${a.raison ?? 'sans motif précisé'}` }));
-  const journal = [...(m.journal ?? []), ...annul].slice().sort((a, b) => date(b.date) - date(a.date))
+  const annulDe = (mm) => (mm.annulations ?? []).map((a) => ({ date: a.date, texte: `Séance annulée${a.piste ? ` (${a.piste})` : ''} : ${a.raison ?? 'sans motif précisé'}` }));
+  // Document groupé : journaux de toutes les classes, chaque ligne précédée de la classe
+  const entrees = p.groupe
+    ? p.sous.flatMap((s) => [...(s.m.journal ?? []), ...annulDe(s.m)].map((j) => ({ ...j, texte: `**${s.m.classe}** — ${j.texte}` })))
+    : [...(m.journal ?? []), ...annulDe(m)];
+  const journal = entrees.slice().sort((a, b) => date(b.date) - date(a.date))
     .map((j) => `<tr><td class="j-date">${fr(date(j.date), { day: 'numeric', month: 'short', year: 'numeric' })}</td><td>${inline(j.texte)}</td></tr>`).join('');
   const corps = doc.corps.trim() ? md.render(doc.corps, { cible: 'prof' }) : '';
   const principes = (p.programme.principes ?? []).map((x) => `<li>${esc(x)}</li>`).join('');
@@ -313,7 +436,7 @@ export function rendreProgression(doc, p, config) {
       <div class="doc-bandeau"><span>${esc(config.etablissement)} — ${esc(p.cal.annee)} — zone ${esc(String(p.cal.zone).split(' ')[0])}</span><span>${esc(m.niveau)}</span><span class="doc-type">Progression annuelle</span></div>
       <h1 class="doc-titre">${esc(m.classe)} — ${esc(m.titre)}</h1>
       <dl class="doc-meta">
-        <div><dt>Horaire</dt><dd>${esc(m.horaire ?? '')}</dd></div>
+        ${m.horaire ? `<div><dt>Horaire</dt><dd>${esc(m.horaire)}</dd></div>` : ''}
         <div><dt>Programme</dt><dd>${esc(p.programme.reference ?? '')}</dd></div>
         <div><dt>État au</dt><dd>${frLong(p.aujourdhui)}</dd></div>
       </dl>
@@ -321,9 +444,11 @@ export function rendreProgression(doc, p, config) {
   </header>
   <main class="doc-corps">
     <div class="kpis">
-      <div><b>${nb('fait')}</b><span>séquences réalisées</span></div>
+      ${p.groupe ? `<div><b>${p.sous.length}</b><span>classes</span></div>
+      <div><b>${new Set(seqs.map((s) => s.id)).size}</b><span>séquences différentes</span></div>
+      <div><b>${(p.catalogue?.sequences ?? []).filter((s) => s.rechange).length}</b><span>séquences de rechange</span></div>` : `<div><b>${nb('fait')}</b><span>séquences réalisées</span></div>
       <div><b>${nb('en-cours')}</b><span>en cours</span></div>
-      <div><b>${nb('prevu')}</b><span>à venir</span></div>
+      <div><b>${nb('prevu')}</b><span>à venir</span></div>`}
       <div><b>${fmtH(hFaites)} / ${fmtH(hTotal)} h</b><span>heures écoulées / année</span></div>
       <div><b>${semRest}</b><span>semaines de cours restantes</span></div>
     </div>
@@ -341,6 +466,8 @@ export function rendreProgression(doc, p, config) {
     <h1 class="partie">Couverture du programme officiel</h1>
     ${principes ? `<ul class="principes">${principes}</ul>` : ''}
     ${couverture(p)}
+
+    ${p.groupe && rechange(p) ? `<div class="saut-page"></div><h1 class="partie">Séquences de rechange</h1>${rechange(p)}` : ''}
 
     ${journal ? `<h1 class="partie">Journal des ajustements</h1><table class="journal"><tbody>${journal}</tbody></table>` : ''}
   </main>`;

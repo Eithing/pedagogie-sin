@@ -10,6 +10,9 @@ pronote:
   - pour: "TSTI2D3 (mardi 1er décembre, suite)"
     titre: "T2 Traiter l'information par programme — Séance : le lampadaire pas à pas, suite et fin (Wokwi)"
     description: "T2, suite de la séance du 24 novembre sur la même fiche : finir le programme jour / nuit sur Wokwi, puis ajouter un cas (if / elif / else). Fiche notée /20, ramassée en fin d'heure."
+  - pour: "TSTI2D3 (mardi 8 décembre, fin)"
+    titre: "T2 Traiter l'information par programme — Séance : le lampadaire pas à pas, dernière heure pour finir (Wokwi)"
+    description: "T2, dernière heure sur la fiche « lampadaire pas à pas » (le crépuscule, if / elif / else), notée /20 et ramassée en fin d'heure. Ceux qui ont fini commencent la logique combinatoire en autonomie (simulateur de portes logiques, non noté)."
 type: cours
 duree: 55 min
 bareme: 20
@@ -40,6 +43,8 @@ preparation:
 3. **seuls** : une variante du programme (le crépuscule), d'abord écrite sur la fiche, puis testée.
 
 **D3, mardi 1er décembre** : les élèves avaient peu avancé le 24 novembre. Ils reprennent **la même fiche** (la leur, redistribuée, ou une neuve) là où ils s'étaient arrêtés. La séance clôt T2 pour les D3 : la minuterie n'est pas faite.
+
+**D3, mardi 8 décembre** : la plupart n'avaient pas fini le 1er décembre. **Dernière heure** sur la même fiche (redistribuer la leur), notée /20, ramassée à la porte en fin d'heure. Ceux qui ont fini et rendu leur fiche découvrent les portes logiques avec un simulateur hors ligne (non noté).
 
 **D1** : les élèves ont déjà la fiche du 20 novembre. La note de cette séance peut **remplacer** celle du 20 si elle est meilleure : à annoncer en début d'heure, c'est motivant.
 

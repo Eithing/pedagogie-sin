@@ -123,10 +123,10 @@ export function rendreHtml({ meta, corps, cible, config, fichierSource, libelleV
   const contenu = rendre(corps, cible);
   return page({
     titre: `${meta.titre} — ${cible === 'prof' ? 'Prof' : 'Élève'}`,
-    corps: `${entete(meta, cible, config, libelleVariante)}\n${meta.type === 'autonomie' ? planTravail(meta, corps, cible) : ''}\n<main class="doc-corps">\n${contenu}\n</main>`,
+    corps: `${entete(meta, cible, config, libelleVariante)}\n${meta.type === 'autonomie' && !meta.compact ? planTravail(meta, corps, cible) : ''}\n<main class="doc-corps">\n${contenu}\n</main>`,
     meta, config, fichierSource,
     // Les points de chaque question n'apparaissent jamais dans la version élève
-    classes: `document variante-${cible} type-${esc(meta.type ?? 'doc')}${cible === 'eleve' ? ' points-masques' : ''}`,
+    classes: `document variante-${cible} type-${esc(meta.type ?? 'doc')}${meta.compact ? ' compact' : ''}${cible === 'eleve' ? ' points-masques' : ''}`,
   });
 }
 

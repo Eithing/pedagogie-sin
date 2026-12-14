@@ -40,7 +40,7 @@ sequences:
         - "Exercices Tinkercad : relevés de mesure, lien entre tension mesurée et code, calcul du quantum"
         - "TP Wokwi : acquisition analogique sur ESP32, affichage au traceur série et lissage par moyenne glissante"
         - "TP : comparer mesure brute et mesure filtrée, conclure sur la précision obtenue"
-    outils: [Wokwi (ESP32), tableur]
+    outils: ["Wokwi (ESP32)", tableur]
     evaluation: "Interrogation écrite de 30 min sur le CAN (deux sujets : A pour D1, B pour l'heure commune D2 + D3)."
     ressources: [EVAL_TermSIN_CAN]
 
@@ -61,7 +61,7 @@ sequences:
       approfondissement:
         - "TP Wokwi : lampadaire autonome complet (capteur de luminosité, détecteur PIR, LED commandée en PWM)"
         - "Mini-projet : intégration et fusion de plusieurs programmes en un programme unique"
-    outils: [Wokwi (ESP32), VS Code]
+    outils: ["Wokwi (ESP32)", VS Code]
     evaluation: "Programme évalué sur grille (fonctionnement, structure, commentaires) + questions de cours."
     note: "Problématique reprise de l'exemple de séquence Éduscol (annexe 2 de la ressource « mise en œuvre 2I2D »)."
 
@@ -213,6 +213,165 @@ sequences:
         - "Sujets de bac en binôme sur poste, correction collective"
     evaluation: Formative.
 
+  # ---------------- Séquences de rechange (aucune classe ne les a au programme) ----------------
+  # « rechange: true » : séquence prête à remplacer une séquence prévue (ex. si un collègue la traite déjà).
+  # Pour l'échanger dans une classe : remplacer { ref: T3, semaines: 6 } par { ref: R3, semaines: 6 }.
+  # « remplace » : séquences qu'elle peut remplacer sans casser la progression.
+  - id: R1
+    rechange: true
+    titre: Coder et compresser l'information
+    court: Coder l'information
+    couleur: "#0d9488"
+    theme: "Partager des photos sans saturer le réseau"
+    problematique: Comment une photo de plusieurs mégaoctets devient-elle un message assez léger pour partir en quelques secondes ?
+    programme: [2.4.3a, 2.4.3d, 2.4.3c, 3.4.1a]
+    competences: [CO3.1, CO4.2, CO5.8-SIN2]
+    semaines: 4
+    remplace: [T3, C3]
+    pourquoi: "Débranché puis Python, sans matériel : accessible à toutes les classes. Le binaire sert aussi en logique combinatoire : à caler avec le collègue."
+    activites:
+      socle:
+        - "Binaire, hexadécimal, ASCII : coder et décoder un message (débranché, cartes)"
+        - "Compression sans perte RLE à la main sur une image en pixels noirs et blancs, taux de compression"
+        - "Python : compresser et décompresser une chaîne en RLE, comparer les tailles"
+      approfondissement:
+        - "Compression avec perte : comparer la taille et la qualité d'une même image enregistrée à plusieurs niveaux"
+    outils: [Thonny, VS Code, activités débranchées]
+    evaluation: "Interrogation écrite : coder / décoder, calculer un taux de compression ; programme RLE évalué sur grille."
+
+  - id: R2
+    rechange: true
+    titre: Informer l'usager avec une interface homme-machine
+    court: IHM locale
+    couleur: "#c026d3"
+    theme: "Rendre un produit utilisable par tous"
+    problematique: Comment une borne informe-t-elle l'usager, sans un mot, de ce qu'elle fait et de ce qu'il doit faire ?
+    programme: [5.3.2a, 5.3.2b, 4.3.5a, 4.3.5b, 2.4.5]
+    competences: [CO5.8-SIN2, CO7.3-SIN1, CO3.1]
+    semaines: 5
+    remplace: [T3]
+    pourquoi: "Suite directe de T2 (même ESP32 sous Wokwi), très visuel : les élèves voient tout de suite le résultat. Garde 5.3.2a de T3."
+    activites:
+      socle:
+        - "Constituants sonores, visuels, tactiles : inventaire des retours d'une borne (LED, bip, écran, bouton)"
+        - "Wokwi : afficher un texte puis une jauge sur l'écran OLED, bip au buzzer, LED d'état"
+        - "Menu à deux boutons ; découper le programme en fonctions (afficher_menu, lire_boutons)"
+      approfondissement:
+        - "Mini-projet : la borne complète (accueil, choix, confirmation), code commenté et organisé"
+    outils: ["Wokwi (ESP32, écran OLED SSD1306, buzzer, boutons)", VS Code]
+    evaluation: "TP noté : la borne fonctionne selon le scénario, programme organisé en fonctions."
+
+  - id: R3
+    rechange: true
+    titre: Décrire et programmer un comportement par états
+    court: Machines à états
+    couleur: "#4f46e5"
+    theme: "Sécuriser les déplacements"
+    problematique: Comment une barrière de parking sait-elle à chaque instant ce qu'elle doit faire ?
+    programme: [3.4.2b, 3.4.2a, 1.2.2d, 4.3.5a, 3.4.3e]
+    competences: [CO4.2, CO3.3, CO5.8-SIN2]
+    semaines: 5
+    remplace: [T3, T4]
+    pourquoi: "Prolonge le lampadaire de T2 (états jour / nuit) ; diagrammes d'états et de séquence, souvent demandés à l'écrit du bac."
+    activites:
+      socle:
+        - "Diagramme d'états de la barrière (fermée, ouverture, ouverte, fermeture), au tableau puis sur fiche"
+        - "Diagramme de séquence : usager, borne, barrière"
+        - "Traduire le diagramme en Python : une variable etat, des if / elif"
+      approfondissement:
+        - "Wokwi : barrière avec servomoteur et boutons, puis cas de la voiture sous la barrière"
+    outils: ["Wokwi (ESP32, servomoteur, boutons)", papier]
+    evaluation: "Écrit : compléter un diagramme d'états et un diagramme de séquence ; programme évalué sur grille."
+
+  - id: R4
+    rechange: true
+    titre: Extraire une information d'un signal bruité
+    court: Signal et filtrage
+    couleur: "#be123c"
+    theme: "Préserver la santé"
+    problematique: Comment un bracelet connecté trouve-t-il le rythme cardiaque dans un signal plein de bruit ?
+    programme: [3.4.1b, 3.4.1c, 2.4.2b, 5.3.1c, 2.4.3c, 3.1.4]
+    competences: [CO6.3, CO6.5-SIN1, CO7.3-SIN1]
+    semaines: 4
+    remplace: [T3, T4]
+    pourquoi: "Réinvestit le CAN de T1 ; tableur et Python, sans matériel. Utile pour les sujets de bac qui donnent des courbes."
+    activites:
+      socle:
+        - "Lire un signal : période, fréquence, amplitude ; du nombre de battements à la fréquence cardiaque"
+        - "Tableur : lisser un signal bruité (fichier fourni) par moyenne glissante, comparer avant / après"
+        - "Python : compter les pics au-dessus d'un seuil pour obtenir des battements par minute"
+      approfondissement:
+        - "Influence de la taille de la fenêtre : un lissage trop fort efface les battements"
+    outils: [tableur, Thonny, VS Code]
+    evaluation: "TD noté : lire des courbes, calculer une fréquence, justifier un réglage de filtre."
+
+  - id: R5
+    rechange: true
+    titre: Transmettre sans fil les mesures d'un capteur
+    court: Sans fil et MQTT
+    couleur: "#0369a1"
+    theme: "Surveiller l'environnement"
+    problematique: Comment les capteurs d'une ruche connectée envoient-ils leurs mesures sans câble ?
+    programme: [5.3.4c, 3.4.3a, 2.4.4a, 5.3.3c, 3.4.3d]
+    competences: [CO5.8-SIN1, CO7.3-SIN2, CO3.2]
+    semaines: 5
+    remplace: [T3]
+    pourquoi: "Garde la communication de T3 (3.4.3a, 2.4.4a) avec un objet connecté. Recoupe la séquence C3 de l'heure commune : surtout pour les D1, qui ne l'ont pas."
+    activites:
+      socle:
+        - "Comparer des liaisons sans fil (portée, débit, consommation) sur documents ; valeurs à vérifier avant diffusion"
+        - "Wokwi : l'ESP32 se connecte au Wi-Fi simulé et publie la température en MQTT"
+        - "MQTT Explorer : s'abonner, lire les messages, publier une consigne"
+      approfondissement:
+        - "Deux objets : une ruche publie, un afficheur s'abonne et déclenche une alarme"
+    outils: ["Wokwi (ESP32, Wi-Fi Wokwi-GUEST)", MQTT Explorer]
+    evaluation: "TP noté : la mesure arrive sur le broker, au bon sujet et au bon format."
+
+  - id: R6
+    rechange: true
+    titre: Choisir l'architecture d'un produit à partir de son cahier des charges
+    court: Analyser un produit
+    couleur: "#65a30d"
+    theme: "Concevoir un produit utile au lycée"
+    problematique: Carte à microcontrôleur ou nano-ordinateur, quel cerveau choisir pour la station météo du lycée ?
+    programme: [1.2.1b, 1.2.2c, 1.2.2d, 2.4.1, 5.3.3a, 5.3.3b]
+    competences: [CO1.1, CO2.1, CO3.4, CO5.8-SIN1, CO4.3]
+    semaines: 4
+    remplace: [T3, T4, T5]
+    pourquoi: "Sur table, sans poste : méthode de l'épreuve écrite (analyser, justifier un choix). Bonne préparation au projet de 72 h."
+    activites:
+      socle:
+        - "Décoder un cahier des charges : besoin, exigences, contraintes"
+        - "Chaîne d'information de la station : acquérir, traiter, communiquer"
+        - "Comparer une carte à microcontrôleur et un nano-ordinateur avec des critères (consommation, système, prix) ; valeurs à vérifier"
+      approfondissement:
+        - "Présenter et défendre son choix à l'oral, en 3 minutes"
+    outils: [papier, documents constructeurs]
+    evaluation: "Écrit au format bac : analyser un système et justifier un choix d'architecture."
+
+  - id: R7
+    rechange: true
+    titre: Réagir à temps, même quand le programme est occupé
+    court: Temps réel
+    couleur: "#b91c1c"
+    theme: "Sécuriser une machine"
+    problematique: Comment le bouton d'arrêt d'urgence d'une machine est-il pris en compte même quand le programme fait autre chose ?
+    programme: [3.4.3e, 3.4.1b, 4.3.5c, 5.3.3a, 2.4.5]
+    competences: [CO3.3, CO5.8-SIN2, CO6.5-SIN1]
+    semaines: 4
+    remplace: [T3, T4]
+    pourquoi: "Suite naturelle de la minuterie de T2 (sleep bloquant) ; Wokwi seulement."
+    activites:
+      socle:
+        - "Chronogrammes : scrutation ou interruption, temps de réaction"
+        - "Wokwi : un programme occupé (clignotement lent) rate un appui ; le corriger avec une interruption (Pin.irq)"
+        - "Mise au point : afficher les instants des événements sur le moniteur série"
+      approfondissement:
+        - "Temporisation par timer sans bloquer le programme ; anti-rebond du bouton"
+    outils: ["Wokwi (ESP32, MicroPython)", VS Code]
+    evaluation: "TP noté sur visas : le bouton est toujours pris en compte, explication sur chronogramme."
+
+
 pistes_partagees:
   commun:
     nom: Heure commune D2 + D3
@@ -221,7 +380,7 @@ pistes_partagees:
       - { jour: vendredi, heures: 1, libelle: "Vendredi midi, 1 h, TSTI2D2 + TSTI2D3 regroupées (26 élèves, labo, 1 poste pour 2)" }
     sequences:
       - { ref: C0, semaines: 7, etat: fait, fin: 2026-10-16 }
-      - { ref: C1, semaines: 7, etat: en-cours, debut: 2026-11-06, fin: 2026-12-04 }
+      - { ref: C1, semaines: 7, etat: fait, debut: 2026-11-06, fin: 2026-12-04 }
       - { ref: C2, semaines: 7 }
       - { ref: C3, semaines: 6 }
       - { ref: C4, semaines: fin }
