@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" font-family="Calibri, Arial, sans-serif" font-size="15">
+  <defs><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#ea580c"/></marker></defs>
+  <rect width="760" height="290" fill="#ffffff"/>
+  <rect x="100" y="8" width="560" height="54" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="380" y="43" text-anchor="middle" font-family="Consolas, monospace" font-size="24" font-weight="bold" xml:space="preserve"><tspan fill="#1d4ed8">h1</tspan> { <tspan fill="#c2410c">color</tspan>: <tspan fill="#15803d">navy</tspan>; <tspan fill="#c2410c">font-size</tspan>: <tspan fill="#15803d">40px</tspan>; }</text>
+  <g text-anchor="middle" font-size="15.5">
+    <text x="160" y="86" fill="#1d4ed8"><tspan font-weight="bold">sélecteur</tspan> : quelle balise ?</text>
+    <text x="380" y="86" fill="#c2410c"><tspan font-weight="bold">propriété</tspan> : quoi changer ?</text>
+    <text x="600" y="86" fill="#15803d"><tspan font-weight="bold">valeur</tspan> : comment ?</text>
+  </g>
+  <text x="170" y="122" text-anchor="middle" font-weight="bold">sans style.css</text><text x="590" y="122" text-anchor="middle" font-weight="bold">avec style.css</text>
+  <rect x="40" y="132" width="260" height="146" rx="8" fill="#fff" stroke="#475569" stroke-width="2"/>
+  <g font-family="Georgia, Times New Roman, serif"><text x="56" y="168" font-size="22" font-weight="bold">La spécialité STI2D</text><text x="56" y="204">Concevoir, programmer.</text><text x="56" y="240" fill="#1d4ed8" text-decoration="underline">Nos projets</text></g>
+  <rect x="460" y="132" width="260" height="146" rx="8" fill="#eff6ff" stroke="#475569" stroke-width="2"/>
+  <text x="590" y="172" text-anchor="middle" font-size="27" font-weight="bold" fill="#000080">La spécialité STI2D</text><text x="590" y="204" text-anchor="middle" fill="#475569" font-size="16">Concevoir, programmer.</text>
+  <rect x="525" y="222" width="130" height="34" rx="6" fill="#ea580c"/><text x="590" y="245" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold">Nos projets</text>
+  <line x1="312" y1="205" x2="448" y2="205" stroke="#ea580c" stroke-width="3" marker-end="url(#o)"/>
+  <text x="380" y="192" text-anchor="middle" font-size="14.5">même HTML,</text><text x="380" y="228" text-anchor="middle" font-size="14.5">autre style</text>
+</svg>

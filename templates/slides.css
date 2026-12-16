@@ -83,6 +83,8 @@ body.presentation {
 .diapo-corps th, .diapo-corps td { border: 1px solid var(--bordure); padding: 6px 14px; text-align: left; }
 .diapo-corps th { background: #ececec; color: #000; }
 .diapo-corps pre.hljs { font-size: 19px; }
+/* « grand-code » : code peu long projeté pendant une activité, lisible du fond de la salle */
+.diapo-corps .grand-code pre.hljs { font-size: 27px; }
 .diapo-corps :not(pre) > code { font-size: 0.9em; }
 .diapo-corps blockquote { font-size: 30px; font-style: normal; border-left: 4px solid var(--accent); padding: 6px 22px; }
 .diapo-corps .figure figcaption { font-size: 16px; }

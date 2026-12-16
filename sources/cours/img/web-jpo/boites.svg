@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" font-family="Calibri, Arial, sans-serif" font-size="15">
+  <rect width="760" height="260" fill="#ffffff"/>
+  <text x="195" y="24" text-anchor="middle" font-size="17" font-weight="bold" fill="#166534">Bien emboîté</text>
+  <text x="565" y="24" text-anchor="middle" font-size="17" font-weight="bold" fill="#b91c1c">Les boîtes se croisent</text>
+  <g font-family="Consolas, monospace" font-size="15" text-anchor="middle">
+    <text x="195" y="52">&lt;p&gt;Entrée &lt;strong&gt;libre&lt;/strong&gt;&lt;/p&gt;</text>
+    <text x="565" y="52">&lt;p&gt;Entrée &lt;strong&gt;libre&lt;/p&gt;&lt;/strong&gt;</text>
+  </g>
+  <rect x="25" y="76" width="340" height="116" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>
+  <text x="40" y="100" font-family="Consolas, monospace" font-weight="bold" fill="#1d4ed8">p</text><text x="50" y="148" font-size="18">Entrée</text>
+  <rect x="140" y="108" width="200" height="64" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="3"/>
+  <text x="152" y="128" font-family="Consolas, monospace" font-weight="bold" fill="#c2410c">strong</text><text x="250" y="152" font-size="18" font-weight="bold" text-anchor="middle">libre</text>
+  <rect x="395" y="76" width="250" height="90" rx="8" fill="#eff6ff" fill-opacity=".7" stroke="#2563eb" stroke-width="3"/>
+  <rect x="520" y="108" width="215" height="84" rx="8" fill="#fef2f2" fill-opacity=".7" stroke="#dc2626" stroke-width="3" stroke-dasharray="8 5"/>
+  <text x="410" y="100" font-family="Consolas, monospace" font-weight="bold" fill="#1d4ed8">p</text><text x="420" y="140" font-size="18">Entrée</text>
+  <text x="660" y="130" font-family="Consolas, monospace" font-weight="bold" fill="#b91c1c">strong</text><text x="585" y="148" font-size="18" font-weight="bold" text-anchor="middle">libre</text>
+  <rect x="25" y="208" width="710" height="42" rx="8" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+  <text x="380" y="235" text-anchor="middle" font-size="16">La dernière balise <tspan font-weight="bold">ouverte</tspan> est la première <tspan font-weight="bold">fermée</tspan>.</text>
+</svg>

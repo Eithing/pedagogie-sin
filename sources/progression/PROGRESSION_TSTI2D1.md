@@ -30,9 +30,9 @@ sequences:
     debut: 2026-11-06
     fin: 2026-12-04
     ressources: [COURS_TermSIN_Lampadaire_Etats, AUTO_TermSIN_Lampadaire_Etats, AUTO_TermSIN_Lampadaire_Programme, COURS_TermSIN_Lampadaire_Programme, COURS_TermSIN_Lampadaire_PasAPas, COURS_TermSIN_Lampadaire_Panne, COURS_TermSIN_Lampadaire_Minuterie]
-  - { ref: TW, semaines: 4, note: "D1 : le web commence **en avance, dès le vendredi 18 décembre** (premier cours), car la tutrice fait le TP site web le jeudi dès la rentrée. Mon heure du vendredi reste un cours / TD sur table (HTML, CSS, client / serveur)." }
+  - { ref: TW, semaines: 4, note: "D1 : le web commence **en avance, dès le vendredi 18 décembre** (premier cours), car le TP site web commence le jeudi de la rentrée, avec la tutrice. L'heure du vendredi reste un cours / TD sur table (HTML, CSS, client / serveur).", ressources: [COURS_TermSIN_Web_PremierePage, SEQUENCE_TermSIN_Web] }
   - { ref: TR, semaines: 2 }
-  - { ref: TB, semaines: 2, note: "**À définir** : D1 n'a pas de TP de bac avec moi ; que faire dans mon heure pendant ces deux semaines (proposition : étude d'un sujet de bac sur table) ?" }
+  - { ref: TB, semaines: 2, note: "**À définir** : contenu de l'heure des D1 (vendredi) pendant ces deux semaines (proposition : étude d'un sujet de bac sur table)." }
   - { ref: T4, semaines: 5 }
   - { ref: T5, semaines: fin }
 hors_perimetre:
@@ -81,6 +81,8 @@ journal:
     texte: "Rendez-vous avec la tutrice : elle traite les liaisons série et les bus avec les D1 en TP, donc T3 n'est pas faite dans mon heure. Nouveau plan, commun aux trois Terminales : le web (HTML, CSS, client / serveur) dès le vendredi 18 décembre, en cours sur table dans mon heure, pendant que la tutrice fait le TP site web à la rentrée, pour la journée portes ouvertes ; puis le réseau (OSI, IPv4, IPv6) sur 2 semaines ; puis 2 semaines pendant lesquelles les D2 font des TP de bac (contenu de mon heure à définir)."
   - date: 2026-12-14
     texte: "Précision : le premier cours web a lieu dès le vendredi 18 décembre (en avance sur D3 et le TP des D2), parce que la tutrice commence le TP site web des D1 le jeudi de la rentrée."
+  - date: 2026-12-15
+    texte: "Premier cours web du vendredi 18 décembre préparé (HTML, CSS, client / serveur, 55 min, fiche notée /20 par compétences), le même que pour l'heure commune D2 + D3. Fiche de séquence rédigée : 4 cours du vendredi, TP du jeudi avec la tutrice."
 ---
 
 ## Organisation

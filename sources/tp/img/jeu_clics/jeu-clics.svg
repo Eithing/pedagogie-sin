@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" font-family="Calibri, Arial, sans-serif"><rect width="560" height="330" fill="#fff"/>
+<rect x="30" y="14" width="500" height="302" rx="14" fill="#0f172a"/><rect x="30" y="14" width="500" height="34" rx="14" fill="#334155"/><rect x="30" y="34" width="500" height="14" fill="#334155"/><circle cx="52" cy="31" r="6" fill="#ef4444"/><circle cx="72" cy="31" r="6" fill="#f59e0b"/><circle cx="92" cy="31" r="6" fill="#22c55e"/>
+<g text-anchor="middle"><text x="280" y="86" fill="#22d3ee" font-size="28" font-weight="bold">Garage Baggio</text><text x="280" y="114" fill="#e2e8f0" font-size="18">Crédits : <tspan font-weight="bold" fill="#facc15">128</tspan>   ·   Rang : Mécano</text></g>
+<ellipse cx="280" cy="214" rx="130" ry="9" fill="#22d3ee" opacity=".55"/>
+<path d="M165,196 q4,-28 42,-32 l28,-24 q8,-6 20,-6 h48 q12,0 22,9 l24,21 q38,4 46,20 v14 q0,6 -8,6 h-214 q-8,0 -8,-8 z" fill="#dc2626"/><path d="M228,164 l18,-17 q4,-4 11,-4 h18 v21 z M284,143 h18 q7,0 12,5 l17,16 h-47 z" fill="#bae6fd"/><rect x="386" y="178" width="10" height="9" fill="#fde047"/>
+<g fill="#111827" stroke="#cbd5e1" stroke-width="5"><circle cx="212" cy="204" r="17"/><circle cx="346" cy="204" r="17"/></g>
+<text x="430" y="150" fill="#facc15" font-size="26" font-weight="bold">+3</text>
+<g font-size="16" text-anchor="middle"><rect x="60" y="246" width="210" height="46" rx="8" fill="#1d4ed8"/><text x="165" y="275" fill="#fff">Turbo : 20 crédits</text><rect x="290" y="246" width="210" height="46" rx="8" fill="#475569"/><text x="395" y="275" fill="#fff">Mécanicien : 50 crédits</text></g></svg>

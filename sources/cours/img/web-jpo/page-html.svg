@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Calibri, Arial, sans-serif" font-size="15">
+  <rect width="760" height="330" fill="#ffffff"/>
+  <text x="20" y="22" font-weight="bold" font-size="16">Le fichier sti2d.html</text><text x="490" y="22" font-weight="bold" font-size="16">Ce que le visiteur voit</text>
+  <rect x="20" y="34" width="440" height="286" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="28" y="64" width="424" height="78" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="5 4"/>
+  <rect x="28" y="148" width="424" height="142" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+  <g font-family="Consolas, monospace" font-size="14.5" fill="#1d4ed8" xml:space="preserve">
+    <text x="38" y="55">&lt;html lang="fr"&gt;</text>
+    <text x="38" y="82">&lt;head&gt;</text>
+    <text x="54" y="104">&lt;title&gt;<tspan fill="#0f172a">STI2D</tspan>&lt;/title&gt;</text>
+    <text x="54" y="126">&lt;link rel="stylesheet" href="style.css"&gt;</text>
+    <text x="38" y="167">&lt;body&gt;</text>
+    <text x="54" y="191">&lt;h1&gt;<tspan fill="#0f172a">La spécialité STI2D</tspan>&lt;/h1&gt;</text>
+    <text x="54" y="215">&lt;p&gt;<tspan fill="#0f172a">Concevoir, programmer.</tspan>&lt;/p&gt;</text>
+    <text x="54" y="239">&lt;img src="atelier.jpg" alt="L'atelier"&gt;</text>
+    <text x="54" y="263">&lt;a href="projets.html"&gt;<tspan fill="#0f172a">Nos projets</tspan>&lt;/a&gt;</text>
+    <text x="38" y="284">&lt;/body&gt;</text>
+    <text x="38" y="310">&lt;/html&gt;</text>
+  </g>
+  <text x="444" y="82" text-anchor="end" font-size="13" fill="#475569" font-weight="bold">pour le navigateur</text>
+  <text x="444" y="167" text-anchor="end" font-size="13" fill="#1d4ed8" font-weight="bold">ce qu'on voit</text>
+  <rect x="490" y="34" width="250" height="286" rx="8" fill="#fff" stroke="#475569" stroke-width="2"/>
+  <path d="M490 64 V42 a8 8 0 0 1 8 -8 H732 a8 8 0 0 1 8 8 V64 z" fill="#475569"/>
+  <path d="M502 64 V48 a6 6 0 0 1 6 -6 H572 a6 6 0 0 1 6 6 V64 z" fill="#ffffff"/><text x="540" y="59" text-anchor="middle" font-size="13">STI2D</text>
+  <g font-family="Georgia, Times New Roman, serif">
+    <text x="504" y="104" font-size="22" font-weight="bold">La spécialité STI2D</text>
+    <text x="504" y="134" font-size="15">Concevoir, programmer.</text>
+    <text x="504" y="298" font-size="15" fill="#1d4ed8" text-decoration="underline">Nos projets</text>
+  </g>
+  <rect x="504" y="150" width="170" height="120" fill="#dbeafe" stroke="#93c5fd"/><rect x="552" y="180" width="72" height="56" rx="4" fill="#1e3a8a"/><text x="588" y="214" text-anchor="middle" fill="#fff" font-weight="bold">SIN</text>
+</svg>

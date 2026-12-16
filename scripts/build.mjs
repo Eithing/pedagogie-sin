@@ -12,6 +12,7 @@
 //                       prof/DEROULE_<nom>.pdf, eleve/ELEVE_<nom>.pdf, prof/PROF_<nom>.pdf
 //   Autonomie         : eleve/ELEVE_<nom>.pdf, prof/PROF_<nom>.pdf (+ plan de travail, dépôt ENT)
 //   Progression       : PROGRESSION_<classe>.pdf à la racine du dossier de la classe (pas de séquence)
+//   Fiche de séquence : prof/SEQUENCE_<nom>.pdf (document enseignant unique)
 //   Révision          : <nom>.pdf (fiche unique, sans version prof)
 //   Champ « rangement: Eval/2nde » : toutes les sorties du document à plat dans output/Eval/2nde
 //   Fichiers joints (front matter « fichiers: ») : copiés dans eleve/
@@ -68,11 +69,11 @@ function sorties(doc, seance, progression, config, nom) {
     }];
   }
 
-  // Fiche enseignant « contexte » : un seul PDF, dans prof/ (pas de version élève)
-  if (doc.meta.type === 'contexte') {
+  // Fiches enseignant « contexte » et « sequence » : un seul PDF, dans prof/ (pas de version élève)
+  if (['contexte', 'sequence'].includes(doc.meta.type)) {
     return [{
       cle: 'contexte', html: rendreHtml({ meta: doc.meta, corps: variante(doc.corps, 'prof', config), cible: 'prof', config, fichierSource: doc.fichier }),
-      fichierHtml: cache('contexte'), pdf: ici('prof', `${nom}.pdf`), libelle: 'FICHE ENSEIGNANT',
+      fichierHtml: cache('contexte'), pdf: ici('prof', `${nom}.pdf`), libelle: doc.meta.type === 'sequence' ? 'FICHE DE SÉQUENCE' : 'FICHE ENSEIGNANT',
     }];
   }
 
@@ -139,7 +140,7 @@ async function construire(fichier, config, manifeste) {
   }
 
   // Texte du cahier de textes Pronote (titre + description), dans le dossier prof du document
-  if (!progression && doc.meta.type !== 'contexte') {
+  if (!progression && !['contexte', 'sequence'].includes(doc.meta.type)) {
     const cible = path.join(dossierDe(doc.meta, nom, config, 'prof'), `PRONOTE_${nom}.txt`);
     fs.mkdirSync(path.dirname(cible), { recursive: true });
     fs.writeFileSync(cible, fichierPronote(doc.meta, nom, config, { corps: doc.corps, seance: seance?.seance }));

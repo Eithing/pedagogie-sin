@@ -93,6 +93,8 @@ journal:
     texte: "Précision : le web ne commence qu'en janvier le mardi. Le mardi 15 décembre : séance à définir (autre sujet, avant les vacances). À l'heure commune du vendredi 18, premier cours web, le même que pour les D1, pour ne pas créer de décalage."
   - date: 2026-12-14
     texte: "Mardi 15 décembre : T2 se prolonge d'une séance avant les vacances, avec « les néons de la voiture » (Wokwi : quatre effets avec elif, un bouton, une sirène), simple et ludique, non notée, qui reprend le elif du crépuscule. Initiation facultative à la programmation objet (Python puis Lua) pour les deux ou trois élèves qui codent déjà en Lua (Garry's Mod, nanos world)."
+  - date: 2026-12-15
+    texte: "Heure commune du vendredi 18 décembre : premier cours web préparé (HTML, CSS, client / serveur, 55 min, fiche notée /20 par compétences), le même que pour les D1. Fiche de séquence rédigée : 4 cours, et 3 TP allégés les 5, 12 et 19 janvier."
 ---
 
 ## Organisation

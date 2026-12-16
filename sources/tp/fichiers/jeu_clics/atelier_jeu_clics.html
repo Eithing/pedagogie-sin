@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier jeu web</title>
+<style>
+  :root { --fond:#f1f5f9; --carte:#fff; --texte:#1e293b; --doux:#64748b; --bord:#cbd5e1; --accent:#1d4ed8; --code:#0f172a; --code-texte:#e2e8f0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; background: var(--fond); color: var(--texte); display: flex; flex-direction: column; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 16px; background: var(--carte); border-bottom: 1px solid var(--bord); }
+  header h1 { font-size: 16px; margin: 0 8px 0 0; color: var(--accent); }
+  header label { font-size: 13px; color: var(--doux); }
+  header input { font: inherit; font-size: 14px; padding: 5px 8px; border: 1px solid var(--bord); border-radius: 6px; width: 190px; }
+  .espace { flex: 1; }
+  #etat { font-size: 12px; color: var(--doux); }
+  button { font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--bord); background: var(--carte); color: var(--texte); cursor: pointer; }
+  button.principal { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  main { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px 16px; min-height: 0; }
+  .panneau { display: flex; flex-direction: column; min-height: 0; min-width: 0; background: var(--carte); border: 1px solid var(--bord); border-radius: 8px; overflow: hidden; }
+  .onglets { display: flex; align-items: center; border-bottom: 1px solid var(--bord); padding-right: 8px; }
+  .onglets .onglet { border: 0; border-radius: 0; background: transparent; padding: 9px 14px; color: var(--doux); }
+  .onglets .onglet.actif { color: var(--accent); font-weight: 700; box-shadow: inset 0 -3px 0 var(--accent); }
+  .zone { flex: 1; display: flex; min-height: 0; background: var(--code); }
+  .zone[hidden] { display: none; }
+  .numeros { width: 44px; overflow: hidden; padding: 12px 8px 12px 0; text-align: right; color: #64748b; font: 14px/1.5 Consolas, "Courier New", monospace; white-space: pre; user-select: none; }
+  textarea { flex: 1; min-width: 0; border: 0; resize: none; padding: 12px; font: 14px/1.5 Consolas, "Courier New", monospace; background: var(--code); color: var(--code-texte); tab-size: 2; outline: none; white-space: pre; overflow: auto; }
+  iframe { flex: 1; width: 100%; border: 0; background: #fff; min-height: 0; }
+  .titre-panneau { padding: 9px 14px; font-weight: 700; color: var(--doux); border-bottom: 1px solid var(--bord); font-size: 14px; }
+  #console { height: 92px; overflow: auto; padding: 6px 12px; border-top: 1px solid var(--bord); font: 13px/1.5 Consolas, "Courier New", monospace; background: #f8fafc; }
+  #console .erreur { color: #b91c1c; font-weight: 600; }
+  #console .entree { color: var(--accent); }
+  #commande { border: 0; border-top: 1px solid var(--bord); padding: 8px 12px; font: 13px Consolas, "Courier New", monospace; outline-offset: -2px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Atelier jeu web</h1>
+  <label>Noms du binôme <input id="noms" autocomplete="off"></label>
+  <span class="espace"></span>
+  <span id="etat"></span>
+  <button id="ouvrir" type="button">Ouvrir un jeu…</button>
+  <button id="reinit" type="button">Recommencer</button>
+  <button id="telecharger" type="button">Télécharger mon jeu</button>
+  <input id="fichier" type="file" accept=".html,.htm" hidden>
+</header>
+<main>
+  <section class="panneau">
+    <div class="onglets">
+      <button type="button" class="onglet actif" data-onglet="html">HTML (contenu)</button>
+      <button type="button" class="onglet" data-onglet="css">CSS (style)</button>
+      <button type="button" class="onglet" data-onglet="js">JavaScript (programme)</button>
+      <span class="espace"></span>
+      <button id="lancer" class="principal" type="button" title="Ctrl + Entrée">▶ Lancer</button>
+    </div>
+    <div class="zone" data-zone="html"><div class="numeros"></div><textarea id="html" spellcheck="false" aria-label="Code HTML"></textarea></div>
+    <div class="zone" data-zone="css" hidden><div class="numeros"></div><textarea id="css" spellcheck="false" aria-label="Code CSS"></textarea></div>
+    <div class="zone" data-zone="js" hidden><div class="numeros"></div><textarea id="js" spellcheck="false" aria-label="Code JavaScript"></textarea></div>
+  </section>
+  <section class="panneau">
+    <div class="titre-panneau">Mon jeu</div>
+    <iframe id="apercu" title="Mon jeu" sandbox="allow-scripts allow-modals"></iframe>
+    <div id="console" aria-live="polite"></div>
+    <input id="commande" placeholder="Console : tape une instruction JavaScript, puis Entrée" autocomplete="off" spellcheck="false">
+  </section>
+</main>
+<script>
+var DEPART = {
+html: `<h1>Mon garage</h1>
+
+<p>Crédits : <strong id="affichage">0</strong></p>
+
+<button id="boutonClic">🏎️</button>
+
+<p id="message">Clique sur la voiture !</p>
+`,
+css: `body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+#boutonClic {
+  font-size: 40px;
+}
+`,
+js: `// ----- Les variables du jeu -----
+let credits = 0;     // ce que le joueur possede
+let parClic = 1;     // ce que rapporte un clic
+
+// ----- Les elements de la page (retrouves par leur id) -----
+const affichage = document.getElementById("affichage");
+const message = document.getElementById("message");
+const boutonClic = document.getElementById("boutonClic");
+
+// ----- Mettre la page a jour -----
+function afficher() {
+  affichage.textContent = credits;
+}
+
+// ----- Mission 2 : un clic sur la voiture -----
+function cliquer() {
+  message.textContent = "Vroum !";
+  // TODO mission 2 : gagner des credits, puis mettre la page a jour
+}
+boutonClic.addEventListener("click", cliquer);
+
+// ----- Mission 3 : la boutique -----
+
+// ----- Mission 4 : les revenus automatiques -----
+
+afficher();
+`
+};
+var CLE = 'atelier-jeu-clics';
+var noms = document.getElementById('noms'), etat = document.getElementById('etat');
+var apercu = document.getElementById('apercu'), sortie = document.getElementById('console'), commande = document.getElementById('commande');
+var zones = {};
+['html', 'css', 'js'].forEach(function (k) { zones[k] = document.getElementById(k); });
+
+function sauver() {
+  try {
+    localStorage.setItem(CLE, JSON.stringify({ html: zones.html.value, css: zones.css.value, js: zones.js.value, noms: noms.value }));
+    etat.textContent = 'Enregistré dans ce navigateur';
+  } catch (e) { etat.textContent = 'Pense à télécharger ton jeu avant de fermer'; }
+}
+function numeroter(k) {
+  var z = zones[k], n = z.value.split('\n').length, t = '';
+  for (var i = 1; i <= n; i++) t += i + '\n';
+  z.previousElementSibling.textContent = t + '\n';
+  z.previousElementSibling.scrollTop = z.scrollTop;
+}
+
+// La page complete. Le pont (erreurs, console) n'existe que dans l'apercu.
+var PONT = '(' + function () {
+  function dire(genre, texte, ligne) { parent.postMessage({ jeu: true, genre: genre, texte: texte, ligne: ligne }, '*'); }
+  window.onerror = function (m, f, ligne) { dire('erreur', m, ligne); };
+  var log = console.log;
+  console.log = function () { log.apply(console, arguments); dire('sortie', Array.prototype.map.call(arguments, String).join(' ')); };
+  window.addEventListener('message', function (ev) {
+    if (!ev.data || typeof ev.data.commande !== 'string') return;
+    try { var r = (0, eval)(ev.data.commande); if (r !== undefined) dire('sortie', String(r)); }
+    catch (e) { dire('erreur', String(e), 0); }
+  });
+} + ')();';
+var ligneJs = 0;
+function page(avecPont) {
+  var avant = '<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+    '<meta name="author" content="' + noms.value.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '">\n<title>Mon jeu</title>\n' +
+    '<style id="css-eleve">\n' + zones.css.value + '\n</style>\n' +
+    (avecPont ? '<script>' + PONT + '<\/script>\n' : '') + '</head>\n<body>\n' + zones.html.value + '\n<script id="js-eleve">\n';
+  ligneJs = avant.split('\n').length - 1;
+  return avant + zones.js.value.replace(/<\/script/gi, '<\\/script') + '\n<\/script>\n</body>\n</html>\n';
+}
+function ecrire(classe, texte) {
+  var d = document.createElement('div');
+  d.className = classe; d.textContent = texte;
+  sortie.appendChild(d); sortie.scrollTop = sortie.scrollHeight;
+}
+function lancer() { sortie.textContent = ''; apercu.srcdoc = page(true); sauver(); }
+
+window.addEventListener('message', function (ev) {
+  if (ev.source !== apercu.contentWindow || !ev.data || !ev.data.jeu) return;
+  var d = ev.data;
+  if (d.genre !== 'erreur') return ecrire('sortie', d.texte);
+  var l = d.ligne ? d.ligne - ligneJs : 0;
+  ecrire('erreur', (l > 0 ? 'JavaScript, ligne ' + l + ' : ' : '') + String(d.texte).replace(/^Uncaught /, ''));
+});
+commande.addEventListener('keydown', function (ev) {
+  if (ev.key !== 'Enter' || !commande.value.trim()) return;
+  ecrire('entree', '> ' + commande.value);
+  apercu.contentWindow.postMessage({ commande: commande.value }, '*');
+  commande.value = '';
+});
+
+var minuteur = null;
+Object.keys(zones).forEach(function (k) {
+  var z = zones[k];
+  z.addEventListener('input', function () { numeroter(k); clearTimeout(minuteur); minuteur = setTimeout(sauver, 400); });
+  z.addEventListener('scroll', function () { z.previousElementSibling.scrollTop = z.scrollTop; });
+  z.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Tab') return;
+    ev.preventDefault();
+    z.setRangeText('  ', z.selectionStart, z.selectionEnd, 'end');
+  });
+});
+noms.addEventListener('input', sauver);
+document.addEventListener('keydown', function (ev) {
+  if (ev.ctrlKey && ev.key === 'Enter') { ev.preventDefault(); lancer(); }
+});
+document.querySelectorAll('.onglet').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('.onglet').forEach(function (x) { x.classList.toggle('actif', x === b); });
+    document.querySelectorAll('.zone').forEach(function (z) { z.hidden = z.dataset.zone !== b.dataset.onglet; });
+    zones[b.dataset.onglet].focus();
+  });
+});
+document.getElementById('lancer').addEventListener('click', lancer);
+
+function remplir(c) {
+  Object.keys(zones).forEach(function (k) { zones[k].value = c[k]; numeroter(k); });
+}
+document.getElementById('reinit').addEventListener('click', function () {
+  if (!confirm('Effacer votre travail et repartir du jeu de départ ?')) return;
+  remplir(DEPART); lancer();
+});
+document.getElementById('telecharger').addEventListener('click', function () {
+  if (!noms.value.trim()) { alert('Écrivez les noms du binôme en haut avant de télécharger.'); return; }
+  var nom = ('jeu_' + noms.value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9_-]+/g, '_') + '.html';
+  var lien = document.createElement('a');
+  lien.href = URL.createObjectURL(new Blob([page(false)], { type: 'text/html' }));
+  lien.download = nom;
+  document.body.appendChild(lien); lien.click(); lien.remove();
+  etat.textContent = 'Téléchargé : ' + nom;
+});
+var fichier = document.getElementById('fichier');
+document.getElementById('ouvrir').addEventListener('click', function () { fichier.click(); });
+fichier.addEventListener('change', function () {
+  var f = fichier.files[0];
+  if (!f) return;
+  f.text().then(function (texte) {
+    var doc = new DOMParser().parseFromString(texte, 'text/html');
+    var css = doc.getElementById('css-eleve'), js = doc.getElementById('js-eleve');
+    if (!css || !js) { alert('Ce fichier ne vient pas de cet atelier.'); return; }
+    var propre = function (t) { return t.replace(/^\n|\n$/g, ''); };
+    var contenu = { css: propre(css.textContent), js: propre(js.textContent) };
+    js.remove();
+    contenu.html = propre(doc.body.innerHTML);
+    var auteur = doc.querySelector('meta[name="author"]');
+    if (auteur) noms.value = auteur.content;
+    remplir(contenu); lancer();
+  });
+  fichier.value = '';
+});
+
+var garde = null;
+try { garde = JSON.parse(localStorage.getItem(CLE)); } catch (e) {}
+noms.value = garde ? garde.noms || '' : '';
+remplir(garde || DEPART);
+lancer();
+if (garde) etat.textContent = 'Travail précédent retrouvé';
+</script>
+</body>
+</html>

@@ -411,6 +411,7 @@ function couverture(p) {
     ${raisons ? `<div class="c-hors"><b>Hors périmètre de mes créneaux :</b><ul>${raisons}</ul></div>` : ''}`;
 }
 
+// « partage: true » : version à transmettre, sans journal interne ni séquences de rechange
 export function rendreProgression(doc, p, config) {
   const m = doc.meta;
   const seqs = p.pistes.flatMap((pi) => pi.sequences.map((s) => ({ ...s, piste: pi })));
@@ -446,7 +447,7 @@ export function rendreProgression(doc, p, config) {
     <div class="kpis">
       ${p.groupe ? `<div><b>${p.sous.length}</b><span>classes</span></div>
       <div><b>${new Set(seqs.map((s) => s.id)).size}</b><span>séquences différentes</span></div>
-      <div><b>${(p.catalogue?.sequences ?? []).filter((s) => s.rechange).length}</b><span>séquences de rechange</span></div>` : `<div><b>${nb('fait')}</b><span>séquences réalisées</span></div>
+      ${m.partage ? '' : `<div><b>${(p.catalogue?.sequences ?? []).filter((s) => s.rechange).length}</b><span>séquences de rechange</span></div>`}` : `<div><b>${nb('fait')}</b><span>séquences réalisées</span></div>
       <div><b>${nb('en-cours')}</b><span>en cours</span></div>
       <div><b>${nb('prevu')}</b><span>à venir</span></div>`}
       <div><b>${fmtH(hFaites)} / ${fmtH(hTotal)} h</b><span>heures écoulées / année</span></div>
@@ -467,9 +468,9 @@ export function rendreProgression(doc, p, config) {
     ${principes ? `<ul class="principes">${principes}</ul>` : ''}
     ${couverture(p)}
 
-    ${p.groupe && rechange(p) ? `<div class="saut-page"></div><h1 class="partie">Séquences de rechange</h1>${rechange(p)}` : ''}
+    ${p.groupe && !m.partage && rechange(p) ? `<div class="saut-page"></div><h1 class="partie">Séquences de rechange</h1>${rechange(p)}` : ''}
 
-    ${journal ? `<h1 class="partie">Journal des ajustements</h1><table class="journal"><tbody>${journal}</tbody></table>` : ''}
+    ${journal && !m.partage ? `<h1 class="partie">Journal des ajustements</h1><table class="journal"><tbody>${journal}</tbody></table>` : ''}
   </main>`;
 
   return page({

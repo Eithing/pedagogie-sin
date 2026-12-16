@@ -72,7 +72,7 @@ sequences:
       - "Cyberviolence : article 222-33-2-2 du code pénal et ressources d'aide"
     outils: [Python (Thonny ou Basthon), activités débranchées]
     evaluation: "Évaluation écrite : caractéristiques d'un graphe simple et analyse d'une situation de cyberviolence."
-    ressources: [COURS_SNT_Python_Variables, TP_SNT_RS_Suggestions]
+    ressources: [COURS_SNT_Python_Variables, COURS_SNT_Python_Dessin, TP_SNT_RS_Suggestions]
     semaines: 4
 
   - id: S4
@@ -194,6 +194,8 @@ journal:
     texte: "Séance de révision du 4 décembre (9 h) modifiée : on garde le retour sur le TP « coulisses » et le vrai / faux, mais l'interrogation blanche est remplacée par quatre situations à analyser en binôme puis discutées au tableau (lien piégé et https, licence d'une photo pour une soirée payante, résultats de moteurs et « sponsorisé », cookies tiers et navigation privée). Toujours non notée ; fiche de révision distribuée sur papier."
   - date: 2026-12-14
     texte: "Vendredi 11 décembre : professeur malade, cours non assurés. L'interrogation Web (sujets A / B) passe au vendredi 18 décembre, 9 h, dernier cours avant les vacances ; la séance « Python pas à pas (1) : afficher et ranger dans une variable » du groupe 2 (8 h) n'a pas eu lieu : elle est à reprogrammer (le 18 décembre à 8 h, c'est le tour du groupe 1). Le thème « Réseaux sociaux » commence en classe entière à la rentrée de janvier."
+  - date: 2026-12-17
+    texte: "Vendredi 18 décembre, 8 h : le groupe 1, qui a déjà fait « Python pas à pas (1) », a une séance bonus non notée, « Dessiner avec Python » (variables et tracés avec le module turtle, boucle donnée toute faite). Le groupe 2 ne l'aura pas : il fait « Python pas à pas (1) » à son prochain TP (8 janvier, proposition). Les deux groupes sont alors au même point, et la séance sur les listes suit (15 et 22 janvier, proposition)."
 ---
 
 ## Intentions pédagogiques

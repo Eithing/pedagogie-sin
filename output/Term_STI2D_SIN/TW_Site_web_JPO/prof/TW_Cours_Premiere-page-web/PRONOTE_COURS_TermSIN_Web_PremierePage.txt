@@ -1,0 +1,45 @@
+﻿=== TSTI2D1 (vendredi 18 décembre, 12 h) ===
+Titre de la séance :
+TW Créer un site web pour la journée portes ouvertes — Cours : HTML, CSS et dialogue client / serveur
+
+Description :
+Première séance de la séquence web, cours et exercices sur table : architecture client / serveur et requête HTTP, structure d'une page HTML, règle CSS. Fiche notée /20 par compétences.
+
+=== TSTI2D2 + TSTI2D3, heure commune (vendredi 18 décembre, 13 h) ===
+Titre de la séance :
+CW Le web en classe commune — Cours : HTML, CSS et dialogue client / serveur
+
+Description :
+Première séance de la séquence web, heure commune D2 + D3, cours et exercices sur table : architecture client / serveur et requête HTTP, structure d'une page HTML, règle CSS. Fiche notée /20 par compétences.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : séance sur table, sans poste informatique. Alternance d'apports courts au tableau et d'exercices individuels, chacun corrigé avant la notion suivante.
+
+Prérequis :
+- Notions de 2nde (SNT, thème Web) : navigateur, lien, adresse d'une page. Aucun souvenir précis du code n'est nécessaire.
+
+Objectifs :
+- Décrire le dialogue entre un navigateur et un serveur web (requête, réponse, codes 200 et 404)
+- Lire le code HTML d'une page et prévoir ce qui s'affiche
+- Repérer et corriger des erreurs de balises
+- Écrire une page simple et deux règles CSS à partir d'une maquette
+
+Déroulé :
+- Le dialogue client / serveur (10 min) : présentation au tableau 6 min ; activité « Qui fait quoi ? » 4 min, individuel
+- HTML : le contenu (20 min) : présentation au tableau 9 min ; activité « Lire une page » 6 min, individuel ; activité « Trois erreurs à corriger » 5 min, individuel
+- CSS : l'apparence (8 min) : présentation au tableau 4 min ; activité « Prévoir et écrire un style » 4 min, individuel
+- De la maquette à la page (11 min) : présentation au tableau 3 min ; activité « La page de la MDL » 8 min, individuel
+- Bilan (6 min) : activité « Quiz de sortie » 4 min, individuel ; trace écrite 2 min
+
+Compétences et connaissances du programme :
+- CO3.2 : Identifier et caractériser l'agencement matériel et/ou logiciel d'un produit.
+- CO4.2 : Décrire le fonctionnement et/ou l'exploitation d'un produit en utilisant l'outil de description le plus pertinent.
+- 2.4.4c : Architecture Client/Serveur.
+- 3.4.3d : Communication au sein d'un réseau : trames TCP/IP, UDP ; sockets ; protocoles FTP, http.
+- 4.3.5b : Codage dans un langage spécifique. Règles d'écriture (organisation du code, commentaires, documentation, etc.).
+- 4.3.5c : Mise au point.
+
+Évaluation par compétences (niveaux : non acquis, en cours, acquis, maîtrisé) :
+- Décrire le dialogue entre le client et le serveur (2.4.4c)
+- Lire le code d'une page et corriger ses erreurs (4.3.5c)
+- Écrire une page HTML et son style à partir d'une maquette (4.3.5b)

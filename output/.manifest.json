@@ -456,5 +456,36 @@
     "Term_STI2D_SIN/T2_Programmer_un_uC/eleve/T2_Distanciel_POO-en-Lua/main_voiture.lua",
     "Term_STI2D_SIN/T2_Programmer_un_uC/eleve/T2_Distanciel_POO-en-Lua/main_partie.lua",
     "Term_STI2D_SIN/T2_Programmer_un_uC/eleve/T2_Distanciel_POO-en-Lua/partie_nanos.lua"
+  ],
+  "sources/cours/COURS_TermSIN_Web_PremierePage.md": [
+    "Term_STI2D_SIN/TW_Site_web_JPO/eleve/TW_Cours_Premiere-page-web/ELEVE_COURS_TermSIN_Web_PremierePage.pdf",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_Cours_Premiere-page-web/PROF_COURS_TermSIN_Web_PremierePage.pdf",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_Cours_Premiere-page-web/DEROULE_COURS_TermSIN_Web_PremierePage.pdf",
+    "Term_STI2D_SIN/TW_Site_web_JPO/slides/TW_Cours_Premiere-page-web/COURS_TermSIN_Web_PremierePage.html",
+    "Term_STI2D_SIN/TW_Site_web_JPO/slides/TW_Cours_Premiere-page-web/SLIDES_COURS_TermSIN_Web_PremierePage.pdf",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_Cours_Premiere-page-web/PRONOTE_COURS_TermSIN_Web_PremierePage.txt",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_Cours_Premiere-page-web/GRILLE_COURS_TermSIN_Web_PremierePage.xlsx"
+  ],
+  "sources/sequence/SEQUENCE_TermSIN_Web.md": [
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_Sequence_Site-web-JPO/SEQUENCE_TermSIN_Web.pdf"
+  ],
+  "sources/progression/PROGRESSION_Terminales_Partage.md": [
+    "Term_STI2D_SIN/PROGRESSION_Terminales_Partage.pdf"
+  ],
+  "sources/cours/COURS_SNT_Python_Dessin.md": [
+    "2nde_SNT/S3_Reseaux_sociaux/eleve/S3_Cours_Python-Bonus-Dessin/ELEVE_COURS_SNT_Python_Dessin.pdf",
+    "2nde_SNT/S3_Reseaux_sociaux/prof/S3_Cours_Python-Bonus-Dessin/PROF_COURS_SNT_Python_Dessin.pdf",
+    "2nde_SNT/S3_Reseaux_sociaux/prof/S3_Cours_Python-Bonus-Dessin/DEROULE_COURS_SNT_Python_Dessin.pdf",
+    "2nde_SNT/S3_Reseaux_sociaux/slides/S3_Cours_Python-Bonus-Dessin/COURS_SNT_Python_Dessin.html",
+    "2nde_SNT/S3_Reseaux_sociaux/slides/S3_Cours_Python-Bonus-Dessin/SLIDES_COURS_SNT_Python_Dessin.pdf",
+    "2nde_SNT/S3_Reseaux_sociaux/prof/S3_Cours_Python-Bonus-Dessin/PRONOTE_COURS_SNT_Python_Dessin.txt",
+    "2nde_SNT/S3_Reseaux_sociaux/eleve/S3_Cours_Python-Bonus-Dessin/dessin_neon.py"
+  ],
+  "sources/tp/TP_TermSIN_Web_JeuClics.md": [
+    "Term_STI2D_SIN/TW_Site_web_JPO/eleve/TW_TP_Jeu-de-clics/ELEVE_TP_TermSIN_Web_JeuClics.pdf",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_TP_Jeu-de-clics/PROF_TP_TermSIN_Web_JeuClics.pdf",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_TP_Jeu-de-clics/PRONOTE_TP_TermSIN_Web_JeuClics.txt",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_TP_Jeu-de-clics/GRILLE_TP_TermSIN_Web_JeuClics.xlsx",
+    "Term_STI2D_SIN/TW_Site_web_JPO/eleve/TW_TP_Jeu-de-clics/atelier_jeu_clics.html"
   ]
 }

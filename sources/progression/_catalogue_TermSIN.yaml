@@ -19,7 +19,7 @@ sequences:
       socle:
         - "Lecture de diagrammes SysML d'un système réel : contexte, cas d'utilisation, exigences, blocs"
         - "Chaîne d'information du système : acquérir, traiter, communiquer"
-    evaluation: "Non notée (effectif très réduit et incident d'appel ce jour-là)."
+    evaluation: "Non notée."
 
   - id: T1
     titre: Acquérir une grandeur physique
@@ -146,17 +146,17 @@ sequences:
     couleur: "#ea580c"
     theme: "Faire connaître le lycée"
     problematique: Comment présenter une association ou une filière du lycée sur une page web que les visiteurs de la journée portes ouvertes auront envie de lire ?
-    programme: [2.4.4c, 3.4.3d, 4.3.5b]
+    programme: [2.4.4c, 3.4.3d, 4.3.5b, 4.3.5c]
     competences: [CO4.1, CO4.3, CO5.1]
     activites:
       socle:
-        - "D1 (mon heure) : cours / TD sur table, comme l'heure commune (HTML, CSS, client / serveur), premier cours dès le 18 décembre ; leur TP site web est fait par la tutrice le jeudi, à la rentrée"
+        - "D1 (vendredi, 1 h) : cours / TD sur table, le même que l'heure commune (HTML, CSS, client / serveur), dès le 18 décembre ; TP site web le jeudi avec la tutrice, à partir de la rentrée"
         - "D3 (mardi, 1 h) : TP / TD allégé, même sujet que D2, une page au lieu d'un site"
-        - "Sujets (liste de la tutrice) : Baggio asso solidarité, asso sport, MDL, spécialité STI2D, soutien scolaire (jeu ludique), résultats du bac, poursuite d'études, une autre passion, semaine de l'orientation"
+        - "Sujets proposés : Baggio asso solidarité, asso sport, MDL, spécialité STI2D, soutien scolaire (jeu ludique), résultats du bac, poursuite d'études, une autre passion, semaine de l'orientation"
       approfondissement:
         - "D2 (vendredi après-midi) : TP site web en groupes, 3 séances à partir de janvier, pages présentées à la journée portes ouvertes"
     outils: [éditeur de texte, navigateur, outils de développement (F12)]
-    evaluation: "Pages évaluées sur grille de compétences (structure HTML, mise en forme CSS, contenu, présentation orale à la JPO) : à construire, si possible commune avec la tutrice."
+    evaluation: "Pages évaluées sur grille de compétences (structure HTML, mise en forme CSS, contenu, présentation orale à la JPO). Grille à construire, si possible commune aux trois classes."
     note: "**Plan du 14 décembre, ouvert au changement.** À définir : date de la journée portes ouvertes ; où les pages seront hébergées et montrées (postes du labo, serveur du lycée) ; droit à l'image et validation du contenu par chaque association."
 
   - id: TR
@@ -212,14 +212,15 @@ sequences:
     couleur: "#ea580c"
     theme: "Faire connaître le lycée"
     problematique: Que se passe-t-il entre le moment où l'on tape une adresse et celui où la page s'affiche, et comment cette page est-elle écrite ?
-    programme: [2.4.4c, 3.4.3d, 4.3.5b]
+    programme: [2.4.4c, 3.4.3d, 4.3.5b, 4.3.5c]
     competences: [CO4.2, CO3.2]
     activites:
       socle:
         - "Sur table, sans PC : cours et TD courts, exposé au tableau avec schémas puis petites activités (format du 4 décembre) ; premier cours le 18 décembre, le même que pour les D1"
         - "Client / serveur, requête et réponse HTTP, URL"
         - "Lire et écrire du HTML (balises, structure d'une page), mettre en forme avec CSS (sélecteurs, propriétés)"
-    evaluation: "À définir : TD noté par compétences en fin de séquence."
+    evaluation: "Fiche d'activités notée par compétences le 18 décembre, bilan noté le 22 janvier."
+    ressources: [COURS_TermSIN_Web_PremierePage, SEQUENCE_TermSIN_Web]
 
   - id: CR
     titre: "Le réseau en classe commune : OSI, IPv4, IPv6"

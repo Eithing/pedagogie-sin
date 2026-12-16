@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" font-family="Calibri, Arial, sans-serif" font-size="15">
+  <rect width="760" height="270" fill="#ffffff"/>
+  <rect x="20" y="10" width="400" height="250" rx="8" fill="#ffffe0" stroke="#475569" stroke-width="2.5"/>
+  <path d="M20 40 V18 a8 8 0 0 1 8 -8 H412 a8 8 0 0 1 8 8 V40 z" fill="#475569"/><text x="40" y="30" fill="#fff" font-size="14">www.lycee-exemple.fr/mdl.html</text>
+  <g font-family="Georgia, Times New Roman, serif">
+    <text x="42" y="82" font-size="27" font-weight="bold" fill="#008000">Maison des lycéens</text>
+    <text x="42" y="116" font-size="17">Un lieu géré par les élèves.</text>
+    <text x="64" y="148" font-size="17">•  Club jeux</text><text x="64" y="174" font-size="17">•  Club musique</text>
+    <text x="42" y="216" font-size="17" fill="#1d4ed8" text-decoration="underline">Adhérer</text>
+  </g>
+  <g stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4"><line x1="300" y1="74" x2="450" y2="74"/><line x1="250" y1="111" x2="450" y2="111"/><line x1="190" y1="158" x2="450" y2="158"/><line x1="110" y1="211" x2="450" y2="211"/></g>
+  <g font-size="16"><text x="458" y="79">grand titre, en vert</text><text x="458" y="116">un paragraphe</text><text x="458" y="163">une liste de deux éléments</text><text x="458" y="216">un lien vers la page adhesion.html</text><text x="458" y="248" fill="#475569">fond de la page : jaune clair</text></g>
+</svg>

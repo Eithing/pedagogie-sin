@@ -1,0 +1,31 @@
+﻿=== 2nde, TP du 1er demi-groupe (vendredi 18 décembre, 8 h) ===
+Titre de la séance :
+S3 Les réseaux sociaux — Séance : Python, réinvestir les variables avec le module turtle
+
+Description :
+S3, demi-groupe sur Basthon, séance d'approfondissement : réinvestir les variables (créer, modifier, suivre) dans un programme de tracé, première rencontre avec la répétition. Non noté.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : Séance guidée en demi-groupe, travail individuel sur poste informatique (Basthon, Python 3, module turtle), programme de départ fourni. Démarche : modifier un paramètre, exécuter, observer, expliquer à l'oral.
+
+Prérequis :
+- « Python pas à pas (1) » : print et les variables
+
+Objectifs :
+- Réinvestir la notion de variable : créer, modifier, utiliser dans une instruction
+- Lire et modifier un programme fourni, et relier la valeur d'une variable au résultat obtenu
+- Découvrir une boucle bornée toute faite (for … in range) et l'effet du nombre de répétitions
+- Écrire un programme personnel à partir d'un modèle
+
+Déroulé :
+- Introduction (3 min) : présentation de l'objectif, un même programme et plusieurs tracés
+- Apport (4 min) : les instructions de déplacement et de rotation ; activité 1 (8 min, individuel) : tracer un carré dont le côté est une variable
+- Apport (4 min) : répéter des instructions ; activité 2 (10 min, individuel) : faire varier l'angle et observer
+- Apport (4 min) : une variable modifiée à chaque répétition ; activité 3 (7 min, individuel) : faire varier les paramètres, superposer deux tracés
+- Activité 4 (10 min, individuel) : programme personnel
+- Mise en commun (3 min, classe) : présentation des réalisations ; bilan (2 min) : trace écrite projetée
+
+Compétences et connaissances du programme :
+- PY.1 : Affectations, variables ; séquences ; instructions conditionnelles ; boucles bornées et non bornées ; définitions et appels de fonctions
+
+Activité non notée : évaluation formative, observation et questionnement oral pendant la séance.

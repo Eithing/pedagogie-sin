@@ -38,7 +38,7 @@ sequences:
     debut: 2026-11-06
     fin: 2026-12-18
     ressources: [TP_TermSIN_Lampadaire_Wokwi, AUTO_TermSIN_Lampadaire_Wokwi, AUTO_TermSIN_Lampadaire_Pieton, COURS_TermSIN_Python_Jeu, COURS_TermSIN_Conditions_Parking, TP_TermSIN_Python_Reflexes, TP_TermSIN_Python_Memoire]
-  - { ref: TW, semaines: 3, note: "D2 : TP site web en groupes le vendredi après-midi, **à partir de janvier** (3 séances), à présenter à la journée portes ouvertes. **À définir** : en janvier, le TP prend-il tout l'après-midi, ou 1 h, les 2 autres heures restant au projet ?" }
+  - { ref: TW, semaines: 3, note: "D2 : TP site web en groupes le vendredi après-midi, **à partir de janvier** (3 séances), à présenter à la journée portes ouvertes. **À définir** : en janvier, le TP prend-il tout l'après-midi, ou 1 h, les 2 autres heures restant au projet ?", ressources: [TP_TermSIN_Web_JeuClics, COURS_TermSIN_Web_PremierePage, SEQUENCE_TermSIN_Web] }
   - { ref: TR, semaines: 2, note: "D2 : TP réseau sur simulateur (Filius, Cisco Packet Tracer), avec rappels de cours (modèle OSI, IPv4, IPv6)." }
   - { ref: TB, semaines: 2, note: "D2 : deux TP de la banque des épreuves (ecebac.fr), juste avant les vacances d'hiver. **À choisir** : quels sujets." }
   - { ref: GO, semaines: 1 }
@@ -93,6 +93,10 @@ journal:
     texte: "Rendez-vous avec la tutrice : la séquence T3 (liaisons série, bus) est abandonnée, la tutrice la fait avec les D1. Nouveau plan, commun aux trois Terminales : TP site web en groupes (4 semaines, lancement le 18 décembre puis 3 séances à la rentrée), pages présentées à la journée portes ouvertes ; TP réseau sur simulateur (2 séances) ; deux TP de bac (banque ecebac) avant les vacances d'hiver ; une séance de préparation au grand oral (date à fixer). L'heure commune suit le même fil en cours sur table."
   - date: 2026-12-14
     texte: "Précision : le web ne commence qu'en janvier pour le TP du vendredi après-midi. Le vendredi 18 décembre, les D2 finissent ce qu'ils ont commencé le 4 décembre (jeu des réflexes, Écho) : T2 se prolonge jusqu'au 18. À l'heure commune du 18, en revanche, premier cours web, le même que pour les D1, pour ne pas créer de décalage."
+  - date: 2026-12-15
+    texte: "Heure commune du vendredi 18 décembre : premier cours web préparé (HTML, CSS, client / serveur, 55 min, fiche notée /20 par compétences), le même que pour les D1. Fiche de séquence rédigée : 4 cours, et 3 TP en groupes les 8, 15 et 22 janvier."
+  - date: 2026-12-17
+    texte: "Bloc de 3 h du vendredi 18 décembre : fin d'Écho (45 min), puis TP noté « le jeu de clics » (2 h, HTML, CSS et premiers pas en JavaScript : événements, variables, conditions), dans la suite du premier cours web de l'heure commune. Le TP site web en groupes commence comme prévu en janvier."
 ---
 
 ## Organisation

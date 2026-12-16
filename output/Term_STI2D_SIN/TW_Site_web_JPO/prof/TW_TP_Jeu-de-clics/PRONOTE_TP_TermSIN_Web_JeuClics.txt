@@ -1,0 +1,38 @@
+﻿=== TSTI2D2 (vendredi 18 décembre, après-midi) ===
+Titre de la séance :
+TW Créer un site web — TP : programmer une page interactive (HTML, CSS, JavaScript)
+
+Description :
+TW, TP en binôme : réinvestir HTML et CSS, puis rendre une page interactive en JavaScript (événements, variables, conditions, traitement périodique) ; client et serveur. Noté /20 par compétences.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (2 h 00 min) : TP en binôme sur poste informatique, éditeur web fourni (HTML, CSS, JavaScript, sans installation). Chaque mission : un exemple guidé, puis une question évaluée dans une situation nouvelle, validée à l'écran.
+
+Objectifs :
+- Compléter et mettre en forme une page web (HTML, CSS)
+- Associer une fonction à un événement (clic sur un bouton) et mettre la page à jour
+- Réinvestir les structures conditionnelles dans un nouveau langage (if / else if / else)
+- Lire un message d'erreur et corriger un programme
+- Distinguer ce qui est exécuté par le client et ce qui doit être contrôlé par le serveur
+
+Déroulé :
+- Prise en main de l'éditeur et du programme de départ (10 min)
+- Mission 1 (20 min, binôme) : structure et style de la page
+- Mission 2 (25 min, binôme) : événements, fonctions et variables
+- Mission 3 (30 min, binôme) : structures conditionnelles
+- Mission 4 (20 min, binôme) : traitement périodique
+- Mission 5 (15 min, individuel) : mise au point d'un programme, client et serveur
+
+Compétences et connaissances du programme :
+- CO5.8-SIN2 : Concevoir — Rechercher et écrire l'algorithme de fonctionnement puis programmer la réponse logicielle relative au traitement d'une problématique posée.
+- 2.4.3b : Algorithmique.
+- 2.4.4c : Architecture Client/Serveur.
+- 4.3.5b : Codage dans un langage spécifique. Règles d'écriture (organisation du code, commentaires, documentation, etc.).
+- 4.3.5c : Mise au point.
+
+Évaluation par compétences (niveaux : non acquis, en cours, acquis, maîtrisé) :
+- Compléter une page et son style (4.3.5b)
+- Programmer une réaction à un clic (CO5.8-SIN2)
+- Programmer des conditions (2.4.3b)
+- Trouver et corriger une erreur (4.3.5c)
+- Distinguer le rôle du client et du serveur (2.4.4c)

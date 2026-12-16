@@ -2,6 +2,28 @@
 
 Ce fichier remplace la mémoire de conversation entre les postes (PC fixe, portable du lycée). Claude le lit au démarrage (voir `CLAUDE.md`) et le met à jour en fin de session : décisions prises, travail fait, questions en attente.
 
+## 17 décembre 2026 : les deux TP du vendredi 18 décembre
+
+- **2nde, 8 h, groupe 1 seulement : `COURS_SNT_Python_Dessin`** (S3, 55 min, **non noté**, bonus) : « Dessiner avec Python », la tortue sur Basthon. Réutilise les variables ; la boucle `for` est donnée toute faite. Fichier `dessin_neon.py`. Testé dans Basthon le 17 : il faut cliquer sur le bouton de la vue graphique pour voir le dessin. Le groupe 2 (absence du 11) fera « Python pas à pas (1) » le 8 janvier, puis listes les 15 et 22 janvier : **proposition à confirmer**.
+- **D2, vendredi après-midi : `TP_TermSIN_Web_JeuClics`** (TW, 2 h, noté /20 par compétences, `grille:`) : « le jeu de clics », HTML, CSS et JavaScript, dans la suite du cours web de 13 h. Cinq missions, chacune avec un exemple guidé puis une question notée ; trois bonus (+1 chacun). Dans le bloc de 3 h : 45 min pour finir Écho, 2 h de TP, 15 min de tournoi (répartition proposée par Claude).
+- **Nouvel outil maison `atelier_jeu_clics.html`** (`sources/tp/fichiers/jeu_clics/`) : éditeur à trois onglets, sans Internet, erreurs avec numéro de ligne, console, téléchargement d'un jeu qui marche seul. Tout le code de la fiche et des corrigés (bonus 3 excepté : idée libre) a été exécuté dans Chrome le 17. À réutiliser pour les TP web de janvier.
+- **À faire par l'enseignant** : imprimer les deux fiches, déposer `dessin_neon.py` et `atelier_jeu_clics.html` sur Pronote (ou dans le dossier partagé).
+- `SEQUENCE_TermSIN_Web` : la ligne du 14 décembre mentionne le TP d'ouverture des D2. Si la fiche a déjà été envoyée à la tutrice, cette version est plus récente.
+
+## 15 décembre 2026 (suite) : lancement de la séquence web des Terminales (18 décembre)
+
+- **`COURS_TermSIN_Web_PremierePage`** (nouveau) : le même cours pour D1 (vendredi 18, 12 h) et l'heure commune D2 + D3 (13 h), sur table, 55 min, 6 activités, fiche de 5 pages notée /20 sur 3 compétences (dialogue client / serveur, lire et corriger du HTML, écrire une page et son style), 4 défis ★ (+0,5 chacun). Deux entrées Pronote (TW pour D1, CW pour D2 + D3). Schémas dans `sources/cours/img/web-jpo/`.
+- **`SEQUENCE_TermSIN_Web`** (nouveau type `sequence`) : fiche de séquence de 3 pages pour la tutrice. Les cours 2 à 4 (8, 15, 22 janvier) et les TP 1 à 3 y sont des **propositions de Claude**, à valider par l'enseignant et la tutrice ; rien n'est encore rédigé pour janvier. Six points à valider ensemble en fin de fiche.
+- **`PROGRESSION_Terminales_Partage`** (`partage: true`) : version à transmettre, sans le journal (bilans francs des classes) ni les séquences de rechange. C'est elle qu'on joint au mail, pas `PROGRESSION_Terminales`.
+- **Corrigé** : pages blanches dans les progressions (`.saut-page` défini deux fois dans `style.css`). Catalogue : 4.3.5c ajouté à TW et CW, évaluation de CW précisée, formulations neutres.
+- **À faire par l'enseignant** : envoyer le mail à la tutrice, imprimer la fiche (environ 41 exemplaires : 15 pour D1, 26 pour D2 + D3), copier les titres et descriptions Pronote.
+- **Prochaine étape** : rédiger le TP 1 (D3 le 5 janvier, D2 le 8) et le cours 2 (8 janvier), après le retour de la tutrice.
+
+## 15 décembre 2026 : interrogation Web des 2nde (18 décembre)
+
+- `EVAL_SNT_Web` (sujets A / B) et `REVISION_SNT_Web_Essentiel` gardés sans changement de contenu ; dates passées du 11 au **vendredi 18 décembre, 9 h** (note du prof, titre et description Pronote), sorties régénérées.
+- **À faire par l’enseignant** : déposer la fiche de révision sur Pronote, imprimer les sujets A et B.
+
 ## 14 décembre 2026 (nuit, PC fixe) : cahier de textes Pronote détaillé
 
 - **Demande de l'enseignant** : le texte Pronote doit détailler le déroulé et les compétences (« tout ce que l'inspecteur aimera voir »), **en langage scolaire** : pour la séance de demain, on ne parle ni de voiture ni de jeu, seulement des notions de programmation.

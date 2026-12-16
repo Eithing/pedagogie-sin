@@ -14,8 +14,10 @@ Les sorties sont rangées **par classe puis par séquence** dans `output/<classe
 | `cours` (séance) | `slides/SLIDES_<nom>.pdf` + `slides/<nom>.html` (projection : ←/→, F plein écran, T minuteur) · `prof/DEROULE_<nom>.pdf` (fiche de suivi de séance) · `eleve/ELEVE_` et `prof/PROF_<nom>.pdf` (fiche d'activités) |
 | `autonomie` (distanciel) | `eleve/ELEVE_<nom>.pdf` avec **plan de travail** (étapes à cocher, ce qu'il faut déposer sur l'ENT, comment obtenir de l'aide) · `prof/PROF_<nom>.pdf` · `eleve/REPONSES_<nom>.docx` si `document_reponse: true` (l'élève répond sous Word ou LibreOffice) · fichiers joints (`fichiers:`) copiés dans `eleve/` · une étape par page · noté seulement si `bareme:` est présent |
 | `progression` | `PROGRESSION_<classe>.pdf` à la racine de `output/<classe>/` (A4 paysage : frise annuelle, séquences, couverture du BO, journal). `PROGRESSION_Terminales.pdf` regroupe les trois Terminales (champ `regroupe:`) et présente les **séquences de rechange** du catalogue (`rechange: true`) |
+| `progression` + `partage: true` | `PROGRESSION_Terminales_Partage.pdf` : version à transmettre (tutrice, collègues), **sans journal interne ni séquences de rechange**. C'est celle-ci qu'on envoie, jamais `PROGRESSION_Terminales.pdf` |
 | `revision` | `<nom>.pdf` : fiche de révision unique, sans version prof, sources dans `sources/revision/` |
 | `contexte` | `prof/<séquence>_Contexte_<nom court>/CONTEXTE_<nom>.pdf` : fiche enseignant pour amener une séance (accroche, fil rouge, anecdotes vraies, utilité, déblocages), sans version élève ni Pronote, sources dans `sources/contexte/` |
+| `sequence` | `prof/<séquence>_Sequence_<nom court>/SEQUENCE_<nom>.pdf` : fiche de séquence enseignant (vue d'ensemble, objectifs et BO, organisation entre classes, séances, évaluation, points à valider), sans version élève ni Pronote, sources dans `sources/sequence/` |
 
 Champ **`fiche_docx: true`** du front matter (cours, TP, TD, autonomie) : la fiche élève est aussi produite en Word éditable, `eleve/ELEVE_<nom>.docx` (même contenu que le PDF, schémas en images, sans points), pour la retoucher sous Word ou LibreOffice.
 
@@ -29,7 +31,7 @@ Champ **`rangement:`** du front matter (ex. `rangement: Eval/2nde`) : toutes les
 
 | Chemin | Contenu |
 | :--- | :--- |
-| `sources/{tp,td,cours,evaluation,autonomie,cadrage,revision,contexte}/` | **Sources Markdown** — les seuls fichiers à écrire à la main |
+| `sources/{tp,td,cours,evaluation,autonomie,cadrage,revision,contexte,sequence}/` | **Sources Markdown** — les seuls fichiers à écrire à la main |
 | `sources/progression/` | Progressions annuelles (une par classe) + `_catalogue_TermSIN.yaml` (séquences communes aux Terminales et heure commune D2 + D3) |
 | `sources/<type>/img/<sujet>/` | Illustrations SVG (dessinées par Claude) et photos fournies par l'enseignant |
 | `output/` | Fichiers générés — ne jamais éditer |

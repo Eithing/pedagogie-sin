@@ -363,7 +363,6 @@ img { max-width: 100%; }
 .doc-corps img { max-height: 70mm; display: block; margin: 6px auto; }
 .doc-corps .contexte-corps img { max-height: 55mm; }
 .doc-corps .memo-tableau img { max-height: 48mm; }
-.saut-page { break-before: page; }
 .bloc-insecable { break-inside: avoid; }
 .bloc-insecable:has(+ .bloc-question) { break-after: avoid; }
 
@@ -481,6 +480,13 @@ body.document.type-revision { font-size: 10pt; line-height: 1.28; }
 /* QCM sur une ligne : liste suivie de {.ligne} (gagne de la place sur un sujet court) */
 ul.qcm.ligne, ol.qcm.ligne { display: flex; flex-wrap: wrap; gap: 2px 28px; margin: 2px 0 6px; }
 
+/* Fiche de séquence : tableaux compacts, sans la ligne d'en-tête vide de la vue d'ensemble */
+.type-sequence .doc-corps table { font-size: 9pt; margin: 4px 0 6px; }
+.type-sequence .doc-corps th, .type-sequence .doc-corps td { padding: 2.5px 6px; line-height: 1.35; }
+.type-sequence .doc-corps thead:has(th:empty):not(:has(th:not(:empty))) { display: none; }
+.type-sequence .doc-corps h2 { margin-top: 12px; }
+.type-sequence .doc-corps tr { break-inside: avoid; }
+
 </style>
 <style>
 /* ==========================================================================
@@ -568,6 +574,8 @@ body.presentation {
 .diapo-corps th, .diapo-corps td { border: 1px solid var(--bordure); padding: 6px 14px; text-align: left; }
 .diapo-corps th { background: #ececec; color: #000; }
 .diapo-corps pre.hljs { font-size: 19px; }
+/* « grand-code » : code peu long projeté pendant une activité, lisible du fond de la salle */
+.diapo-corps .grand-code pre.hljs { font-size: 27px; }
 .diapo-corps :not(pre) > code { font-size: 0.9em; }
 .diapo-corps blockquote { font-size: 30px; font-style: normal; border-left: 4px solid var(--accent); padding: 6px 22px; }
 .diapo-corps .figure figcaption { font-size: 16px; }
