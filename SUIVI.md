@@ -2,6 +2,11 @@
 
 Ce fichier remplace la mémoire de conversation entre les postes (PC fixe, portable du lycée). Claude le lit au démarrage (voir `CLAUDE.md`) et le met à jour en fin de session : décisions prises, travail fait, questions en attente.
 
+## 18 décembre 2026 (matin) : après l'interrogation de 2nde, entrée dans les réseaux sociaux
+
+- **Demande de l'enseignant** : occuper ceux qui finissent l'interrogation Web en avance, et amener le thème des réseaux sociaux. **`COURS_SNT_RS_Pistes_Reflexion`** (S3, 25 min, diapos seulement, rien à imprimer, non noté) : consigne silencieuse, tableau de **six questions** projeté (modèle économique, fil trié par algorithme, identité numérique, petit monde de Milgram, cyberharcèlement et 3018, temps d'écran), trois au choix sur une demi-feuille ramassée ; mise en commun une question par diapo si tout le monde a rendu. Figure `img/reseaux_sociaux/pistes-reflexion.svg`.
+- **À reprendre en janvier** : ouvrir S3 avec les demi-feuilles ramassées (idées de la classe, idées fausses à corriger).
+
 ## 17 décembre 2026 (fin de soirée) : dessin Python refait, progressif et évaluable
 
 - **Demandes de l'enseignant** : (1) garder les encadrés « Objectif » pour **toutes** les séances, toutes classes (règle de `CLAUDE.md`, de la charte et des commandes `/cours`, `/tp`, `/td`, `/autonomie`) ; (2) la séance de dessin était trop dure trop vite : la rendre progressive, et **évaluable par compétences sans annoncer de note**.
