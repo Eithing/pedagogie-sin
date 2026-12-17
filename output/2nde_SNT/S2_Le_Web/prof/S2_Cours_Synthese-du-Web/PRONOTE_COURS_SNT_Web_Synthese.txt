@@ -18,12 +18,12 @@ Objectifs :
 - Expliquer le rôle des cookies et les limites de la navigation privée
 
 Déroulé :
-- Repartir de ce qu'on sait (6 min) : présentation au tableau 1 min ; activité « Ce que je sais encore » 5 min, individuel
-- Histoire et droit d'auteur (9 min) : présentation au tableau 4 min ; activité « Ai-je le droit ? » 5 min, en binôme
-- Le code et l'adresse (11 min) : présentation au tableau 5 min ; activité « Lire le code et l'adresse » 6 min, en binôme
-- Le dialogue et la recherche (12 min) : présentation au tableau 5 min ; activité « Le dialogue et la recherche » 7 min, en binôme
-- Les cookies (9 min) : présentation au tableau 4 min ; activité « Vrai ou faux ? » 5 min, individuel
-- Faire le bilan (8 min) : activité « Quiz de sortie » 3 min, individuel ; trace écrite 5 min
+- Repartir de ce qu'on sait : présentation au tableau ; activité « Ce que je sais encore », individuel
+- Histoire et droit d'auteur : présentation au tableau ; activité « Ai-je le droit ? », en binôme
+- Le code et l'adresse : présentation au tableau ; activité « Lire le code et l'adresse », en binôme
+- Le dialogue et la recherche : présentation au tableau ; activité « Le dialogue et la recherche », en binôme
+- Les cookies : présentation au tableau ; activité « Vrai ou faux ? », individuel
+- Faire le bilan : activité « Quiz de sortie », individuel ; trace écrite
 
 Compétences et connaissances du programme :
 - WEB.1 : Repères historiques

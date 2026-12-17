@@ -17,11 +17,11 @@ Objectifs :
 - Lire une requête HTTP et identifier la page demandée et ses paramètres
 
 Déroulé :
-- Repartir de ce qu'on sait (9 min) : présentation au tableau 3 min ; activité « Internet : ce que je sais encore » 6 min, individuel
-- Le Web n'est pas Internet (9 min) : présentation au tableau 3 min ; activité « Internet ou Web ? » 6 min, en binôme
-- Lire une adresse : l'URL (9 min) : présentation au tableau 3 min ; activité « Décomposer des URL » 6 min, en binôme
-- Le dialogue client / serveur (17 min) : présentation au tableau 4 min ; activité « Le clic, au ralenti » 7 min, classe entière ; activité « Lire une requête HTTP » 6 min, en binôme
-- Faire le bilan (11 min) : présentation au tableau 2 min ; activité « Quiz de sortie » 4 min, individuel ; trace écrite 5 min
+- Repartir de ce qu'on sait : présentation au tableau ; activité « Internet : ce que je sais encore », individuel
+- Le Web n'est pas Internet : présentation au tableau ; activité « Internet ou Web ? », en binôme
+- Lire une adresse : l'URL : présentation au tableau ; activité « Décomposer des URL », en binôme
+- Le dialogue client / serveur : présentation au tableau ; activité « Le clic, au ralenti », classe entière ; activité « Lire une requête HTTP », en binôme
+- Faire le bilan : présentation au tableau ; activité « Quiz de sortie », individuel ; trace écrite
 
 Compétences et connaissances du programme :
 - INT.1 : Protocole TCP/IP : paquets, routage des paquets

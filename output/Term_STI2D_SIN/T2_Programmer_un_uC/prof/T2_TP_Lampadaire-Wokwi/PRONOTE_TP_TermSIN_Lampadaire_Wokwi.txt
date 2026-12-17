@@ -9,9 +9,9 @@ Modalités (3 h 00 min) : travaux pratiques.
 
 Déroulé :
 - Partie A — Mesurer la lumière (reprise du CAN, 50 min)
-- Partie B — Le jour et la nuit (35 min)
-- Partie C — Détecter les piétons, compter le temps (60 min)
-- Partie D — Valider et conclure (25 min)
+- Partie B — Le jour et la nuit
+- Partie C — Détecter les piétons, compter le temps
+- Partie D — Valider et conclure
 - Bilan
 
 Compétences et connaissances du programme :

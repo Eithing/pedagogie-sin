@@ -10,12 +10,12 @@ Modalités (3 h 00 min) : travaux pratiques.
 
 Déroulé :
 - Contextualisation et Système Étudié
-- Étape 1 — Situer les deux liaisons (15 min)
-- Étape 2 — Décoder une trame série (35 min)
-- Étape 3 — Lire une trame I2C (20 min)
-- Étape 4 — Sur Wokwi : trouver et identifier le capteur (35 min)
-- Étape 5 — Lire la température (45 min)
-- Étape 6 — Déclencher l'alarme (25 min)
+- Étape 1 — Situer les deux liaisons
+- Étape 2 — Décoder une trame série
+- Étape 3 — Lire une trame I2C
+- Étape 4 — Sur Wokwi : trouver et identifier le capteur
+- Étape 5 — Lire la température
+- Étape 6 — Déclencher l'alarme
 - Bilan et Synthèse des Acquis
 
 Compétences et connaissances du programme :

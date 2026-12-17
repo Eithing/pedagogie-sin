@@ -9,11 +9,11 @@ C1 (distanciel, blocus) : rappel guidé sur le switch, le routeur et le masque, 
 Modalités (55 min) : travail en autonomie.
 
 Déroulé :
-- Étape 1 — Ce qu'il faut savoir pour commencer (10 min)
-- Étape 2 — La passerelle (10 min)
-- Étape 3 — Configurer et tester, pas à pas (20 min)
-- Étape 4 — Trouver la panne (10 min)
-- Étape 5 — Ce que je retiens, puis je dépose (5 min)
+- Étape 1 — Ce qu'il faut savoir pour commencer
+- Étape 2 — La passerelle
+- Étape 3 — Configurer et tester, pas à pas
+- Étape 4 — Trouver la panne
+- Étape 5 — Ce que je retiens, puis je dépose
 
 Compétences et connaissances du programme :
 - 2.4.4b : Architecture d'un réseau informatique.

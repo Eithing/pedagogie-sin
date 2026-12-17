@@ -487,5 +487,11 @@
     "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_TP_Jeu-de-clics/PRONOTE_TP_TermSIN_Web_JeuClics.txt",
     "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_TP_Jeu-de-clics/GRILLE_TP_TermSIN_Web_JeuClics.xlsx",
     "Term_STI2D_SIN/TW_Site_web_JPO/eleve/TW_TP_Jeu-de-clics/atelier_jeu_clics.html"
+  ],
+  "sources/revision/REVISION_TermSIN_Web_Ressources.md": [
+    "Term_STI2D_SIN/TW_Site_web_JPO/eleve/TW_revision_Dossier-ressources/REVISION_TermSIN_Web_Ressources.pdf",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_revision_Dossier-ressources/PRONOTE_REVISION_TermSIN_Web_Ressources.txt",
+    "Term_STI2D_SIN/TW_Site_web_JPO/eleve/TW_revision_Dossier-ressources/exemple_club_echecs.html",
+    "Term_STI2D_SIN/TW_Site_web_JPO/eleve/TW_revision_Dossier-ressources/style_club_echecs.css"
   ]
 }

@@ -25,10 +25,10 @@ Objectifs :
 - Dérouler un scénario sur ce diagramme
 
 Déroulé :
-- Se poser la question (9 min) : présentation au tableau 4 min ; activité « Échauffement CAN » 5 min, individuel
-- Reprise : du capteur au nombre (13 min) : présentation au tableau 4 min ; activité « Régler le seuil jour / nuit » 9 min, en binôme
-- Du besoin au comportement : le diagramme d'états (23 min) : présentation au tableau 6 min ; activité « Le diagramme d'états du lampadaire » 10 min, en binôme ; activité « Dérouler un scénario » 7 min, en binôme
-- Faire le bilan (10 min) : activité « Quiz de sortie » 5 min, individuel ; trace écrite 5 min
+- Se poser la question : présentation au tableau ; activité « Échauffement CAN », individuel
+- Reprise : du capteur au nombre : présentation au tableau ; activité « Régler le seuil jour / nuit », en binôme
+- Du besoin au comportement : le diagramme d'états : présentation au tableau ; activité « Le diagramme d'états du lampadaire », en binôme ; activité « Dérouler un scénario », en binôme
+- Faire le bilan : activité « Quiz de sortie », individuel ; trace écrite
 
 Compétences et connaissances du programme :
 - 2.4.2c : Conversion Analogique/Numérique (CAN).

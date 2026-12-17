@@ -9,11 +9,11 @@ C1 (distanciel, blocus) : constituants d'un réseau local (switch, routeur), adr
 Modalités (55 min) : travail en autonomie.
 
 Déroulé :
-- Étape 1 — La situation (5 min)
-- Étape 2 — Les constituants d'un réseau (12 min)
-- Étape 3 — Adresse IP et masque (15 min)
-- Étape 4 — Tester le réseau sur le simulateur (18 min)
-- Étape 5 — Ce que je retiens, puis je dépose (5 min)
+- Étape 1 — La situation
+- Étape 2 — Les constituants d'un réseau
+- Étape 3 — Adresse IP et masque
+- Étape 4 — Tester le réseau sur le simulateur
+- Étape 5 — Ce que je retiens, puis je dépose
 
 Compétences et connaissances du programme :
 - 2.4.4b : Architecture d'un réseau informatique.

@@ -19,10 +19,10 @@ Objectifs :
 - Réparer et tester le programme du lampadaire sur Wokwi
 
 Déroulé :
-- Présentation (5 min) : présentation au tableau 5 min
-- 15 minutes de cours (15 min) : présentation au tableau 11 min ; activité « Question éclair : la boîte » 2 min, individuel ; activité « Question éclair : la décision » 2 min, individuel
-- 30 minutes d'enquête (30 min) : activité « Étape 1 : interroger le programme » 8 min, individuel ; activité « Étape 2 : le tournoi des bugs » 5 min, individuel ; activité « Étape 3 : réparer sur Wokwi » 17 min, en binôme
-- Bilan (5 min) : trace écrite 5 min
+- Présentation : présentation au tableau
+- 15 minutes de cours : présentation au tableau ; activité « Question éclair : la boîte », individuel ; activité « Question éclair : la décision », individuel
+- 30 minutes d'enquête : activité « Étape 1 : interroger le programme », individuel ; activité « Étape 2 : le tournoi des bugs », individuel ; activité « Étape 3 : réparer sur Wokwi », en binôme
+- Bilan : trace écrite
 
 Compétences et connaissances du programme :
 - CO5.8-SIN2 : Concevoir — Rechercher et écrire l'algorithme de fonctionnement puis programmer la réponse logicielle relative au traitement d'une problématique posée.

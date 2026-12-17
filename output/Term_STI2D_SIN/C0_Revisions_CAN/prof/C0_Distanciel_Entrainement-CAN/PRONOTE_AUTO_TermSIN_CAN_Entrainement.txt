@@ -8,10 +8,10 @@ C0 (distanciel, heure commune) : entraînement sur le CAN avec un outil autocorr
 Modalités (55 min) : travail en autonomie.
 
 Déroulé :
-- Étape 1 — Revoir les méthodes (10 min)
-- Étape 2 — S'entraîner avec l'outil (30 min)
-- Étape 3 — Rédiger deux exercices en entier (10 min)
-- Étape 4 — Déposer (5 min)
+- Étape 1 — Revoir les méthodes
+- Étape 2 — S'entraîner avec l'outil
+- Étape 3 — Rédiger deux exercices en entier
+- Étape 4 — Déposer
 
 Compétences et connaissances du programme :
 - 2.4.2c : Conversion Analogique/Numérique (CAN).

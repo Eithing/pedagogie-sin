@@ -34,11 +34,11 @@ Objectifs :
 - Modifier un programme pour ajouter un cas (elif) à la bonne place
 
 Déroulé :
-- Pourquoi on programme (17 min) : présentation au tableau 10 min ; activité « Être le microcontrôleur » 7 min, individuel
-- Écrire sans erreur (8 min) : présentation au tableau 3 min ; activité « La chasse aux erreurs » 5 min, individuel
-- Programmer ensemble (14 min) : présentation au tableau 2 min ; activité « Le jour et la nuit, ensemble » 12 min, en binôme
-- Un cas de plus (9 min) : présentation au tableau 2 min ; activité « Variante : le crépuscule » 7 min, individuel
-- Faire le bilan (7 min) : activité « Quiz de sortie » 3 min, individuel ; trace écrite 4 min
+- Pourquoi on programme : présentation au tableau ; activité « Être le microcontrôleur », individuel
+- Écrire sans erreur : présentation au tableau ; activité « La chasse aux erreurs », individuel
+- Programmer ensemble : présentation au tableau ; activité « Le jour et la nuit, ensemble », en binôme
+- Un cas de plus : présentation au tableau ; activité « Variante : le crépuscule », individuel
+- Faire le bilan : activité « Quiz de sortie », individuel ; trace écrite
 
 Compétences et connaissances du programme :
 - CO5.8-SIN2 : Concevoir — Rechercher et écrire l'algorithme de fonctionnement puis programmer la réponse logicielle relative au traitement d'une problématique posée.

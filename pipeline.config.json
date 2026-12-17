@@ -12,6 +12,7 @@
     "Term": "#2563eb"
   },
   "accentParDefaut": "#2563eb",
+  "minutageDetaille": false,
   "rythme": {
     "exposeMaxMin": 10,
     "partActiviteMin": 0.4

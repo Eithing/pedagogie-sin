@@ -10,10 +10,10 @@ Modalités (2 h 00 min) : travaux pratiques.
 
 Déroulé :
 - Contextualisation et Système Étudié
-- Mission 1 — Trouver le capteur (20 min)
-- Mission 2 — Vérifier son identité (15 min)
-- Mission 3 — Lire la température (40 min)
-- Mission 4 — Donner l'alarme (35 min)
+- Mission 1 — Trouver le capteur
+- Mission 2 — Vérifier son identité
+- Mission 3 — Lire la température
+- Mission 4 — Donner l'alarme
 - Bilan et Synthèse des Acquis
 
 Compétences et connaissances du programme :

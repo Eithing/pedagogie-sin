@@ -220,7 +220,7 @@ sequences:
         - "Client / serveur, requête et réponse HTTP, URL"
         - "Lire et écrire du HTML (balises, structure d'une page), mettre en forme avec CSS (sélecteurs, propriétés)"
     evaluation: "Fiche d'activités notée par compétences le 18 décembre, bilan noté le 22 janvier."
-    ressources: [COURS_TermSIN_Web_PremierePage, SEQUENCE_TermSIN_Web]
+    ressources: [COURS_TermSIN_Web_PremierePage, REVISION_TermSIN_Web_Ressources, SEQUENCE_TermSIN_Web]
 
   - id: CR
     titre: "Le réseau en classe commune : OSI, IPv4, IPv6"

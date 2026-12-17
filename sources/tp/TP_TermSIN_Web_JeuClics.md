@@ -15,12 +15,12 @@ pronote:
     - "Lire un message d'erreur et corriger un programme"
     - "Distinguer ce qui est exécuté par le client et ce qui doit être contrôlé par le serveur"
   deroule:
-    - "Prise en main de l'éditeur et du programme de départ (10 min)"
-    - "Mission 1 (20 min, binôme) : structure et style de la page"
-    - "Mission 2 (25 min, binôme) : événements, fonctions et variables"
-    - "Mission 3 (30 min, binôme) : structures conditionnelles"
-    - "Mission 4 (20 min, binôme) : traitement périodique"
-    - "Mission 5 (15 min, individuel) : mise au point d'un programme, client et serveur"
+    - "Prise en main de l'éditeur et du programme de départ"
+    - "Mission 1 (binôme) : structure et style de la page"
+    - "Mission 2 (binôme) : événements, fonctions et variables"
+    - "Mission 3 (binôme) : structures conditionnelles"
+    - "Mission 4 (binôme) : traitement périodique"
+    - "Mission 5 (individuel) : mise au point d'un programme, client et serveur"
 type: tp
 duree: 2 h 00 min
 bareme: 20
@@ -60,13 +60,33 @@ fichiers: [fichiers/jeu_clics/atelier_jeu_clics.html]
 ::: prof
 **Mise en œuvre (TSTI2D2, vendredi 18 décembre, bloc de 3 h)**
 
-| Temps | Contenu |
+| Étape | Contenu |
 | :--- | :--- |
-| 0 h 00 → 0 h 45 | Fin d'Écho (fiche du 4 décembre). Les binômes qui ont fini passent tout de suite au jeu de clics. |
-| 0 h 45 → 2 h 45 | Ce TP, 2 h |
-| 2 h 45 → 3 h 00 | Le tournoi : chaque binôme laisse son jeu ouvert, on tourne de poste en poste. Épreuve : le plus de crédits en 30 secondes. |
+| 1 | Fin d'Écho (fiche du 4 décembre). Les binômes qui ont fini passent tout de suite au jeu de clics. |
+| 2 | Ce TP, 2 h |
+| 3 | Pour finir, le tournoi : chaque binôme laisse son jeu ouvert, on tourne de poste en poste. Épreuve : le plus de crédits en 30 secondes. |
 
 En binôme, **une fiche chacun**. Les missions se valident **à l'écran** : fixez le niveau pendant la séance, il ne restera que les questions 5 et 6 à lire. Le tableur `GRILLE_` calcule la note.
+
+**Au moment de valider, chacun répond.** Le binôme partage le poste, pas l'évaluation : à chaque passage, demandez à **un** élève de modifier un élément de la page devant vous, et à l'autre de répondre à une question du cours de midi. La réponse aide à fixer le niveau de la compétence (surtout 1 et 6).
+
+| « Modifie devant moi… » | Réponse |
+| :--- | :--- |
+| la couleur du titre | règle `h1`, propriété `color` (CSS) |
+| la couleur de fond de toute la page | règle `body`, propriété `background-color` (CSS) |
+| la taille du paragraphe | règle `p`, propriété `font-size` (CSS) |
+| un autre mot à mettre en évidence | `<strong>…</strong>` dans le paragraphe (HTML) |
+| ajoute un lien vers le site du lycée | `<a href="adresse">texte</a>` (HTML) |
+
+| Question sur le cours | Réponse attendue |
+| :--- | :--- |
+| Quelle différence entre HTML et CSS ? | HTML : le contenu et la structure ; CSS : l'apparence |
+| Que fait le navigateur quand on tape une adresse ? | Il envoie une requête au serveur, reçoit le code et l'affiche |
+| Que veut dire le code 404 ? | Le serveur ne trouve pas le fichier demandé |
+| Dans quel ordre ferme-t-on les balises ? | La dernière ouverte est la première fermée |
+| Où s'exécute le JavaScript de cette page ? | Dans le navigateur, donc chez le client |
+
+**Dossier ressources** : `REVISION_TermSIN_Web_Ressources` (Pronote) rappelle le HTML, le CSS, les mots de JavaScript du TP et la méthode pour trouver une erreur. Les élèves y ont droit pendant tout le TP, sans pénalité.
 
 **Pourquoi ce sujet** : il prolonge le cours web de 13 h (HTML, CSS, client) et réutilise ce qu'ils savent déjà en Python (variables, fonctions, `if`). **Nouveau** : le JavaScript et l'événement « clic ». Chaque mission donne un exemple complet à taper (« Je découvre », non noté), puis demande une variante (« Je montre que je sais », notée). Le TP site web en groupes commence comme prévu en janvier.
 
@@ -110,16 +130,18 @@ Comment une page web, qui n'est que du texte et des balises, peut-elle réagir a
 
 ## 2. Activité / Travail Demandé
 
-### Mission 0 — Lancer le jeu (10 min)
+### Mission 0 — Lancer le jeu
 
 ::: info Démarrer
 1. Ouvrez `atelier_jeu_clics.html` d'un double-clic. Écrivez vos **deux noms** en haut.
 2. Cliquez sur la voiture : le message change, mais **les crédits restent à 0**. C'est normal, c'est à vous de le programmer.
 3. Parcourez les trois onglets. Après chaque modification : **▶ Lancer** (ou **Ctrl + Entrée**).
 4. Une erreur s'affiche en rouge sous le jeu, avec son numéro de ligne.
+5. Bloqués, ou un oubli ? Ouvrez le **dossier ressources web** sur Pronote : vous y avez droit tout le temps.
+6. Quand le professeur valide à l'écran, il demande à **chacun** de modifier un élément de la page ou de répondre à une question du cours.
 :::
 
-### Mission 1 — Votre page (20 min)
+### Mission 1 — Votre page
 
 **Je découvre.** Onglet **HTML** : changez le titre. Onglet **CSS** : ajoutez une couleur de fond et une couleur de texte dans `body`, puis lancez.
 
@@ -161,7 +183,7 @@ h1 { color: cyan; }
 Le `#` désigne un élément par son `id`. Toutes les couleurs sont acceptées. **En cours** : le paragraphe ou une seule règle. **Acquis** : paragraphe et `strong` bien fermés, deux règles justes. **Maîtrisé** : tout est juste.
 :::
 
-### Mission 2 — Le clic compte (25 min)
+### Mission 2 — Le clic compte
 
 **Je découvre.** Onglet **JavaScript** : à la place de `// TODO mission 2`, écrivez ces deux lignes, puis lancez et cliquez.
 
@@ -198,7 +220,7 @@ boutonPartie.addEventListener("click", nouvellePartie);
 Erreurs typiques : `id` différent dans le HTML et le JavaScript, `afficher()` oublié, `nouvellePartie()` avec des parenthèses dans `addEventListener` (la fonction s'exécute alors tout de suite, pas au clic).
 :::
 
-### Mission 3 — La boutique (30 min)
+### Mission 3 — La boutique
 
 **Je découvre.** Le turbo coûte 20 crédits et chaque clic rapporte 1 de plus. Onglet **HTML**, sous le message :
 
@@ -253,7 +275,7 @@ function afficher() {
 Avec `>= 50` en premier, un joueur à 300 crédits reste Mécano : la première condition vraie gagne, les suivantes ne sont pas lues. **Pour tester vite** : dans la console sous le jeu, `credits = 199; afficher()`. Accepter l'ordre croissant avec `<` (`credits < 50`, puis `credits < 200`). **En cours** : deux rangs seulement, ou trois `if` séparés qui donnent un mauvais rang. **Acquis** : les trois rangs validés. **Maîtrisé** : l'explication en plus.
 :::
 
-### Mission 4 — Le jeu travaille tout seul (20 min)
+### Mission 4 — Le jeu travaille tout seul
 
 **Je découvre.** `setInterval` appelle une fonction à intervalle régulier, en millisecondes. Sous `// ----- Mission 4` :
 
@@ -295,7 +317,7 @@ boutonMecanicien.addEventListener("click", embaucher);
 Et dans le HTML : `<button id="boutonMecanicien">Mécanicien : 50 crédits</button>`. Pour que « Nouvelle partie » soit complète, elle doit aussi remettre `parSeconde` à 0 (à signaler, sans pénalité). **Niveau avec Q2** : **en cours**, aucun bouton complet mais la fonction ou le bouton HTML est juste ; **acquis**, un bouton marche et l'autre est bien commencé ; **maîtrisé**, les deux marchent sans carte indice.
 :::
 
-### Mission 5 — Réparer et tricher, chacun sur sa fiche (15 min)
+### Mission 5 — Réparer et tricher, chacun sur sa fiche
 
 ::: question 5 [3 pt]
 **Je montre que je sais trouver et corriger une erreur.** Trois lignes écrites par un autre binôme. Expliquez l'erreur et corrigez la ligne.

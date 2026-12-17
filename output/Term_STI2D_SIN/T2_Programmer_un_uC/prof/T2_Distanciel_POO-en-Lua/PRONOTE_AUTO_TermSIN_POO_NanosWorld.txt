@@ -16,10 +16,10 @@ Objectifs :
 - Mettre au point : lire un message d'erreur (appel de méthode, module non renvoyé) et le corriger
 
 Déroulé :
-- Étape 1, étude d'un exemple commenté (20 min) : une classe et son programme principal, vocabulaire de la POO (classe, constructeur, objet, attribut, méthode, self)
-- Étape 2, modification de l'exemple (20 min) : créer un nouvel objet, ajouter une méthode et un attribut, provoquer et expliquer deux erreurs courantes
-- Étape 3, conception (60 min) : à partir d'un programme principal vide, écrire trois classes dans trois fichiers (données caractéristiques, objet qui contient un autre objet, gestion d'une liste d'objets), puis des méthodes qui modifient l'état des objets (boucle while, conditions)
-- Étape 4, prolongement facultatif à la maison (60 min) : réutiliser les classes écrites dans un environnement de programmation Lua extérieur, à partir de sa documentation technique en anglais
+- Étape 1, étude d'un exemple commenté : une classe et son programme principal, vocabulaire de la POO (classe, constructeur, objet, attribut, méthode, self)
+- Étape 2, modification de l'exemple : créer un nouvel objet, ajouter une méthode et un attribut, provoquer et expliquer deux erreurs courantes
+- Étape 3, conception : à partir d'un programme principal vide, écrire trois classes dans trois fichiers (données caractéristiques, objet qui contient un autre objet, gestion d'une liste d'objets), puis des méthodes qui modifient l'état des objets (boucle while, conditions)
+- Étape 4, prolongement facultatif à la maison : réutiliser les classes écrites dans un environnement de programmation Lua extérieur, à partir de sa documentation technique en anglais
 
 Compétences et connaissances du programme :
 - CO5.8-SIN2 : Concevoir — Rechercher et écrire l'algorithme de fonctionnement puis programmer la réponse logicielle relative au traitement d'une problématique posée.

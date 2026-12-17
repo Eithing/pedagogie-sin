@@ -18,11 +18,11 @@ Objectifs :
 - Configurer un réseau simulé sur Filius et le tester avec la commande ping
 
 Déroulé :
-- Se poser la question (9 min) : présentation au tableau 4 min ; activité « Échauffement CAN » 5 min, individuel
-- Les constituants d'un réseau local (10 min) : présentation au tableau 4 min ; activité « Lire le schéma du parking » 6 min, en binôme
-- Adresse IP et masque (11 min) : présentation au tableau 4 min ; activité « Adresser le parking » 7 min, en binôme
-- Simuler le réseau (16 min) : activité « Le réseau du parking sur Filius » 16 min, en binôme
-- Faire le bilan (9 min) : activité « Quiz de sortie » 4 min, individuel ; trace écrite 5 min
+- Se poser la question : présentation au tableau ; activité « Échauffement CAN », individuel
+- Les constituants d'un réseau local : présentation au tableau ; activité « Lire le schéma du parking », en binôme
+- Adresse IP et masque : présentation au tableau ; activité « Adresser le parking », en binôme
+- Simuler le réseau : activité « Le réseau du parking sur Filius », en binôme
+- Faire le bilan : activité « Quiz de sortie », individuel ; trace écrite
 
 Compétences et connaissances du programme :
 - 2.4.4b : Architecture d'un réseau informatique.

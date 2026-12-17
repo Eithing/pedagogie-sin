@@ -13,7 +13,7 @@ Description :
 Première séance de la séquence web, heure commune D2 + D3, cours et exercices sur table : architecture client / serveur et requête HTTP, structure d'une page HTML, règle CSS. Fiche notée /20 par compétences.
 
 === Contenu détaillé (cahier de textes) ===
-Modalités (55 min) : séance sur table, sans poste informatique. Alternance d'apports courts au tableau et d'exercices individuels, chacun corrigé avant la notion suivante.
+Modalités (55 min) : séance sur table, sans poste informatique. Courte vidéo de lancement, puis alternance d'apports courts au tableau et d'exercices individuels, chacun corrigé avant la notion suivante.
 
 Prérequis :
 - Notions de 2nde (SNT, thème Web) : navigateur, lien, adresse d'une page. Aucun souvenir précis du code n'est nécessaire.
@@ -25,11 +25,12 @@ Objectifs :
 - Écrire une page simple et deux règles CSS à partir d'une maquette
 
 Déroulé :
-- Le dialogue client / serveur (10 min) : présentation au tableau 6 min ; activité « Qui fait quoi ? » 4 min, individuel
-- HTML : le contenu (20 min) : présentation au tableau 9 min ; activité « Lire une page » 6 min, individuel ; activité « Trois erreurs à corriger » 5 min, individuel
-- CSS : l'apparence (8 min) : présentation au tableau 4 min ; activité « Prévoir et écrire un style » 4 min, individuel
-- De la maquette à la page (11 min) : présentation au tableau 3 min ; activité « La page de la MDL » 8 min, individuel
-- Bilan (6 min) : activité « Quiz de sortie » 4 min, individuel ; trace écrite 2 min
+- Activation : extrait vidéo sur le fonctionnement du Web, deux questions posées avant, mise en commun à l'oral
+- Le dialogue client / serveur : apport au tableau, exercice individuel (ordonner les étapes, code 404)
+- HTML, le contenu : apport au tableau, deux exercices individuels (lire une page, corriger des erreurs de balises)
+- CSS, l'apparence : apport au tableau, exercice individuel (prévoir et écrire un style)
+- Production : écrire une page et son style à partir d'une maquette
+- Trace écrite et quiz de sortie
 
 Compétences et connaissances du programme :
 - CO3.2 : Identifier et caractériser l'agencement matériel et/ou logiciel d'un produit.

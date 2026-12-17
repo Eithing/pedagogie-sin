@@ -18,12 +18,12 @@ Objectifs :
 - Expliquer l'échec d'un ping par l'aller ou le retour
 
 Déroulé :
-- Présentation (5 min) : présentation au tableau 5 min
-- Règle 1 : la rue et le numéro (9 min) : présentation au tableau 3 min ; activité « Exercice 1 : la rue et le numéro » 6 min, individuel
-- Règle 2 : même rue ou pas ? (9 min) : présentation au tableau 3 min ; activité « Exercice 2 : direct ou routeur ? » 6 min, individuel
-- Règle 3 : la passerelle (11 min) : présentation au tableau 3 min ; activité « Exercice 3 : la passerelle » 8 min, individuel
-- Règle 4 : l'aller et le retour (12 min) : présentation au tableau 3 min ; activité « Exercice 4 : l'aller et le retour » 9 min, individuel
-- Bilan (9 min) : activité « Quiz de sortie » 5 min, individuel ; trace écrite 4 min
+- Présentation : présentation au tableau
+- Règle 1 : la rue et le numéro : présentation au tableau ; activité « Exercice 1 : la rue et le numéro », individuel
+- Règle 2 : même rue ou pas ? : présentation au tableau ; activité « Exercice 2 : direct ou routeur ? », individuel
+- Règle 3 : la passerelle : présentation au tableau ; activité « Exercice 3 : la passerelle », individuel
+- Règle 4 : l'aller et le retour : présentation au tableau ; activité « Exercice 4 : l'aller et le retour », individuel
+- Bilan : activité « Quiz de sortie », individuel ; trace écrite
 
 Compétences et connaissances du programme :
 - 2.4.4b : Architecture d'un réseau informatique.

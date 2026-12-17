@@ -16,12 +16,12 @@ Objectifs :
 - Distinguer ce qui est exécuté par le client et ce qui doit être contrôlé par le serveur
 
 Déroulé :
-- Prise en main de l'éditeur et du programme de départ (10 min)
-- Mission 1 (20 min, binôme) : structure et style de la page
-- Mission 2 (25 min, binôme) : événements, fonctions et variables
-- Mission 3 (30 min, binôme) : structures conditionnelles
-- Mission 4 (20 min, binôme) : traitement périodique
-- Mission 5 (15 min, individuel) : mise au point d'un programme, client et serveur
+- Prise en main de l'éditeur et du programme de départ
+- Mission 1 (binôme) : structure et style de la page
+- Mission 2 (binôme) : événements, fonctions et variables
+- Mission 3 (binôme) : structures conditionnelles
+- Mission 4 (binôme) : traitement périodique
+- Mission 5 (individuel) : mise au point d'un programme, client et serveur
 
 Compétences et connaissances du programme :
 - CO5.8-SIN2 : Concevoir — Rechercher et écrire l'algorithme de fonctionnement puis programmer la réponse logicielle relative au traitement d'une problématique posée.

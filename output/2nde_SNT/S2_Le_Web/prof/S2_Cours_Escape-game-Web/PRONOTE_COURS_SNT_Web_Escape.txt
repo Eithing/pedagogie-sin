@@ -18,14 +18,14 @@ Objectifs :
 - Distinguer cookie du site et cookie tiers, résultat sponsorisé et résultat naturel
 
 Déroulé :
-- L'alerte (5 min) : présentation au tableau 5 min
-- Énigme 1 : le lien piégé (7 min) : activité « Énigme 1 : le lien piégé » 7 min, en groupe
-- Énigme 2 : le journal du serveur (8 min) : activité « Énigme 2 : le journal du serveur » 8 min, en groupe
-- Énigme 3 : la page cassée (9 min) : activité « Énigme 3 : la page cassée » 9 min, en groupe
-- Énigme 4 : l'image de l'affiche (7 min) : activité « Énigme 4 : l'image de l'affiche » 7 min, en groupe
-- Énigme 5 : les cookies et le moteur (7 min) : activité « Énigme 5 : les cookies et le moteur » 7 min, en groupe
-- Le verrou final (6 min) : activité « Le verrou final » 6 min, en groupe
-- Faire le bilan (6 min) : présentation au tableau 2 min ; trace écrite 4 min
+- L'alerte : présentation au tableau
+- Énigme 1 : le lien piégé : activité « Énigme 1 : le lien piégé », en groupe
+- Énigme 2 : le journal du serveur : activité « Énigme 2 : le journal du serveur », en groupe
+- Énigme 3 : la page cassée : activité « Énigme 3 : la page cassée », en groupe
+- Énigme 4 : l'image de l'affiche : activité « Énigme 4 : l'image de l'affiche », en groupe
+- Énigme 5 : les cookies et le moteur : activité « Énigme 5 : les cookies et le moteur », en groupe
+- Le verrou final : activité « Le verrou final », en groupe
+- Faire le bilan : présentation au tableau ; trace écrite
 
 Compétences et connaissances du programme :
 - WEB.1 : Repères historiques

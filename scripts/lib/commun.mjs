@@ -4,7 +4,7 @@ import path from 'node:path';
 import * as yaml from 'js-yaml';
 import { lireDocument, valider, appliquerSujet, estNote } from './document.mjs';
 import { verifierFormules, RACINE } from './render.mjs';
-import { validerSeance, MODALITES } from './seance.mjs';
+import { validerSeance, MODALITES, sansMinutage } from './seance.mjs';
 import { validerProgression } from './progression.mjs';
 import { validerGrille, insererGrille } from './grille.mjs';
 
@@ -141,6 +141,7 @@ const brut = (t) => String(t).replace(/\*\*|__|`/g, '').replace(/\[\[([^\]]+)\]\
 // Déroulé automatique : phases d'une séance (cours), ou sections « ## » du document (TP, TD, autonomie)
 function derouleAuto(meta, corps, seance) {
   if (seance?.etapes?.length) {
+    const min = (n) => (seance.minutage ? ` ${n} min` : '');
     const phases = [];
     for (const e of seance.etapes) {
       if (e.type === 'phase' || !phases.length) phases.push({ titre: e.type === 'phase' ? e.titre : 'Lancement', expose: 0, activites: [], retenir: 0 });
@@ -151,12 +152,12 @@ function derouleAuto(meta, corps, seance) {
     }
     return phases.map((p) => {
       const parts = [
-        p.expose ? `présentation au tableau ${p.expose} min` : null,
-        ...p.activites.map((a) => `activité « ${brut(a.titre)} » ${a.duree} min${a.modalite ? `, ${MODALITES[a.modalite]}` : ''}`),
-        p.retenir ? `trace écrite ${p.retenir} min` : null,
+        p.expose ? `présentation au tableau${min(p.expose)}` : null,
+        ...p.activites.map((a) => `activité « ${brut(a.titre)} »${min(a.duree)}${a.modalite ? `, ${MODALITES[a.modalite]}` : ''}`),
+        p.retenir ? `trace écrite${min(p.retenir)}` : null,
       ].filter(Boolean);
       const total = p.expose + p.retenir + p.activites.reduce((s, a) => s + a.duree, 0);
-      return total ? `${brut(p.titre)} (${total} min) : ${parts.join(' ; ')}` : null;
+      return total ? `${brut(p.titre)}${seance.minutage ? ` (${total} min)` : ''} : ${parts.join(' ; ')}` : null;
     }).filter(Boolean);
   }
   // TP, TD, autonomie : les missions ou étapes (« ### ») si le document en a, sinon les sections (« ## »)
@@ -188,7 +189,8 @@ function contenuDetaille(meta, textes, config, corps, seance) {
     : [estNote(meta) && meta.type !== 'cours' ? 'Activité notée.'
       : meta.type === 'autonomie' ? 'Activité non notée : retour du professeur sur le travail déposé.'
         : 'Activité non notée : évaluation formative, observation et questionnement oral pendant la séance.'];
-  const deroule = champ('deroule') ?? derouleAuto(meta, corps, seance);
+  const brutDeroule = [].concat(champ('deroule') ?? derouleAuto(meta, corps, seance));
+  const deroule = config.minutageDetaille === true ? brutDeroule : brutDeroule.map(sansMinutage);
   return [
     '=== Contenu détaillé (cahier de textes) ===',
     `Modalités${meta.duree ? ` (${meta.duree})` : ''} : ${champ('modalites') ? brut(champ('modalites')) : `${type}.`}`,

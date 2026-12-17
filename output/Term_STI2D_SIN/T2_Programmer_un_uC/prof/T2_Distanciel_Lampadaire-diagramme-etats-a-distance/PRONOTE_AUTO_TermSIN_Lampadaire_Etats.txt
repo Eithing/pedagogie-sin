@@ -9,11 +9,11 @@ T2 (distanciel, blocus) : reprise du CAN sur le capteur de lumière d'un lampada
 Modalités (55 min) : travail en autonomie.
 
 Déroulé :
-- Étape 1 — La situation et trois questions pour démarrer (8 min)
-- Étape 2 — Du capteur au nombre : régler le seuil (17 min)
-- Étape 3 — Décrire un comportement : le diagramme d'états (12 min)
-- Étape 4 — Je vérifie, puis je déroule un scénario (13 min)
-- Étape 5 — Ce que je retiens, puis je dépose (5 min)
+- Étape 1 — La situation et trois questions pour démarrer
+- Étape 2 — Du capteur au nombre : régler le seuil
+- Étape 3 — Décrire un comportement : le diagramme d'états
+- Étape 4 — Je vérifie, puis je déroule un scénario
+- Étape 5 — Ce que je retiens, puis je dépose
 
 Compétences et connaissances du programme :
 - 2.4.2c : Conversion Analogique/Numérique (CAN).

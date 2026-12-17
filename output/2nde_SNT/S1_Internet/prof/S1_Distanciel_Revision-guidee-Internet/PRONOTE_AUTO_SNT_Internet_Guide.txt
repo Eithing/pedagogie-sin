@@ -9,11 +9,11 @@ S1 Internet : révision guidée et facultative des paquets, des protocoles IP et
 Modalités (55 min) : travail en autonomie.
 
 Déroulé :
-- Étape 1 — Les paquets, IP et TCP (12 min)
-- Étape 2 — Reconnaître une adresse IPv4 (10 min)
-- Étape 3 — Le DNS, l'annuaire d'Internet (10 min)
-- Étape 4 — Le routage (15 min)
-- Étape 5 — Les commandes, puis je fais le point (8 min)
+- Étape 1 — Les paquets, IP et TCP
+- Étape 2 — Reconnaître une adresse IPv4
+- Étape 3 — Le DNS, l'annuaire d'Internet
+- Étape 4 — Le routage
+- Étape 5 — Les commandes, puis je fais le point
 
 Compétences et connaissances du programme :
 - INT.1 : Protocole TCP/IP : paquets, routage des paquets

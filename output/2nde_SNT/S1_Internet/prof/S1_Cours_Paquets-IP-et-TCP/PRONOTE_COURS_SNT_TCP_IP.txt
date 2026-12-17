@@ -18,10 +18,10 @@ Objectifs :
 - Trouver un chemin dans un réseau de routeurs et expliquer la tolérance aux pannes
 
 Déroulé :
-- Se poser la question (7 min) : présentation au tableau 3 min ; activité « Ce que je sais déjà » 4 min, individuel
-- Découper et envoyer : les paquets (28 min) : présentation au tableau 9 min ; activité « Le jeu des paquets » 12 min, en groupe ; activité « Lire une adresse IP » 7 min, en binôme
-- Trouver son chemin : le routage (10 min) : présentation au tableau 3 min ; activité « Trouver le chemin » 7 min, en binôme
-- Faire le bilan (10 min) : présentation au tableau 2 min ; activité « Quiz de sortie » 3 min, individuel ; trace écrite 5 min
+- Se poser la question : présentation au tableau ; activité « Ce que je sais déjà », individuel
+- Découper et envoyer : les paquets : présentation au tableau ; activité « Le jeu des paquets », en groupe ; activité « Lire une adresse IP », en binôme
+- Trouver son chemin : le routage : présentation au tableau ; activité « Trouver le chemin », en binôme
+- Faire le bilan : présentation au tableau ; activité « Quiz de sortie », individuel ; trace écrite
 
 Compétences et connaissances du programme :
 - Thème 1 Internet : paquets, protocoles IP et TCP, routage, modèle en couches

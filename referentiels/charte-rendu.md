@@ -164,7 +164,7 @@ Un cours n'est **jamais descendant** : c'est une séance qui alterne exposés co
 | Bloc | Rôle | Diapos | Fiche de déroulé | Fiche élève |
 | :--- | :--- | :--- | :--- | :--- |
 | `## Titre de phase` | Grande partie de la séance | intercalaire | bandeau | — |
-| `::: slide 4 min \| Titre` | Exposé projeté (contenu de la diapo) | 1 diapo | horaire + titre | — (sauf drapeau `fiche`) |
+| `::: slide 4 min \| Titre` | Exposé projeté (contenu de la diapo) | 1 diapo | numéro d'étape + titre | — (sauf drapeau `fiche`) |
 | `::: activite 8 min \| Titre \| binome` | Activité élève : consigne | diapo avec minuteur | « ▶ LANCER » + consigne + réponses attendues | section « Activité N » |
 | `::: question N` / `::: reponse L` | Questions de l'activité qui précède | 1 diapo par question si `projeter` | réponses attendues | questions + zones |
 | `::: retenir 5 min` | Trace écrite, mots clés en `[[mot]]` | diapo, mots surlignés | texte complet | texte complet, mots clés en gras (drapeau `projeter` : pas imprimée, pour gagner une page) |
@@ -175,6 +175,8 @@ Un cours n'est **jamais descendant** : c'est une séance qui alterne exposés co
 * **Modalités** d'activité : `individuel`, `binome`, `groupe`, `classe`. **Drapeaux** : `projeter` (questions projetées une par une, réponse à main levée), `fiche` sur un slide (son contenu est recopié sur la fiche élève, utile pour un schéma de référence).
 * **Colonnes** dans une diapo : une ligne `|||` seule sépare la colonne gauche de la droite.
 * **Rythme vérifié automatiquement** (`pipeline.config.json > rythme`) : au moins 40 % du temps en activités, jamais plus de 10 min d'affilée sans activité, au moins une trace écrite `::: retenir`.
+* **Minutage** : les durées des étapes servent au contrôle du rythme et au minuteur des diapos. Elles ne sont pas imprimées dans la fiche de déroulé, la fiche prof ni le texte Pronote (étapes numérotées, durée globale seulement), sauf avec `minutageDetaille: true` dans `pipeline.config.json`.
+* **Phase d'activation** : commencer par une courte vidéo déclenchante (slide avec deux questions, lien et extrait), voir `COURS_TermSIN_Web_PremierePage`.
 * Varier les formats d'activité : quiz projeté de démarrage et de sortie, jeu de rôle débranché, exercice en binôme, simulation (outils de `materiel/labo-baggio.md`), mise en commun.
 * Front matter supplémentaire : `objectifs`, `prerequis`, `preparation` (liste de cases à cocher « avant la séance » sur la fiche de déroulé).
 * **Séance notée** : ajouter `bareme: 20` au front matter et des points à **toutes** les questions (`::: question N [x pt]`), dont la somme vaut le barème. La fiche d'activités élève porte alors la case « / 20 ». Le barème s'écrit dans un bloc `::: prof Barème` (tableau par activité) : il apparaît dans la fiche de déroulé et à la fin de la fiche d'activités prof, jamais dans la version élève. Une validation sur écran s'écrit « ☐ Validé par le professeur sur l'écran : … » dans la question.

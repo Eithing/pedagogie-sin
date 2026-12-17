@@ -9,12 +9,12 @@ T2 (distanciel, blocus) : détecteur de présence, temporisation non bloquante, 
 Modalités (3 h 00 min) : travail en autonomie.
 
 Déroulé :
-- Étape 1 — Reprendre le lampadaire avec mes valeurs (20 min)
-- Étape 2 — Le détecteur de présence et le temps (25 min)
-- Étape 3 — Programmer l'état PRÉSENCE (60 min)
-- Étape 4 — Valider par un protocole de test (30 min)
-- Étape 5 — Mon amélioration personnelle (30 min)
-- Étape 6 — Bilan énergétique, puis dépôt (15 min)
+- Étape 1 — Reprendre le lampadaire avec mes valeurs
+- Étape 2 — Le détecteur de présence et le temps
+- Étape 3 — Programmer l'état PRÉSENCE
+- Étape 4 — Valider par un protocole de test
+- Étape 5 — Mon amélioration personnelle
+- Étape 6 — Bilan énergétique, puis dépôt
 
 Compétences et connaissances du programme :
 - CO5.8-SIN2 : Concevoir — Rechercher et écrire l'algorithme de fonctionnement puis programmer la réponse logicielle relative au traitement d'une problématique posée.

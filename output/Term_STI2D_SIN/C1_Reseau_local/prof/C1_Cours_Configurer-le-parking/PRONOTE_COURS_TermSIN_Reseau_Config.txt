@@ -17,11 +17,11 @@ Objectifs :
 - Trouver et corriger l'erreur de configuration qui fait échouer un ping
 
 Déroulé :
-- Présentation (10 min) : présentation au tableau 10 min
-- Mission 1 : une adresse pour chaque machine (10 min) : activité « Mission 1 : une adresse pour chaque machine » 10 min, individuel
-- Mission 2 : la fiche de configuration (9 min) : activité « Mission 2 : la fiche de configuration » 9 min, individuel
-- Mission 3 : les tickets de panne (15 min) : présentation au tableau 3 min ; activité « Mission 3 : les tickets de panne » 12 min, individuel
-- Bilan (11 min) : activité « Quiz de sortie » 6 min, individuel ; trace écrite 5 min
+- Présentation : présentation au tableau
+- Mission 1 : une adresse pour chaque machine : activité « Mission 1 : une adresse pour chaque machine », individuel
+- Mission 2 : la fiche de configuration : activité « Mission 2 : la fiche de configuration », individuel
+- Mission 3 : les tickets de panne : présentation au tableau ; activité « Mission 3 : les tickets de panne », individuel
+- Bilan : activité « Quiz de sortie », individuel ; trace écrite
 
 Compétences et connaissances du programme :
 - 2.4.4b : Architecture d'un réseau informatique.

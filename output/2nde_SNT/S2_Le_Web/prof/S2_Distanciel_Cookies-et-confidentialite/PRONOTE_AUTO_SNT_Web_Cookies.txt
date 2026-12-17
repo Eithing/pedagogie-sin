@@ -9,12 +9,12 @@ S2 Le Web (distanciel, blocus) : rôle des cookies et des traqueurs, bannières 
 Modalités (55 min) : travail en autonomie.
 
 Déroulé :
-- Étape 1 — Un cookie, c'est quoi ? (10 min)
-- Étape 2 — Enquête sur une bannière de cookies (12 min)
-- Étape 3 — Voir les cookies d'un site (8 min)
-- Étape 4 — La navigation privée cache-t-elle tout ? (10 min)
-- Étape 5 — Régler mon navigateur (10 min)
-- Étape 6 — Ce que je retiens, puis je dépose (5 min)
+- Étape 1 — Un cookie, c'est quoi ?
+- Étape 2 — Enquête sur une bannière de cookies
+- Étape 3 — Voir les cookies d'un site
+- Étape 4 — La navigation privée cache-t-elle tout ?
+- Étape 5 — Régler mon navigateur
+- Étape 6 — Ce que je retiens, puis je dépose
 
 Compétences et connaissances du programme :
 - WEB.9 : Paramètres de sécurité d'un navigateur

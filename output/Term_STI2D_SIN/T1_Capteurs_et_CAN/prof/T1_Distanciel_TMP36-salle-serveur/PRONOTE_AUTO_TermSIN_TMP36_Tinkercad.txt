@@ -8,14 +8,14 @@ T1 (distanciel) : chaîne d'acquisition de température simulée sur Tinkercad, 
 Modalités (2 h 45 min) : travail en autonomie.
 
 Déroulé :
-- Étape 1 — Découvrir la situation (10 min)
-- Étape 2 — Prévoir par le calcul (25 min)
-- Étape 3 — Réaliser le montage et mesurer (30 min)
-- Étape 4 — Programmer la conversion (30 min)
-- Étape 5 — Mesurer et analyser les écarts (25 min)
-- Étape 6 — Déclencher l'alerte (15 min)
-- Étape 7 — Améliorer la résolution (20 min)
-- Étape 8 — Bilan et dépôt (10 min)
+- Étape 1 — Découvrir la situation
+- Étape 2 — Prévoir par le calcul
+- Étape 3 — Réaliser le montage et mesurer
+- Étape 4 — Programmer la conversion
+- Étape 5 — Mesurer et analyser les écarts
+- Étape 6 — Déclencher l'alerte
+- Étape 7 — Améliorer la résolution
+- Étape 8 — Bilan et dépôt
 
 Compétences et connaissances du programme :
 - CO7.3-SIN1 : Expérimenter — Des moyens matériels d'acquisition, de traitement, de stockage et de restitution de l'information pour aider à la conception d'une chaîne d'information.

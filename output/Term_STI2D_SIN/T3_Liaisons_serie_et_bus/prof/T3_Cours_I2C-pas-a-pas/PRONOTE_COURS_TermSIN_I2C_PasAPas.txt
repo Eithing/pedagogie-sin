@@ -18,10 +18,10 @@ Objectifs :
 - Passer de deux octets reçus à une température, complément à 2 compris
 
 Déroulé :
-- Retrouver le code (20 min) : présentation au tableau 10 min ; activité « Jouer le programme » 6 min, individuel ; activité « La chasse aux erreurs » 4 min, en binôme
-- Le bus I2C : l'appel en classe (14 min) : présentation au tableau 6 min ; activité « L'appel en classe » 8 min, classe entière
-- De deux octets à une température (12 min) : présentation au tableau 2 min ; activité « De deux octets à une température » 10 min, individuel
-- Faire le bilan (9 min) : présentation au tableau 2 min ; activité « Quiz de sortie » 3 min, individuel ; trace écrite 4 min
+- Retrouver le code : présentation au tableau ; activité « Jouer le programme », individuel ; activité « La chasse aux erreurs », en binôme
+- Le bus I2C : l'appel en classe : présentation au tableau ; activité « L'appel en classe », classe entière
+- De deux octets à une température : présentation au tableau ; activité « De deux octets à une température », individuel
+- Faire le bilan : présentation au tableau ; activité « Quiz de sortie », individuel ; trace écrite
 
 Compétences et connaissances du programme :
 - 3.4.3a : Typologies des communications.

@@ -16,12 +16,12 @@ T2 (distanciel, blocus) : premier programme du lampadaire en MicroPython sur Wok
 Modalités (55 min) : travail en autonomie.
 
 Déroulé :
-- Étape 1 — Ce que le programme doit faire (5 min)
-- Étape 2 — Démarrer dans Wokwi (10 min)
-- Étape 3 — Lire le programme : décider avec if et else (10 min)
-- Étape 4 — Programmer le jour et la nuit (15 min)
-- Étape 5 — Ajouter le piéton (10 min)
-- Étape 6 — Ce que je retiens, puis je dépose (5 min)
+- Étape 1 — Ce que le programme doit faire
+- Étape 2 — Démarrer dans Wokwi
+- Étape 3 — Lire le programme : décider avec if et else
+- Étape 4 — Programmer le jour et la nuit
+- Étape 5 — Ajouter le piéton
+- Étape 6 — Ce que je retiens, puis je dépose
 
 Compétences et connaissances du programme :
 - CO5.8-SIN2 : Concevoir — Rechercher et écrire l'algorithme de fonctionnement puis programmer la réponse logicielle relative au traitement d'une problématique posée.

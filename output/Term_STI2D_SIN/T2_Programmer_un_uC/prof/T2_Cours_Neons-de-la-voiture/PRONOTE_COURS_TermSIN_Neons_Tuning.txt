@@ -20,13 +20,13 @@ Objectifs :
 - Pour les élèves les plus avancés : découvrir la programmation orientée objet (classe, objet, attributs, méthodes) en Python, puis la même classe en Lua
 
 Déroulé :
-- Introduction (3 min) : présentation de l'objectif de la séance et démonstration du programme final au vidéoprojecteur
-- Prise en main du simulateur (3 min) : chargement du schéma de câblage et du programme de départ, exécution, arrêt
-- Activité 1, sorties logiques et temporisation (8 min, binôme) : modifier la constante de temporisation, mesurer l'effet, notion de persistance rétinienne
-- Apport au tableau, structure if / elif (3 min), puis activité 2 (9 min, binôme) : ajouter un cas elif qui allume les sorties en séquence ; un seul cas exécuté par tour de boucle
-- Apport au tableau, entrée logique et compteur (4 min), puis activité 3 (12 min, binôme) : compter les appuis sur un bouton (mode = mode + 1, retour à 1), tirage aléatoire random.randint et chaîne if / elif / else
-- Apport au tableau, signal PWM et fréquence (2 min), puis activité 4 (8 min, binôme) : générer deux sons de fréquences différentes synchronisés avec deux sorties
-- Bilan (2 min) : trace écrite projetée (if / elif, compteur, aléatoire, fréquence)
+- Introduction : présentation de l'objectif de la séance et démonstration du programme final au vidéoprojecteur
+- Prise en main du simulateur : chargement du schéma de câblage et du programme de départ, exécution, arrêt
+- Activité 1, sorties logiques et temporisation (binôme) : modifier la constante de temporisation, mesurer l'effet, notion de persistance rétinienne
+- Apport au tableau, structure if / elif, puis activité 2 (binôme) : ajouter un cas elif qui allume les sorties en séquence ; un seul cas exécuté par tour de boucle
+- Apport au tableau, entrée logique et compteur, puis activité 3 (binôme) : compter les appuis sur un bouton (mode = mode + 1, retour à 1), tirage aléatoire random.randint et chaîne if / elif / else
+- Apport au tableau, signal PWM et fréquence, puis activité 4 (binôme) : générer deux sons de fréquences différentes synchronisés avec deux sorties
+- Bilan : trace écrite projetée (if / elif, compteur, aléatoire, fréquence)
 - Approfondissement facultatif pour les élèves en avance : programmation orientée objet en Python, transposition en Lua
 
 Compétences et connaissances du programme :

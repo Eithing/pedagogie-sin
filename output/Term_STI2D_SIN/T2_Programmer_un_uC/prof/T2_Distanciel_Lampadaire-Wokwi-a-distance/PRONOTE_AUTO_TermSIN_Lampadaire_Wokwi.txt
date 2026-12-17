@@ -9,11 +9,11 @@ T2 (distanciel, blocus) : reprise du CAN sur un capteur de lumière, hystérési
 Modalités (3 h 00 min) : travail en autonomie.
 
 Déroulé :
-- Étape 1 — La situation, les documents et le démarrage (15 min)
-- Étape 2 — Mesurer la lumière, reprise du CAN (45 min)
-- Étape 3 — Le jour et la nuit (35 min)
-- Étape 4 — Détecter les piétons, compter le temps (60 min)
-- Étape 5 — Valider, conclure et déposer (25 min)
+- Étape 1 — La situation, les documents et le démarrage
+- Étape 2 — Mesurer la lumière, reprise du CAN
+- Étape 3 — Le jour et la nuit
+- Étape 4 — Détecter les piétons, compter le temps
+- Étape 5 — Valider, conclure et déposer
 
 Compétences et connaissances du programme :
 - CO5.8-SIN2 : Concevoir — Rechercher et écrire l'algorithme de fonctionnement puis programmer la réponse logicielle relative au traitement d'une problématique posée.

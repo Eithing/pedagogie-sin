@@ -124,6 +124,7 @@ export function decouper(doc) {
 
 export function validerSeance(doc, config) {
   const s = decouper(doc);
+  s.minutage = config.minutageDetaille === true;
   const erreurs = [...s.erreurs];
   const avert = [];
   const r = { exposeMaxMin: 10, partActiviteMin: 0.4, ...(config.rythme ?? {}) };
@@ -269,18 +270,23 @@ export function rendreDiapos(doc, seance, config) {
 // Fiche de déroulé (enseignant)
 // ---------------------------------------------------------------------------
 
+// Sans minutage détaillé (pipeline.config.json > minutageDetaille) : durées entre parenthèses retirées des notes
+export const sansMinutage = (t) => String(t).replace(/[ \u00a0]*\((?:environ )?\d+[ \u00a0]?(?:min|s)\)/g, '').replace(/[ \u00a0]*\((?:environ )?\d+[ \u00a0]?min[,;] ?/g, ' (');
 const hhmm = (min) => `${Math.floor(min / 60)}h${String(min % 60).padStart(2, '0')}`;
 const plage = (e) => (e.duree ? `${hhmm(e.debut)} → ${hhmm(e.debut + e.duree)}` : hhmm(e.debut));
 const diapos = (e) => (e.diapos.length > 1 ? `D${e.diapos[0]}–${e.diapos.at(-1)}` : `D${e.diapos[0]}`);
-const notes = (e) => [
-  ...e.dire.map((t) => `<div class="deroule-dire">${rendre(t, 'prof')}</div>`),
-  ...e.prof.map((t) => `<aside class="note-prof"><header>Note</header>${rendre(t, 'prof')}</aside>`),
-].join('');
+const notesDe = (minutage) => (e) => {
+  const net = minutage ? (t) => t : sansMinutage;
+  return [
+    ...e.dire.map((t) => `<div class="deroule-dire">${rendre(net(t), 'prof')}</div>`),
+    ...e.prof.map((t) => `<aside class="note-prof"><header>Note</header>${rendre(net(t), 'prof')}</aside>`),
+  ].join('');
+};
 
 function frise(seance) {
   const segs = seance.etapes.filter((e) => e.duree).map((e) => {
     const lib = e.type === 'activite' ? `A${e.numero}` : e.type === 'retenir' ? 'Trace' : '';
-    return `<div class="frise-seg frise-${e.type}" style="flex:${e.duree}" title="${esc(e.titre)} (${e.duree} min)"><span>${lib}</span><small>${e.duree}′</small></div>`;
+    return `<div class="frise-seg frise-${e.type}" style="flex:${e.duree}" title="${esc(e.titre)}"><span>${lib}</span>${seance.minutage ? `<small>${e.duree}′</small>` : ''}</div>`;
   }).join('');
   return `<div class="frise">${segs}</div>
   <div class="frise-legende"><span class="l-expose">Exposé / échange</span><span class="l-activite">Activité élèves</span><span class="l-retenir">Trace écrite</span></div>`;
@@ -288,6 +294,9 @@ function frise(seance) {
 
 export function rendreDeroule(doc, seance, config, tActivite) {
   const { meta } = doc;
+  const { minutage } = seance;
+  const notes = notesDe(minutage);
+  let etape = 0;
   const lignes = [];
   for (const e of seance.etapes) {
     if (e.type === 'phase') {
@@ -305,13 +314,13 @@ export function rendreDeroule(doc, seance, config, tActivite) {
         return `<div class="deroule-corrige"><strong>Q${num}</strong><div>${q.reponse ? rendre(q.reponse.contenu, 'prof') : '<em>pas de corrigé</em>'}</div></div>`;
       }).join('');
       contenu = `<div class="deroule-lancer">Lancer l'activité ${e.numero} : ${esc(e.titre)}
-          <span>${e.duree} min${e.modalite ? `, ${esc(MODALITES[e.modalite])}` : ''}${e.projeter ? ', questions projetées' : ''}</span></div>
+          <span>${[minutage && `${e.duree} min`, e.modalite && esc(MODALITES[e.modalite]), e.projeter && 'questions projetées'].filter(Boolean).join(', ')}</span></div>
         <details open><summary>Consigne</summary><div class="deroule-consigne">${rendre(e.contenu, 'prof')}</div></details>
         ${notes(e)}
         ${corriges ? `<div class="deroule-corriges"><div class="deroule-sous-titre">Réponses attendues</div>${corriges}</div>` : ''}`;
     }
     lignes.push(`<tr class="ligne-${e.type}">
-      <td class="col-temps"><strong>${plage(e)}</strong>${e.duree ? `<small>${e.duree} min</small>` : ''}</td>
+      <td class="col-temps">${minutage ? `<strong>${plage(e)}</strong>${e.duree ? `<small>${e.duree} min</small>` : ''}` : `<strong>${++etape}</strong>`}</td>
       <td class="col-diapo">${diapos(e)}</td>
       <td class="col-contenu">${contenu}</td>
       <td class="col-check"><span class="case"></span></td>
@@ -328,7 +337,7 @@ export function rendreDeroule(doc, seance, config, tActivite) {
       <h1 class="doc-titre">${esc(meta.titre)}</h1>
       <dl class="doc-meta">
         <div><dt>Durée</dt><dd>${esc(meta.duree)}</dd></div>
-        <div><dt>Activités</dt><dd>${tActivite} min (${pct} %)</dd></div>
+        <div><dt>Activités</dt><dd>${minutage ? `${tActivite} min (${pct} %)` : seance.etapes.filter((e) => e.type === 'activite').length}</dd></div>
         <div><dt>Diapos</dt><dd>${seance.nbDiapos}</dd></div>
         ${meta.competences ? `<div><dt>Compétences</dt><dd>${esc(liste(meta.competences))}</dd></div>` : ''}
       </dl>
@@ -344,7 +353,7 @@ export function rendreDeroule(doc, seance, config, tActivite) {
     </div>
     ${avant}
     <table class="deroule">
-      <thead><tr><th>Horaire</th><th>Diapo</th><th>Déroulé — ce que je dis, ce que je lance</th><th>✓</th></tr></thead>
+      <thead><tr><th>${minutage ? 'Horaire' : 'Étape'}</th><th>Diapo</th><th>Déroulé — ce que je dis, ce que je lance</th><th>✓</th></tr></thead>
       <tbody>${lignes.join('\n')}</tbody>
     </table>
   </main>`;
@@ -375,7 +384,7 @@ ${tb.contenu}
       parts.push(`<section class="bloc-insecable">\n\n### ${e.titre}\n\n${e.contenu.replace(/^\|\|\|\s*$/gm, '')}\n\n</section>`);
     } else if (e.type === 'activite') {
       // La durée n'apparaît que dans la version prof (masquée dans la version élève par la feuille de style)
-      const duree = `<span class="act-duree">${e.duree} min${e.modalite ? ', ' : ''}</span>`;
+      const duree = seance.minutage ? `<span class="act-duree">${e.duree} min${e.modalite ? ', ' : ''}</span>` : '';
       for (const tb of (e.tableaux ?? []).filter((x) => x.fiche)) parts.push(`<section class="bloc-insecable memo-tableau">\n\n### ${tb.titre || "L'essentiel"}\n\n${tb.contenu.replace(/^\|\|\|\s*$/gm, '')}\n\n</section>`);
       parts.push(`<section class="bloc-insecable">\n\n## Activité ${e.numero} : ${e.titre}\n\n<p class="act-meta">${duree}${esc(e.modalite ? MODALITES[e.modalite] : '')}</p>\n\n${e.contenu}\n\n</section>`);
       for (const q of e.questions) parts.push(q.brut + (q.reponse ? `\n\n${q.reponse.brut}` : ''));

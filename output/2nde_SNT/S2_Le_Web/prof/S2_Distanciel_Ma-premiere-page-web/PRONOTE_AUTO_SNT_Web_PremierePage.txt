@@ -8,11 +8,11 @@ S2 Le Web (distanciel) : créer une page web personnelle, en distinguant le cont
 Modalités (55 min) : travail en autonomie.
 
 Déroulé :
-- Étape 1 — Ouvrir l'éditeur (5 min)
-- Étape 2 — Comprendre : contenu et style (10 min)
-- Étape 3 — Construire ma page en HTML (25 min)
-- Étape 4 — Habiller ma page en CSS (10 min)
-- Étape 5 — Répondre dans ma page, puis déposer (5 min)
+- Étape 1 — Ouvrir l'éditeur
+- Étape 2 — Comprendre : contenu et style
+- Étape 3 — Construire ma page en HTML
+- Étape 4 — Habiller ma page en CSS
+- Étape 5 — Répondre dans ma page, puis déposer
 
 Compétences et connaissances du programme :
 - WEB.3 : Hypertexte

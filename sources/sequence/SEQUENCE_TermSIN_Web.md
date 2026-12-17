@@ -66,12 +66,14 @@ Le **cours** est le même pour les trois classes, à quelques heures d'écart. S
 
 ### Cours (1 h, trois classes)
 
-| Séance | Contenu | Activités des élèves | Trace |
-| :--- | :--- | :--- | :--- |
-| **1. Écrire une première page** *(prête)* | Requête et réponse HTTP, codes 200 et 404 ; balises, `head` et `body` ; règle CSS | Remettre un dialogue dans l'ordre, lire une page, corriger trois erreurs, écrire une page à partir d'une maquette | Fiche notée /20 par compétences |
-| **2. Structurer une page et un site** | Balises de structure (`header`, `nav`, `main`, `footer`), images et texte de remplacement, dossier du site, liens entre pages | Découper une page réelle en zones, réparer des liens cassés | Plan type d'une page |
-| **3. Mettre en forme** | Sélecteurs de balise et de classe, marges et bordures, lisibilité et contraste | Prévoir l'effet d'une feuille CSS, écrire les règles d'une maquette | Mémo CSS |
-| **4. Que se passe-t-il derrière ?** | Lecture d'une requête et d'une réponse HTTP, page statique ou dynamique, HTTPS | Lire des échanges HTTP, compléter un diagramme de séquence | **Bilan noté**, par compétences |
+Chaque cours s'ouvre par une **phase d'activation** : une courte vidéo déclenchante, deux questions posées avant de la lancer, puis une mise en commun à l'oral.
+
+| Séance | Vidéo déclenchante | Contenu | Activités des élèves | Trace |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Écrire une première page** *(prête)* | [« Le web, site internet ou site web ? »](https://www.youtube.com/watch?v=GqD6AiaRo3U&t=83s) (Inria, MOOC SNT), extrait sur le client, le serveur, HTML et CSS | Requête et réponse HTTP, codes 200 et 404 ; balises, `head` et `body` ; règle CSS | Remettre un dialogue dans l'ordre, lire une page, corriger trois erreurs, écrire une page à partir d'une maquette | Fiche notée /20 par compétences |
+| **2. Structurer une page et un site** | À choisir | Balises de structure (`header`, `nav`, `main`, `footer`), images et texte de remplacement, dossier du site, liens entre pages | Découper une page réelle en zones, réparer des liens cassés | Plan type d'une page |
+| **3. Mettre en forme** | À choisir | Sélecteurs de balise et de classe, marges et bordures, lisibilité et contraste | Prévoir l'effet d'une feuille CSS, écrire les règles d'une maquette | Mémo CSS |
+| **4. Que se passe-t-il derrière ?** | À choisir | Lecture d'une requête et d'une réponse HTTP, page statique ou dynamique, HTTPS | Lire des échanges HTTP, compléter un diagramme de séquence | **Bilan noté**, par compétences |
 
 ### TP (D2 en groupes ; D3 en version allégée)
 
@@ -86,7 +88,7 @@ Le **cours** est le même pour les trois classes, à quelques heures d'écart. S
 | Quand | Quoi | Compétences évaluées |
 | :--- | :--- | :--- |
 | Cours 1 (18 décembre) | Fiche d'activités notée /20 | Décrire le dialogue client / serveur ; lire et corriger du code ; écrire une page et son style |
-| Chaque TP | Suivi à l'écran, sans note | Mise au point, organisation du code |
+| Chaque TP | Sur le poste, élève par élève : **modifier un élément de sa page** devant le professeur et **répondre à une question du cours** | Écrire et modifier une page, mise au point, dialogue client / serveur |
 | Cours 4 (22 janvier) | Bilan écrit noté | Mêmes compétences, dans une situation nouvelle : on mesure le progrès depuis le 18 décembre |
 | TP 3 | Page ou site, et présentation orale, sur grille | Structure HTML, mise en forme CSS, qualité du contenu, travail de groupe, oral |
 
@@ -99,12 +101,14 @@ Les niveaux sont les mêmes partout : non acquis, en cours, acquis, maîtrisé.
 | Les élèves décrochent quand le cours apporte trop de notions d'un coup | Un apport court, un exercice, une correction, puis la notion suivante |
 | Une erreur HTML ne produit aucun message | Une méthode de relecture : dernière balise ouverte, première fermée |
 | Confusion entre le rôle du navigateur et celui du serveur | Le même schéma repris à chaque cours, avec les mêmes couleurs |
+| Notions de 2nde oubliées, élève bloqué | Le **dossier ressources**, disponible à tout moment sur Pronote et prêté sur papier |
 | Écarts de vitesse entre élèves | Mémo des balises pour tous, défis facultatifs pour les plus rapides |
 | Contenu recopié d'Internet | Textes écrits par les élèves, photos personnelles ou sous licence libre, auteur cité |
 
 ## 7. Moyens
 
 - **Cours** : vidéoprojecteur, fiche imprimée, sans poste informatique.
+- **Dossier ressources** pour les élèves : fiche de rappels (dialogue client / serveur, HTML, CSS, JavaScript, méthode pour trouver une erreur, vidéos et liens) et une page d'exemple commentée, à ouvrir et à modifier.
 - **TP** : postes du labo, éditeur de texte, navigateur et ses outils de développement (F12). Aucune installation, aucun compte.
 
 ## 8. Points à valider ensemble
@@ -115,3 +119,4 @@ Les niveaux sont les mêmes partout : non acquis, en cours, acquis, maîtrisé.
 4. **Grille du site** : utiliser la même pour les trois classes ?
 5. **D2 en janvier** : le TP occupe-t-il tout le vendredi après-midi, ou une heure, le reste allant au projet ?
 6. **Pages des D3** : sont-elles aussi présentées à la journée portes ouvertes ?
+7. **Vidéos des cours 2 à 4** : à choisir parmi les documents de la tutrice.

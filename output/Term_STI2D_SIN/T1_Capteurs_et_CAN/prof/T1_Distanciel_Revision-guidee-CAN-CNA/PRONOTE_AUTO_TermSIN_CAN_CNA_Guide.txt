@@ -9,12 +9,12 @@ T1 : révision guidée et facultative du CAN et du CNA (nombre de codes, quantum
 Modalités (55 min) : travail en autonomie.
 
 Déroulé :
-- Étape 1 — Les mots à connaître (7 min)
-- Étape 2 — Le nombre de codes et le quantum (10 min)
-- Étape 3 — De la tension au code, et du code à la tension (10 min)
-- Étape 4 — Écrire un code en binaire et en hexadécimal (8 min)
-- Étape 5 — L'entraînement autocorrigé (15 min)
-- Étape 6 — Ce que je retiens, puis je dépose (5 min)
+- Étape 1 — Les mots à connaître
+- Étape 2 — Le nombre de codes et le quantum
+- Étape 3 — De la tension au code, et du code à la tension
+- Étape 4 — Écrire un code en binaire et en hexadécimal
+- Étape 5 — L'entraînement autocorrigé
+- Étape 6 — Ce que je retiens, puis je dépose
 
 Compétences et connaissances du programme :
 - 2.4.2c : Conversion Analogique/Numérique (CAN).

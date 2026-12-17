@@ -9,11 +9,11 @@ S2 Le Web (distanciel, blocus) : fabriquer un petit index à la main, comprendre
 Modalités (55 min) : travail en autonomie.
 
 Déroulé :
-- Étape 1 — Fabriquer un index à la main (15 min)
-- Étape 2 — Qui apparaît en premier ? (10 min)
-- Étape 3 — Comparer deux moteurs (15 min)
-- Étape 4 — Enquêter sur une source (10 min)
-- Étape 5 — Ce que je retiens, puis je dépose (5 min)
+- Étape 1 — Fabriquer un index à la main
+- Étape 2 — Qui apparaît en premier ?
+- Étape 3 — Comparer deux moteurs
+- Étape 4 — Enquêter sur une source
+- Étape 5 — Ce que je retiens, puis je dépose
 
 Compétences et connaissances du programme :
 - WEB.8 : Moteurs de recherche : principes et usages

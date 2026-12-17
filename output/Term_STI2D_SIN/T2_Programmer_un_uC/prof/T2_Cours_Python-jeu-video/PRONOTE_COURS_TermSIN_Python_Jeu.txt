@@ -18,12 +18,12 @@ Objectifs :
 - Repérer les trois erreurs d'écriture les plus fréquentes
 
 Déroulé :
-- Présentation (4 min) : présentation au tableau 4 min
-- Outil 1 : la variable (9 min) : présentation au tableau 4 min ; activité « Le combat » 5 min, individuel
-- Outil 2 : si… sinon (11 min) : présentation au tableau 4 min ; activité « Ce que dit l'écran » 7 min, en binôme
-- Outil 3 : la boucle (12 min) : présentation au tableau 4 min ; activité « Joue la partie à la main » 8 min, en binôme
-- Les pièges (10 min) : présentation au tableau 3 min ; activité « Le tournoi des bugs » 7 min, en groupe
-- Bilan (9 min) : activité « Quiz de sortie » 5 min, individuel ; trace écrite 4 min
+- Présentation : présentation au tableau
+- Outil 1 : la variable : présentation au tableau ; activité « Le combat », individuel
+- Outil 2 : si… sinon : présentation au tableau ; activité « Ce que dit l'écran », en binôme
+- Outil 3 : la boucle : présentation au tableau ; activité « Joue la partie à la main », en binôme
+- Les pièges : présentation au tableau ; activité « Le tournoi des bugs », en groupe
+- Bilan : activité « Quiz de sortie », individuel ; trace écrite
 
 Compétences et connaissances du programme :
 - CO5.8-SIN2 : Concevoir — Rechercher et écrire l'algorithme de fonctionnement puis programmer la réponse logicielle relative au traitement d'une problématique posée.

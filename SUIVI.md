@@ -2,6 +2,17 @@
 
 Ce fichier remplace la mémoire de conversation entre les postes (PC fixe, portable du lycée). Claude le lit au démarrage (voir `CLAUDE.md`) et le met à jour en fin de session : décisions prises, travail fait, questions en attente.
 
+## 17 décembre 2026 (soir) : retours de la tutrice sur la séquence web
+
+- **Son avis** (mail) : « presque parfait ». Quatre demandes, appliquées : évaluer en TP par des questions de cours ou une modification de la page ; lancer le cours par une petite vidéo ; mettre à disposition un dossier ressources ; retirer le minutage étape par étape (garder la durée globale).
+- **Minutage** : retiré de **toutes** les fiches de déroulé, fiches prof de cours et textes Pronote (`minutageDetaille: false` dans `pipeline.config.json`). Les anciennes fiches de TP gardent une durée dans le titre de leurs missions. Le minuteur des diapos reste, pour la classe.
+- **`COURS_TermSIN_Web_PremierePage`** : nouvelle diapo 4, vidéo Inria / MOOC SNT (youtube.com/watch?v=GqD6AiaRo3U), **extrait 1:23 → 3:08** choisi sur la transcription (client, serveur, HTTP, HTML, CSS). La fiche élève n'a pas changé.
+- **`REVISION_TermSIN_Web_Ressources`** (nouveau) : dossier ressources, avec `exemple_club_echecs.html` et `style_club_echecs.css`.
+- **`TP_TermSIN_Web_JeuClics`** : note prof avec cinq modifications à demander et cinq questions de cours ; deux lignes ajoutées dans « Démarrer » côté élève ; durées retirées. **Fiche élève à réimprimer** si elle l'était déjà.
+- **`SEQUENCE_TermSIN_Web`** : vidéo déclenchante par cours, évaluation sur poste à chaque TP, dossier ressources.
+- **En attente** : la pièce jointe de la tutrice (vidéos, lien) **n'est pas arrivée**, à lui redemander. Ensuite : remplacer ou compléter la vidéo du cours 1, choisir celles des cours 2 à 4.
+- **À faire par l'enseignant** : déposer le dossier ressources (3 fichiers) sur Pronote, tester la vidéo (YouTube, son) dans la salle, renvoyer à la tutrice la fiche de séquence et le déroulé.
+
 ## 17 décembre 2026 : les deux TP du vendredi 18 décembre
 
 - **2nde, 8 h, groupe 1 seulement : `COURS_SNT_Python_Dessin`** (S3, 55 min, **non noté**, bonus) : « Dessiner avec Python », la tortue sur Basthon. Réutilise les variables ; la boucle `for` est donnée toute faite. Fichier `dessin_neon.py`. Testé dans Basthon le 17 : il faut cliquer sur le bouton de la vue graphique pour voir le dessin. Le groupe 2 (absence du 11) fera « Python pas à pas (1) » le 8 janvier, puis listes les 15 et 22 janvier : **proposition à confirmer**.

@@ -8,12 +8,12 @@ S2 Le Web (distanciel, blocus) : reprise d'Internet et du Web, décomposition d'
 Modalités (55 min) : travail en autonomie.
 
 Déroulé :
-- Étape 1 — Ce que je sais encore sur Internet (8 min)
-- Étape 2 — Le Web n'est pas Internet (10 min)
-- Étape 3 — Lire une adresse : l'URL (10 min)
-- Étape 4 — Le clic, au ralenti (7 min)
-- Étape 5 — Le dialogue client / serveur (15 min)
-- Étape 6 — Ce que je retiens, puis je dépose (5 min)
+- Étape 1 — Ce que je sais encore sur Internet
+- Étape 2 — Le Web n'est pas Internet
+- Étape 3 — Lire une adresse : l'URL
+- Étape 4 — Le clic, au ralenti
+- Étape 5 — Le dialogue client / serveur
+- Étape 6 — Ce que je retiens, puis je dépose
 
 Compétences et connaissances du programme :
 - INT.1 : Protocole TCP/IP : paquets, routage des paquets

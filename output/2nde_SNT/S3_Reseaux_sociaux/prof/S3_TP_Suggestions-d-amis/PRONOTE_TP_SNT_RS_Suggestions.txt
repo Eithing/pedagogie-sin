@@ -17,8 +17,8 @@ Modalités (55 min) : travaux pratiques.
 
 Déroulé :
 - Contextualisation et Système Étudié
-- Partie A — Lire le graphe, écrans éteints (20 min)
-- Partie B — Le programme des suggestions, sur Basthon (30 min)
+- Partie A — Lire le graphe, écrans éteints
+- Partie B — Le programme des suggestions, sur Basthon
 - Bilan et Synthèse des Acquis
 
 Compétences et connaissances du programme :

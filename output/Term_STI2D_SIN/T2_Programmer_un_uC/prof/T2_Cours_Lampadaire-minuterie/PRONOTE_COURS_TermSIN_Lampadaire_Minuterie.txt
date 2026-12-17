@@ -18,10 +18,10 @@ Objectifs :
 - Programmer, tester et mettre au point la minuterie sur Wokwi
 
 Déroulé :
-- Présentation (5 min) : présentation au tableau 5 min
-- 15 minutes de cours (15 min) : présentation au tableau 11 min ; activité « Question éclair : le chronomètre » 2 min, individuel ; activité « Question éclair : le vigile qui dort » 2 min, individuel
-- 30 minutes pour programmer (30 min) : activité « Étape 1 : la minuterie à la main » 8 min, individuel ; activité « Étape 2 : le tournoi des bugs » 5 min, individuel ; activité « Étape 3 : programmer sur Wokwi » 17 min, en binôme
-- Bilan (5 min) : présentation au tableau 1 min ; trace écrite 4 min
+- Présentation : présentation au tableau
+- 15 minutes de cours : présentation au tableau ; activité « Question éclair : le chronomètre », individuel ; activité « Question éclair : le vigile qui dort », individuel
+- 30 minutes pour programmer : activité « Étape 1 : la minuterie à la main », individuel ; activité « Étape 2 : le tournoi des bugs », individuel ; activité « Étape 3 : programmer sur Wokwi », en binôme
+- Bilan : présentation au tableau ; trace écrite
 
 Compétences et connaissances du programme :
 - CO5.8-SIN2 : Concevoir — Rechercher et écrire l'algorithme de fonctionnement puis programmer la réponse logicielle relative au traitement d'une problématique posée.

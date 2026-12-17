@@ -25,10 +25,10 @@ Objectifs :
 - Lire le nom d'un message d'erreur pour corriger son programme
 
 Déroulé :
-- Faire parler Python (14 min) : présentation au tableau 7 min ; activité « Mes premiers print » 7 min, individuel
-- La variable : une boîte avec une étiquette (13 min) : présentation au tableau 5 min ; activité « Ranger dans des boîtes » 8 min, individuel
-- Changer ce qu'il y a dans la boîte (14 min) : présentation au tableau 5 min ; activité « Suivre une variable à la trace » 9 min, individuel
-- Je montre que je sais (14 min) : activité « Le compteur d'abonnés » 10 min, individuel ; trace écrite 4 min
+- Faire parler Python : présentation au tableau ; activité « Mes premiers print », individuel
+- La variable : une boîte avec une étiquette : présentation au tableau ; activité « Ranger dans des boîtes », individuel
+- Changer ce qu'il y a dans la boîte : présentation au tableau ; activité « Suivre une variable à la trace », individuel
+- Je montre que je sais : activité « Le compteur d'abonnés », individuel ; trace écrite
 
 Compétences et connaissances du programme :
 - PY.1 : Affectations, variables ; séquences ; instructions conditionnelles ; boucles bornées et non bornées ; définitions et appels de fonctions

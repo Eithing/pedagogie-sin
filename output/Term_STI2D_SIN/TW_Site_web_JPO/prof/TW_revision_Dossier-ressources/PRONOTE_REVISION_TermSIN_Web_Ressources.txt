@@ -1,0 +1,5 @@
+﻿Titre de la séance :
+TW Créer un site web — Dossier ressources : HTML, CSS, JavaScript, client / serveur
+
+Description :
+TW / CW : dossier de rappels et d'aide pour toute la séquence web (notions de 2nde, mémo HTML et CSS, méthode pour corriger une page, vidéos et liens), avec une page d'exemple commentée. Non noté.

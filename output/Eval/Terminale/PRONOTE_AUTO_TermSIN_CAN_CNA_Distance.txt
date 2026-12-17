@@ -16,9 +16,9 @@ T1 (distanciel, blocus) : interrogation notée /20, individuelle et sans IA, sur
 Modalités (55 min) : travail en autonomie.
 
 Déroulé :
-- Étape 1 — Mes valeurs personnelles (5 min)
-- Étape 2 — Le CAN (20 min)
-- Étape 3 — Le CNA et le choix d'un CAN (15 min)
+- Étape 1 — Mes valeurs personnelles
+- Étape 2 — Le CAN
+- Étape 3 — Le CNA et le choix d'un CAN
 
 Compétences et connaissances du programme :
 - 2.4.2c : Conversion Analogique/Numérique (CAN).

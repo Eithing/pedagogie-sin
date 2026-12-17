@@ -8,11 +8,11 @@ S2 Le Web (distanciel, continuité pédagogique) : distinguer Internet et le Web
 Modalités (55 min) : travail en autonomie.
 
 Déroulé :
-- Étape 1 — Défi de départ (5 min)
-- Étape 2 — Lire la fiche : Internet, le Web et leur histoire (15 min)
-- Étape 3 — Les liens hypertextes : le jeu de Wikipédia (15 min)
-- Étape 4 — Lire une URL (15 min)
-- Étape 5 — Ce que je retiens, puis je dépose (5 min)
+- Étape 1 — Défi de départ
+- Étape 2 — Lire la fiche : Internet, le Web et leur histoire
+- Étape 3 — Les liens hypertextes : le jeu de Wikipédia
+- Étape 4 — Lire une URL
+- Étape 5 — Ce que je retiens, puis je dépose
 
 Compétences et connaissances du programme :
 - WEB.1 : Repères historiques

@@ -18,10 +18,10 @@ Objectifs :
 - Programmer et tester la commande d'une lampe sur un microcontrôleur simulé
 
 Déroulé :
-- Se poser la question (8 min) : présentation au tableau 3 min ; activité « Échauffement : que fait la lampe ? » 5 min, individuel
-- Décider avec if et else (12 min) : présentation au tableau 5 min ; activité « Lire avant d'écrire » 7 min, individuel
-- Programmer et tester (28 min) : présentation au tableau 7 min ; activité « Le jour et la nuit » 11 min, en binôme ; activité « Le piéton » 10 min, en binôme
-- Faire le bilan (7 min) : activité « Quiz de sortie » 3 min, individuel ; trace écrite 4 min
+- Se poser la question : présentation au tableau ; activité « Échauffement : que fait la lampe ? », individuel
+- Décider avec if et else : présentation au tableau ; activité « Lire avant d'écrire », individuel
+- Programmer et tester : présentation au tableau ; activité « Le jour et la nuit », en binôme ; activité « Le piéton », en binôme
+- Faire le bilan : activité « Quiz de sortie », individuel ; trace écrite
 
 Compétences et connaissances du programme :
 - CO5.8-SIN2 : Concevoir — Rechercher et écrire l'algorithme de fonctionnement puis programmer la réponse logicielle relative au traitement d'une problématique posée.

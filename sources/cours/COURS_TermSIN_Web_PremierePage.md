@@ -7,7 +7,14 @@ pronote:
   - pour: "TSTI2D1 (vendredi 18 décembre, 12 h)"
     titre: "TW Créer un site web pour la journée portes ouvertes — Cours : HTML, CSS et dialogue client / serveur"
     description: "Première séance de la séquence web, cours et exercices sur table : architecture client / serveur et requête HTTP, structure d'une page HTML, règle CSS. Fiche notée /20 par compétences."
-    modalites: "séance sur table, sans poste informatique. Alternance d'apports courts au tableau et d'exercices individuels, chacun corrigé avant la notion suivante."
+    modalites: "séance sur table, sans poste informatique. Courte vidéo de lancement, puis alternance d'apports courts au tableau et d'exercices individuels, chacun corrigé avant la notion suivante."
+    deroule:
+      - "Activation : extrait vidéo sur le fonctionnement du Web, deux questions posées avant, mise en commun à l'oral"
+      - "Le dialogue client / serveur : apport au tableau, exercice individuel (ordonner les étapes, code 404)"
+      - "HTML, le contenu : apport au tableau, deux exercices individuels (lire une page, corriger des erreurs de balises)"
+      - "CSS, l'apparence : apport au tableau, exercice individuel (prévoir et écrire un style)"
+      - "Production : écrire une page et son style à partir d'une maquette"
+      - "Trace écrite et quiz de sortie"
   - pour: "TSTI2D2 + TSTI2D3, heure commune (vendredi 18 décembre, 13 h)"
     titre: "CW Le web en classe commune — Cours : HTML, CSS et dialogue client / serveur"
     description: "Première séance de la séquence web, heure commune D2 + D3, cours et exercices sur table : architecture client / serveur et requête HTTP, structure d'une page HTML, règle CSS. Fiche notée /20 par compétences."
@@ -42,7 +49,9 @@ prerequis:
   - "Notions de 2nde (SNT, thème Web) : navigateur, lien, adresse d'une page. Aucun souvenir précis du code n'est nécessaire."
 preparation:
   - "Imprimer la fiche d'activités (1 par élève, 15 pour les D1 et 26 pour l'heure commune, plus quelques-unes), noms écrits en haut, et la poser sur les tables avant l'entrée"
-  - "Ouvrir le HTML des diapos (F : plein écran, T : minuteur)"
+  - "Ouvrir le HTML des diapos (F : plein écran)"
+  - "Ouvrir la vidéo de lancement avant l'entrée des élèves (lien sur la diapo 4), passer la publicité, la mettre en pause à 1:23 et vérifier le son"
+  - "Déposer le dossier ressources sur Pronote (fiche + deux fichiers d'exemple), et en imprimer quelques exemplaires"
   - "Garder un coin du tableau libre pour la phrase « dernière ouverte, première fermée »"
   - "Préparer des stylos verts pour la correction"
 ---
@@ -50,22 +59,22 @@ preparation:
 ::: prof
 **Place de la séance.** Première séance de la séquence web, identique pour les D1 (12 h) et pour l'heure commune D2 + D3 (13 h), afin que les trois classes partent ensemble en janvier. Elle donne le vocabulaire et les gestes de base dont les élèves auront besoin dès le premier TP site web.
 
-**Format.** Le même que le 4 décembre : un apport court au tableau, un exercice individuel, une correction d'une minute, puis la notion suivante.
+**Format.** Le même que le 4 décembre : un apport court au tableau, un exercice individuel, une correction courte, puis la notion suivante.
 
 | Au tableau | Puis, sur la fiche |
 | :--- | :--- |
-| Le dialogue client / serveur | Q1, qui fait quoi ? (4 min) |
-| La structure d'une page HTML | Q2, lire une page (6 min) |
-| Les balises s'emboîtent | Q3, trois erreurs à corriger (5 min) |
-| La règle CSS | Q4, prévoir et écrire un style (4 min) |
-| De la maquette au code | Q5, la page de la MDL (8 min) |
-| À retenir | Quiz de sortie (4 min) |
+| Vidéo de lancement, puis le dialogue client / serveur | Q1, qui fait quoi ? |
+| La structure d'une page HTML | Q2, lire une page |
+| Les balises s'emboîtent | Q3, trois erreurs à corriger |
+| La règle CSS | Q4, prévoir et écrire un style |
+| De la maquette au code | Q5, la page de la MDL |
+| À retenir | Quiz de sortie |
 
-**Différenciation.** Un mémo des balises est imprimé sur la fiche : personne n'est bloqué par un oubli de vocabulaire. Les défis ★ occupent ceux qui finissent en avance : +0,5 chacun, +2 au plus, note plafonnée à 20. Pour un élève en difficulté sur Q5, donner la première ligne (`<h1>Maison des lycéens</h1>`) et faire continuer.
+**Différenciation.** Un mémo des balises est imprimé sur la fiche : personne n'est bloqué par un oubli de vocabulaire. Pour un élève qui a tout oublié de la 2nde, le **dossier ressources** (`REVISION_TermSIN_Web_Ressources`, sur Pronote) reprend les bases avec un exemple complet ; garder un exemplaire papier à prêter. Les défis ★ occupent ceux qui finissent en avance : +0,5 chacun, +2 au plus, note plafonnée à 20. Pour un élève en difficulté sur Q5, donner la première ligne (`<h1>Maison des lycéens</h1>`) et faire continuer.
 
 **Deux groupes à une heure d'écart.** Ramasser toutes les fiches des D1 à la porte : le groupe de 13 h a la même.
 
-**Si le temps manque.** Q4 b) peut se faire à l'oral au tableau. Garder Q5 entière : c'est la production de la séance.
+**Gérer le temps.** Les étapes sont dans l'ordre, sans horaire : c'est l'avancée de la classe qui décide du passage à la suite, quand la plupart ont fini l'exercice. Si l'heure avance trop vite, Q4 b) peut se faire à l'oral au tableau. Garder Q5 entière : c'est la production de la séance.
 :::
 
 ::: prof Barème
@@ -83,22 +92,47 @@ Défis ★ : +0,5 chacun, ajoutés à la note du tableur, sans dépasser 20.
 
 ## Le dialogue client / serveur
 
-::: slide 2 min | Une page pour la journée portes ouvertes
+::: slide 1 min | Une page pour la journée portes ouvertes
 ![](img/web-jpo/couverture.svg){width=86%}
 :::
 
 ::: dire
-**L'accroche (1 min)** : « À la journée portes ouvertes, des familles vont découvrir le lycée. Vous allez écrire des pages pour elles : la spécialité STI2D, l'association sportive, la MDL. Avant d'écrire, il faut savoir de quoi une page est faite. » Montrer les trois blocs de droite : « Du HTML pour le contenu, du CSS pour l'apparence, et un serveur pour l'envoyer. »
+**L'accroche** : « À la journée portes ouvertes, des familles vont découvrir le lycée. Vous allez écrire des pages pour elles : la spécialité STI2D, l'association sportive, la MDL. Avant d'écrire, il faut savoir de quoi une page est faite. » Montrer les trois blocs de droite : « Du HTML pour le contenu, du CSS pour l'apparence, et un serveur pour l'envoyer. »
 
-**Le cadre (1 min)** : « J'explique, vous essayez, on corrige. Pendant l'exercice : seul, en silence, au bleu. La correction se fait en vert. »
+**Le cadre** : « J'explique, vous essayez, on corrige. Pendant l'exercice : seul, en silence, au bleu. La correction se fait en vert. »
 :::
 
-::: slide 4 min | Le client demande, le serveur répond
+::: slide 3 min | Que se passe-t-il quand on ouvre une page ?
+<div style="font-size:1.25em">
+
+**Regardez l'extrait, puis répondez :**
+
+1. Qui **demande** la page ? Qui la **fournit** ?
+2. À quoi sert le **HTML** ? Et le **CSS** ?
+
+</div>
+
+▶ [youtube.com/watch?v=GqD6AiaRo3U](https://www.youtube.com/watch?v=GqD6AiaRo3U&t=83s), de **1:23** à **3:08**
+
+*« Le web, site internet ou site web ? », MOOC SNT, Inria / Class'Code*
+:::
+
+::: dire
+**Avant de lancer** : lire les deux questions à voix haute. « Vous les avez en tête, vous regardez, on en parle juste après. »
+
+**L'extrait** : de 1:23 (« Mon site, il est où ? ») à 3:08. Il présente le serveur, le client, la requête HTTP, puis le HTML et le CSS.
+
+**Mise en commun**, à l'oral, sans corriger longuement : le navigateur demande, le serveur fournit ; le HTML donne la structure et le contenu, le CSS la mise en forme. « On va reprendre tout ça, étape par étape. »
+
+**Si la vidéo ne passe pas** (réseau, filtrage, son) : poser les deux mêmes questions à partir d'un cas vécu : « Vous ouvrez le site du lycée sur votre téléphone. Où est la page avant que vous cliquiez ? »
+:::
+
+::: slide 3 min | Le client demande, le serveur répond
 ![](img/web-jpo/dialogue.svg){width=88%}
 :::
 
 ::: dire
-**Au tableau (4 min)**, suivre les flèches une par une. « Une famille tape l'adresse. Son navigateur est le **client** : il demande. La machine qui garde le site est le **serveur** : il répond. »
+**Au tableau**, suivre les flèches une par une et s'appuyer sur les réponses données après la vidéo. « Une famille tape l'adresse. Son navigateur est le **client** : il demande. La machine qui garde le site est le **serveur** : il répond. »
 
 1. « GET, c'est "donne-moi". Donne-moi sti2d.html. »
 2. « 200 : tout va bien, voici le code. Juste du texte, pas encore d'image. »
@@ -155,9 +189,9 @@ Un visiteur clique sur un lien vers `sport.html`, la page de l'association sport
 :::
 
 ::: dire
-**Corriger Q1 (1 min)** : quatre élèves, une étape chacun. Sur b) : « Le serveur fonctionne très bien. C'est le fichier qui manque. »
+**Corriger Q1** : quatre élèves, une étape chacun. Sur b) : « Le serveur fonctionne très bien. C'est le fichier qui manque. »
 
-**Au tableau (4 min)**, code à gauche, résultat à droite :
+**Au tableau**, code à gauche, résultat à droite :
 
 - « Une **balise** s'ouvre et se ferme : `<h1>`, puis `</h1>` avec la barre. Entre les deux, le contenu. »
 - « Deux parties. **head** : pour le navigateur. Le titre de l'onglet, le fichier de style. **body** : ce que le visiteur voit. »
@@ -234,9 +268,9 @@ Voici l'essentiel du fichier `sport.html` :
 :::
 
 ::: dire
-**Corriger Q2 (1 min)** : s'arrêter sur c). « Trois fichiers, donc trois requêtes. Et inscription.html ? Seulement si on clique. »
+**Corriger Q2** : s'arrêter sur c). « Trois fichiers, donc trois requêtes. Et inscription.html ? Seulement si on clique. »
 
-**Au tableau (3 min)** : « Une balise est une boîte. `strong` est ouverte **dans** `p` : elle se ferme **dans** `p`. » Montrer le dessin de droite : « Ici, la petite boîte dépasse de la grande. » Écrire dans le coin du tableau, pour toute l'heure : **dernière ouverte, première fermée.**
+**Au tableau** : « Une balise est une boîte. `strong` est ouverte **dans** `p` : elle se ferme **dans** `p`. » Montrer le dessin de droite : « Ici, la petite boîte dépasse de la grande. » Écrire dans le coin du tableau, pour toute l'heure : **dernière ouverte, première fermée.**
 
 « Attention : en Python, une erreur arrête le programme et affiche un message. **En HTML, rien.** Le navigateur devine, et la page s'affiche de travers. C'est donc à vous de relire. »
 :::
@@ -291,9 +325,9 @@ La page du soutien scolaire s'affiche mal. Il y a **une erreur par ligne**. Le l
 :::
 
 ::: dire
-**Corriger Q3 (1 min)** : trois élèves au tableau, une ligne chacun.
+**Corriger Q3** : trois élèves au tableau, une ligne chacun.
 
-**Au tableau (3 min)** : « Le HTML dit **ce que c'est** : un titre, un paragraphe. Le CSS dit **à quoi ça ressemble**. » Lire la règle à voix haute : « Pour tous les `h1` : la couleur est bleu marine, la taille est 40 pixels. » Pointer les accolades, les deux-points, le **point-virgule** : « Si on l'oublie, la règle suivante saute. »
+**Au tableau** : « Le HTML dit **ce que c'est** : un titre, un paragraphe. Le CSS dit **à quoi ça ressemble**. » Lire la règle à voix haute : « Pour tous les `h1` : la couleur est bleu marine, la taille est 40 pixels. » Pointer les accolades, les deux-points, le **point-virgule** : « Si on l'oublie, la règle suivante saute. »
 
 Montrer les deux pages : « Le HTML n'a pas bougé d'une lettre. Seul le style a changé. Et `style.css` sert à **toutes** les pages du site. »
 
@@ -348,16 +382,16 @@ a  { color: darkorange; }
 
 ## De la maquette à la page
 
-::: slide 3 min | La méthode : de la maquette au code
+::: slide 2 min | La méthode : de la maquette au code
 ![](img/web-jpo/maquette.svg){width=80%}
 
 **1.** Nommer chaque élément · **2.** Écrire les balises de haut en bas · **3.** Vérifier que tout est fermé · **4.** Ajouter le style
 :::
 
 ::: dire
-**Corriger Q4 (1 min)** : « Et le paragraphe ? » (noir). Faire écrire la règle b) au tableau.
+**Corriger Q4** : « Et le paragraphe ? » (noir). Faire écrire la règle b) au tableau.
 
-**Au tableau (2 min)** : « Un site commence par un dessin, la **maquette**. Puis on nomme chaque morceau. » Faire nommer les balises à main levée, sans écrire le code : « Ce gros texte ? Cette liste ? » Rappeler que la liste demande **deux** balises : `ul` autour, `li` pour chaque élément. « À vous de l'écrire. »
+**Au tableau** : « Un site commence par un dessin, la **maquette**. Puis on nomme chaque morceau. » Faire nommer les balises à main levée, sans écrire le code : « Ce gros texte ? Cette liste ? » Rappeler que la liste demande **deux** balises : `ul` autour, `li` pour chaque élément. « À vous de l'écrire. »
 :::
 
 ::: activite 8 min | La page de la MDL | individuel
@@ -438,7 +472,7 @@ Erreurs typiques : `<li>` sans `<ul>`, guillemets de `href` oubliés, `color` au
 :::
 
 ::: dire
-**Corriger Q5 a) à l'oral (30 s)** : un élève dicte, balise par balise. Puis trois élèves lisent le bilan, une ligne chacun.
+**Corriger Q5 a) à l'oral** : un élève dicte, balise par balise. Puis trois élèves lisent le bilan, une ligne chacun.
 :::
 
 ::: activite 4 min | Quiz de sortie | individuel | projeter

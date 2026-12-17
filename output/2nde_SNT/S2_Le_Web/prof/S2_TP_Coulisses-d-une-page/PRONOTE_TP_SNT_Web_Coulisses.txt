@@ -17,12 +17,12 @@ Modalités (55 min) : travaux pratiques.
 
 Déroulé :
 - Contextualisation et Système Étudié
-- Étape 1 — Lire le code envoyé par le serveur (10 min)
-- Étape 2 — Modifier la page… chez soi seulement (12 min)
-- Étape 3 — Observer les requêtes HTTP (13 min)
-- Étape 4 — L'adresse et le cadenas (8 min)
-- Étape 5 — Les cookies d'un site (10 min)
-- Étape 6 — Bilan (2 min)
+- Étape 1 — Lire le code envoyé par le serveur
+- Étape 2 — Modifier la page… chez soi seulement
+- Étape 3 — Observer les requêtes HTTP
+- Étape 4 — L'adresse et le cadenas
+- Étape 5 — Les cookies d'un site
+- Étape 6 — Bilan
 - Bilan et Synthèse des Acquis
 
 Compétences et connaissances du programme :

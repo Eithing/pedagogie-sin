@@ -18,10 +18,10 @@ Objectifs :
 - Diagnostiquer une erreur de passerelle
 
 Déroulé :
-- Se poser la question (10 min) : présentation au tableau 3 min ; activité « Même réseau ? » 7 min, individuel
-- La passerelle (13 min) : présentation au tableau 4 min ; activité « Trouver la passerelle » 9 min, individuel
-- Configurer et dépanner (23 min) : présentation au tableau 3 min ; activité « Configurer et tester » 14 min, individuel ; activité « Trouver la panne » 6 min, individuel
-- Faire le bilan (9 min) : activité « Quiz de sortie » 4 min, individuel ; trace écrite 5 min
+- Se poser la question : présentation au tableau ; activité « Même réseau ? », individuel
+- La passerelle : présentation au tableau ; activité « Trouver la passerelle », individuel
+- Configurer et dépanner : présentation au tableau ; activité « Configurer et tester », individuel ; activité « Trouver la panne », individuel
+- Faire le bilan : activité « Quiz de sortie », individuel ; trace écrite
 
 Compétences et connaissances du programme :
 - 2.4.4b : Architecture d'un réseau informatique.

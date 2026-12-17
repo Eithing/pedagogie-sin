@@ -9,10 +9,10 @@ S1 Internet (distanciel, blocus) : interrogation notée /20, individuelle et san
 Modalités (55 min) : travail en autonomie.
 
 Déroulé :
-- Étape 1 — Connaissances (8 min)
-- Étape 2 — Adresses IP et DNS (10 min)
-- Étape 3 — Routage (10 min)
-- Étape 4 — Paquets et TCP (7 min)
+- Étape 1 — Connaissances
+- Étape 2 — Adresses IP et DNS
+- Étape 3 — Routage
+- Étape 4 — Paquets et TCP
 
 Compétences et connaissances du programme :
 - INT.1 : Protocole TCP/IP : paquets, routage des paquets

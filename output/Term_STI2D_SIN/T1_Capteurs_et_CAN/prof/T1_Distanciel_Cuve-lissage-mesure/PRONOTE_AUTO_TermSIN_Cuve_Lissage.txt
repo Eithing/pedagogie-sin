@@ -8,14 +8,14 @@ T1 (distanciel) : mesure de niveau perturbée par le clapotis, filtrage numériq
 Modalités (2 h 30 min) : travail en autonomie.
 
 Déroulé :
-- Étape 1 — Découvrir le problème (10 min)
-- Étape 2 — Prévoir par le calcul (20 min)
-- Étape 3 — Construire la simulation (15 min)
-- Étape 4 — Convertir le code en hauteur d'eau (20 min)
-- Étape 5 — Lisser par moyenne glissante (25 min)
-- Étape 6 — Le prix à payer : le temps de réaction (20 min)
-- Étape 7 — Commander la pompe, puis éviter qu'elle s'affole (25 min)
-- Étape 8 — Conclure, puis déposer (15 min)
+- Étape 1 — Découvrir le problème
+- Étape 2 — Prévoir par le calcul
+- Étape 3 — Construire la simulation
+- Étape 4 — Convertir le code en hauteur d'eau
+- Étape 5 — Lisser par moyenne glissante
+- Étape 6 — Le prix à payer : le temps de réaction
+- Étape 7 — Commander la pompe, puis éviter qu'elle s'affole
+- Étape 8 — Conclure, puis déposer
 
 Compétences et connaissances du programme :
 - CO7.3-SIN1 : Expérimenter — Des moyens matériels d'acquisition, de traitement, de stockage et de restitution de l'information pour aider à la conception d'une chaîne d'information.
