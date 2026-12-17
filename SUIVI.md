@@ -2,6 +2,10 @@
 
 Ce fichier remplace la mémoire de conversation entre les postes (PC fixe, portable du lycée). Claude le lit au démarrage (voir `CLAUDE.md`) et le met à jour en fin de session : décisions prises, travail fait, questions en attente.
 
+## 18 décembre 2026 (matin) : coloration syntaxique des ateliers
+
+- **Demande de l'enseignant** : coloration syntaxique en direct dans `atelier_python_dessin.html` (Python : mots clés, fonctions de la tortue, textes, nombres, commentaires) et `atelier_jeu_clics.html` (HTML, CSS, JavaScript). Même technique que l'éditeur Lua : zone de texte transparente posée sur un calque coloré qui suit le défilement. Modèle Python : `scripts/outils/atelier_python_modele.html` (les futurs ateliers en héritent). Testé dans Chrome : alignement au caractère près, défilement, touche Tab, test complet du jeu de clics inchangé. **Recopier les deux fichiers sur Pronote / la clé** si l'ancienne version y était déjà.
+
 ## 18 décembre 2026 (matin) : après l'interrogation de 2nde, entrée dans les réseaux sociaux
 
 - **Demande de l'enseignant** : occuper ceux qui finissent l'interrogation Web en avance, et amener le thème des réseaux sociaux. **`COURS_SNT_RS_Pistes_Reflexion`** (S3, 25 min, diapos seulement, rien à imprimer, non noté) : consigne silencieuse, tableau de **six questions** projeté (modèle économique, fil trié par algorithme, identité numérique, petit monde de Milgram, cyberharcèlement et 3018, temps d'écran), trois au choix sur une demi-feuille ramassée ; mise en commun une question par diapo si tout le monde a rendu. Figure `img/reseaux_sociaux/pistes-reflexion.svg`.

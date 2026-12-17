@@ -17,7 +17,21 @@
   .titre { font-size: 13px; font-weight: 700; color: #475569; }
   .editeur { flex: 1; display: flex; min-height: 0; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden; }
   #numeros { margin: 0; padding: 10px 6px; min-width: 40px; text-align: right; color: #94a3b8; background: #f1f5f9; font: 15px/1.5 Consolas, "Courier New", monospace; overflow: hidden; user-select: none; }
-  #code { flex: 1; border: 0; outline: 0; resize: none; padding: 10px; font: 15px/1.5 Consolas, "Courier New", monospace; white-space: pre; overflow: auto; tab-size: 4; }
+  /* Coloration en direct : la zone de texte (transparente) est posee sur un calque colore qui suit le defilement */
+  .code { flex: 1; position: relative; min-width: 0; }
+  .code textarea, .code pre { position: absolute; inset: 0; margin: 0; padding: 10px; border: 0; font: 15px/1.5 Consolas, "Courier New", monospace; white-space: pre; overflow-wrap: normal; tab-size: 4; }
+  #code { width: 100%; height: 100%; outline: 0; resize: none; overflow: auto; background: transparent; color: transparent; caret-color: #0f172a; z-index: 1; }
+  #code::selection { background: rgba(37, 99, 235, 0.25); color: transparent; }
+  .code pre { overflow: hidden; color: #0f172a; pointer-events: none; }
+  .code pre code { display: block; font: inherit; }
+  .t-mot { color: #7c3aed; }      /* for, def, if, import... */
+  .t-tortue { color: #2563eb; }   /* forward, right, color... */
+  .t-base { color: #0891b2; }     /* print, range... */
+  .t-fonc { color: #0369a1; }     /* nom d'une fonction */
+  .t-chaine { color: #15803d; }   /* "texte" */
+  .t-nombre { color: #c2410c; }   /* 90 */
+  .t-valeur { color: #c2410c; }   /* True, False, None */
+  .t-comm { color: #64748b; }     /* # commentaire */
   #dessin { width: var(--cote, 560px); height: var(--cote, 560px); background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden; flex: none; }
   #console { flex: 1; min-height: 70px; margin: 0; padding: 8px 10px; background: #0f172a; color: #e2e8f0; border-radius: 6px; font: 14px/1.45 Consolas, monospace; white-space: pre-wrap; overflow: auto; }
   #console .erreur { color: #fca5a5; }
@@ -38,7 +52,7 @@
 <main>
   <section class="colonne">
     <div class="titre">Ton programme (Ctrl + Entrée pour exécuter)</div>
-    <div class="editeur"><pre id="numeros">1</pre><textarea id="code" spellcheck="false" autocomplete="off"></textarea></div>
+    <div class="editeur"><pre id="numeros">1</pre><div class="code"><pre aria-hidden="true"><code id="coloration"></code></pre><textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea></div></div>
   </section>
   <section class="colonne">
     <div class="titre">Le dessin</div>
@@ -62,13 +76,56 @@ const btnStop = document.getElementById('arreter');
 const CLE = 'atelier_python_dessin';
 let arret = false;
 
+// Coloration syntaxique de Python
+const MOTS = new Set(['def', 'for', 'in', 'if', 'elif', 'else', 'while', 'return', 'import', 'from', 'and', 'or', 'not', 'is',
+  'break', 'continue', 'pass', 'class', 'lambda', 'global', 'with', 'as', 'try', 'except', 'finally', 'del', 'assert', 'yield']);
+const VALEURS = new Set(['True', 'False', 'None']);
+const BASE = new Set(['print', 'range', 'len', 'input', 'int', 'float', 'str', 'list', 'abs', 'round', 'min', 'max', 'sum', 'type']);
+const TORTUE = new Set(['forward', 'fd', 'backward', 'back', 'bk', 'right', 'rt', 'left', 'lt', 'goto', 'setpos', 'setx', 'sety',
+  'setheading', 'seth', 'home', 'circle', 'dot', 'penup', 'pu', 'up', 'pendown', 'pd', 'down', 'width', 'pensize', 'color', 'pencolor',
+  'fillcolor', 'begin_fill', 'end_fill', 'speed', 'hideturtle', 'ht', 'showturtle', 'st', 'shape', 'write', 'clear', 'reset',
+  'bgcolor', 'setup', 'done', 'mainloop', 'exitonclick', 'Screen', 'Turtle', 'tracer', 'update', 'turtle']);
+const JETON = /(#[^\n]*)|("""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?)|(\b\d+\.?\d*(?:[eE][+-]?\d+)?|\.\d+)|([A-Za-z_]\w*)/g;
+const echapper = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function colorer(texte) {
+  let html = '', fin = 0, m, avant = '';
+  JETON.lastIndex = 0;
+  while ((m = JETON.exec(texte))) {
+    html += echapper(texte.slice(fin, m.index));
+    const [t, comm, chaine, nombre, mot] = m;
+    let classe = null;
+    if (comm) classe = 't-comm';
+    else if (chaine) classe = 't-chaine';
+    else if (nombre) classe = 't-nombre';
+    else if (mot) {
+      if (MOTS.has(mot)) classe = 't-mot';
+      else if (VALEURS.has(mot)) classe = 't-valeur';
+      else if (avant === 'def') classe = 't-fonc';
+      else if (TORTUE.has(mot)) classe = 't-tortue';
+      else if (BASE.has(mot)) classe = 't-base';
+      else if (/^[ \t]*\(/.test(texte.slice(JETON.lastIndex, JETON.lastIndex + 20))) classe = 't-fonc';
+    }
+    avant = mot || '';
+    html += classe ? '<span class="' + classe + '">' + echapper(t) + '</span>' : echapper(t);
+    fin = JETON.lastIndex;
+  }
+  // l'espace final garde la derniere ligne vide visible
+  return html + echapper(texte.slice(fin)) + ' ';
+}
+const calque = document.getElementById('coloration');
+function suivre() {
+  numeros.scrollTop = code.scrollTop;
+  calque.style.transform = 'translate(' + (-code.scrollLeft) + 'px, ' + (-code.scrollTop) + 'px)';
+}
+
 function majNumeros() {
   const n = code.value.split('\n').length;
   numeros.textContent = Array.from({ length: n }, (_, i) => i + 1).join('\n');
-  numeros.scrollTop = code.scrollTop;
+  calque.innerHTML = colorer(code.value);
+  suivre();
 }
 code.addEventListener('input', () => { majNumeros(); try { localStorage.setItem(CLE, code.value); } catch (_) {} });
-code.addEventListener('scroll', () => { numeros.scrollTop = code.scrollTop; });
+code.addEventListener('scroll', suivre);
 code.addEventListener('keydown', (e) => {
   if (e.key === 'Tab') {
     e.preventDefault();

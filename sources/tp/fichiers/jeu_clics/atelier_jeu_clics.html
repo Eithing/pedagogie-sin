@@ -25,7 +25,24 @@
   .zone { flex: 1; display: flex; min-height: 0; background: var(--code); }
   .zone[hidden] { display: none; }
   .numeros { width: 44px; overflow: hidden; padding: 12px 8px 12px 0; text-align: right; color: #64748b; font: 14px/1.5 Consolas, "Courier New", monospace; white-space: pre; user-select: none; }
-  textarea { flex: 1; min-width: 0; border: 0; resize: none; padding: 12px; font: 14px/1.5 Consolas, "Courier New", monospace; background: var(--code); color: var(--code-texte); tab-size: 2; outline: none; white-space: pre; overflow: auto; }
+  /* Coloration en direct : la zone de texte (transparente) est posee sur un calque colore qui suit le defilement */
+  .code { flex: 1; position: relative; min-width: 0; }
+  .code textarea, .code pre { position: absolute; inset: 0; margin: 0; padding: 12px; border: 0; font: 14px/1.5 Consolas, "Courier New", monospace; white-space: pre; overflow-wrap: normal; tab-size: 2; }
+  .code textarea { width: 100%; height: 100%; resize: none; outline: none; overflow: auto; background: transparent; color: transparent; caret-color: #f8fafc; z-index: 1; }
+  .code textarea::selection { background: rgba(96, 165, 250, 0.35); color: transparent; }
+  .code pre { overflow: hidden; color: var(--code-texte); pointer-events: none; }
+  .code pre code { display: block; font: inherit; }
+  .t-balise { color: #60a5fa; }   /* HTML : <button>, </p> */
+  .t-attr { color: #fcd34d; }     /* HTML : id=, class= */
+  .t-ponct { color: #94a3b8; }    /* < > { } */
+  .t-select { color: #fcd34d; }   /* CSS : h1, #boutonClic, .carte */
+  .t-prop { color: #93c5fd; }     /* CSS : color, font-size */
+  .t-mot { color: #c084fc; }      /* JS : let, function, if, return */
+  .t-fonc { color: #60a5fa; }     /* JS : nom d'une fonction appelee */
+  .t-base { color: #22d3ee; }     /* JS : document, console, Math */
+  .t-chaine { color: #86efac; }   /* "texte" */
+  .t-nombre { color: #fdba74; }   /* 42, 20px, #ff8800 */
+  .t-comm { color: #64748b; }     /* commentaires */
   iframe { flex: 1; width: 100%; border: 0; background: #fff; min-height: 0; }
   .titre-panneau { padding: 9px 14px; font-weight: 700; color: var(--doux); border-bottom: 1px solid var(--bord); font-size: 14px; }
   #console { height: 92px; overflow: auto; padding: 6px 12px; border-top: 1px solid var(--bord); font: 13px/1.5 Consolas, "Courier New", monospace; background: #f8fafc; }
@@ -54,9 +71,9 @@
       <span class="espace"></span>
       <button id="lancer" class="principal" type="button" title="Ctrl + Entrée">▶ Lancer</button>
     </div>
-    <div class="zone" data-zone="html"><div class="numeros"></div><textarea id="html" spellcheck="false" aria-label="Code HTML"></textarea></div>
-    <div class="zone" data-zone="css" hidden><div class="numeros"></div><textarea id="css" spellcheck="false" aria-label="Code CSS"></textarea></div>
-    <div class="zone" data-zone="js" hidden><div class="numeros"></div><textarea id="js" spellcheck="false" aria-label="Code JavaScript"></textarea></div>
+    <div class="zone" data-zone="html"><div class="numeros"></div><div class="code"><pre aria-hidden="true"><code></code></pre><textarea id="html" spellcheck="false" aria-label="Code HTML"></textarea></div></div>
+    <div class="zone" data-zone="css" hidden><div class="numeros"></div><div class="code"><pre aria-hidden="true"><code></code></pre><textarea id="css" spellcheck="false" aria-label="Code CSS"></textarea></div></div>
+    <div class="zone" data-zone="js" hidden><div class="numeros"></div><div class="code"><pre aria-hidden="true"><code></code></pre><textarea id="js" spellcheck="false" aria-label="Code JavaScript"></textarea></div></div>
   </section>
   <section class="panneau">
     <div class="titre-panneau">Mon jeu</div>
@@ -124,11 +141,66 @@ function sauver() {
     etat.textContent = 'Enregistré dans ce navigateur';
   } catch (e) { etat.textContent = 'Pense à télécharger ton jeu avant de fermer'; }
 }
+// Coloration syntaxique : HTML, CSS, JavaScript
+function echapper(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function span(classe, t) { return '<span class="' + classe + '">' + echapper(t) + '</span>'; }
+function colorerHtml(texte) {
+  return texte.replace(/(<!--[\s\S]*?(?:-->|$))|(<\/?[A-Za-z][^>]*>?)|([^<]+|<)/g, function (t, comm, balise, reste) {
+    if (comm) return span('t-comm', comm);
+    if (reste) return echapper(reste);
+    var m = balise.match(/^(<\/?)([A-Za-z][\w-]*)([\s\S]*?)(\/?>)?$/);
+    var attrs = m[3].replace(/("[^"]*"?|'[^']*'?)|([^\s=]+)(?=\s*=)|([\s\S])/g, function (u, val, nom, autre) {
+      if (val) return span('t-chaine', val);
+      if (nom) return span('t-attr', nom);
+      return echapper(autre);
+    });
+    return span('t-ponct', m[1]) + span('t-balise', m[2]) + attrs + (m[4] ? span('t-ponct', m[4]) : '');
+  });
+}
+function colorerCss(texte) {
+  var dedans = 0;
+  return texte.replace(/(\/\*[\s\S]*?(?:\*\/|$))|("[^"\n]*"?|'[^'\n]*'?)|([{}])|(#[0-9a-fA-F]{3,8}\b|-?\d*\.?\d+(?:px|em|rem|%|s|ms|vh|vw|deg|fr)?\b%?)|([\w-]+)(?=\s*:)|([^"'{}\/\s]+|[\s\S])/g,
+    function (t, comm, chaine, acc, nombre, prop, autre) {
+      if (comm) return span('t-comm', comm);
+      if (acc) { dedans = acc === '{' ? dedans + 1 : Math.max(0, dedans - 1); return span('t-ponct', acc); }
+      if (!dedans) return /\s/.test(t) ? t : span('t-select', t);
+      if (chaine) return span('t-chaine', chaine);
+      if (nombre) return span('t-nombre', nombre);
+      if (prop) return span('t-prop', prop);
+      return echapper(autre);
+    });
+}
+var MOTS_JS = ' var let const function return if else for while do new true false null undefined this class typeof of in break continue switch case default try catch finally async await ';
+var BASE_JS = ' document window console Math alert setInterval setTimeout clearInterval clearTimeout localStorage JSON Number String parseInt parseFloat Date ';
+function colorerJs(texte) {
+  return texte.replace(/(\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|("(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?|`(?:\\.|[^`\\])*`?)|(\b\d+\.?\d*\b)|([A-Za-z_$][\w$]*)(\s*\()?|([\s\S])/g,
+    function (t, comm, chaine, nombre, mot, appel, autre) {
+      if (comm) return span('t-comm', comm);
+      if (chaine) return span('t-chaine', chaine);
+      if (nombre) return span('t-nombre', nombre);
+      if (mot) {
+        var suite = appel || '';
+        if (MOTS_JS.indexOf(' ' + mot + ' ') >= 0) return span('t-mot', mot) + suite;
+        if (BASE_JS.indexOf(' ' + mot + ' ') >= 0) return span('t-base', mot) + suite;
+        if (appel) return span('t-fonc', mot) + suite;
+        return echapper(mot);
+      }
+      return echapper(autre);
+    });
+}
+var COLORER = { html: colorerHtml, css: colorerCss, js: colorerJs };
+function suivre(k) {
+  var z = zones[k];
+  z.parentNode.previousElementSibling.scrollTop = z.scrollTop;
+  z.previousElementSibling.firstChild.style.transform = 'translate(' + (-z.scrollLeft) + 'px, ' + (-z.scrollTop) + 'px)';
+}
 function numeroter(k) {
   var z = zones[k], n = z.value.split('\n').length, t = '';
   for (var i = 1; i <= n; i++) t += i + '\n';
-  z.previousElementSibling.textContent = t + '\n';
-  z.previousElementSibling.scrollTop = z.scrollTop;
+  z.parentNode.previousElementSibling.textContent = t + '\n';
+  // l'espace final garde la derniere ligne vide visible
+  z.previousElementSibling.firstChild.innerHTML = COLORER[k](z.value) + ' ';
+  suivre(k);
 }
 
 // La page complete. Le pont (erreurs, console) n'existe que dans l'apercu.
@@ -177,11 +249,12 @@ var minuteur = null;
 Object.keys(zones).forEach(function (k) {
   var z = zones[k];
   z.addEventListener('input', function () { numeroter(k); clearTimeout(minuteur); minuteur = setTimeout(sauver, 400); });
-  z.addEventListener('scroll', function () { z.previousElementSibling.scrollTop = z.scrollTop; });
+  z.addEventListener('scroll', function () { suivre(k); });
   z.addEventListener('keydown', function (ev) {
     if (ev.key !== 'Tab') return;
     ev.preventDefault();
     z.setRangeText('  ', z.selectionStart, z.selectionEnd, 'end');
+    numeroter(k);
   });
 });
 noms.addEventListener('input', sauver);
