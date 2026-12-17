@@ -152,6 +152,14 @@ Si un élève demande comment le navigateur trouve la machine : « Par son adres
 Seul, en silence : Q1.
 :::
 
+::: objectif
+**Je vais** retrouver qui agit, du client ou du serveur, quand on clique sur un lien.
+
+**Je commence par** repérer la **première** étape : qui envoie la demande ?
+
+**C'est réussi quand** les quatre étapes sont numérotées, avec C ou S, et j'explique le 404.
+:::
+
 ::: tableau Qui fait quoi ?
 Un visiteur clique sur un lien vers `sport.html`.
 
@@ -210,6 +218,14 @@ Un visiteur clique sur un lien vers `sport.html`, la page de l'association sport
 
 ::: activite 6 min | Lire une page | individuel
 Seul, en silence : Q2. Fini ? Le défi ★ 1.
+:::
+
+::: objectif
+**Je vais** lire du code HTML et prévoir ce qui s'affiche.
+
+**Je commence par** chercher la balise `<title>` dans le code.
+
+**C'est réussi quand** j'ai répondu aux trois lignes, dont la liste des fichiers demandés au serveur.
 :::
 
 ::: tableau La page de l'association sportive
@@ -279,6 +295,14 @@ Voici l'essentiel du fichier `sport.html` :
 Seul, en silence : Q3. Une erreur par ligne. Fini ? Le défi ★ 2.
 :::
 
+::: objectif
+**Je vais** trouver et corriger des erreurs de balises.
+
+**Je commence par** relire chaque ligne avec la règle « dernière ouverte, première fermée ».
+
+**C'est réussi quand** les trois lignes sont réécrites correctement.
+:::
+
 ::: tableau La page du soutien scolaire : une erreur par ligne
 <div class="grand-code">
 
@@ -342,6 +366,14 @@ Donner les deux propriétés du jour : `color` pour le texte, `background-color`
 Seul, en silence : Q4.
 :::
 
+::: objectif
+**Je vais** lire une règle CSS, puis en écrire une.
+
+**Je commence par** regarder **à quoi** s'applique chaque règle : le mot avant l'accolade.
+
+**C'est réussi quand** j'ai donné les trois couleurs et écrit une règle complète, avec accolades et points-virgules.
+:::
+
 ::: tableau Prévoir et écrire un style
 <div class="grand-code">
 
@@ -396,6 +428,14 @@ a  { color: darkorange; }
 
 ::: activite 8 min | La page de la MDL | individuel
 Seul, en silence : Q5. Le mémo des balises est sur la fiche. Fini ? Les défis ★ 3 et 4.
+:::
+
+::: objectif
+**Je vais** écrire une page HTML et son style à partir d'une maquette.
+
+**Je commence par** nommer chaque élément de la maquette (titre, paragraphe, liste, lien), puis écrire la première ligne : `<h1>…</h1>`.
+
+**C'est réussi quand** les quatre éléments sont écrits, toutes les balises sont fermées, et une règle CSS est juste.
 :::
 
 ::: tableau La page de la MDL
@@ -478,6 +518,7 @@ Erreurs typiques : `<li>` sans `<ul>`, guillemets de `href` oubliés, `color` au
 ::: activite 4 min | Quiz de sortie | individuel | projeter
 Seul, sur la fiche. La fiche se rend à la porte.
 :::
+
 
 ::: question 6 [1 pt]
 Une famille lit la page du lycée sur son téléphone. Dans ce dialogue, le téléphone est :

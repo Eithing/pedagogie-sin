@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Atelier Python — dessin</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #eef2f7; color: #0f172a; }
+  header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 14px; background: #0d9488; color: #fff; }
+  header h1 { font-size: 18px; margin: 0 14px 0 0; }
+  button, label.bouton { font: inherit; font-size: 14px; padding: 6px 12px; border: 0; border-radius: 6px; cursor: pointer; background: #fff; color: #0f172a; }
+  button.principal { background: #facc15; font-weight: 700; }
+  button:disabled { opacity: .5; cursor: default; }
+  input[type=file] { display: none; }
+  main { display: grid; grid-template-columns: minmax(320px, 1fr) auto; gap: 12px; padding: 12px; height: calc(100vh - 52px); }
+  .colonne { display: flex; flex-direction: column; min-height: 0; gap: 8px; }
+  .titre { font-size: 13px; font-weight: 700; color: #475569; }
+  .editeur { flex: 1; display: flex; min-height: 0; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden; }
+  #numeros { margin: 0; padding: 10px 6px; min-width: 40px; text-align: right; color: #94a3b8; background: #f1f5f9; font: 15px/1.5 Consolas, "Courier New", monospace; overflow: hidden; user-select: none; }
+  #code { flex: 1; border: 0; outline: 0; resize: none; padding: 10px; font: 15px/1.5 Consolas, "Courier New", monospace; white-space: pre; overflow: auto; tab-size: 4; }
+  #dessin { width: var(--cote, 560px); height: var(--cote, 560px); background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden; flex: none; }
+  #console { flex: 1; min-height: 70px; margin: 0; padding: 8px 10px; background: #0f172a; color: #e2e8f0; border-radius: 6px; font: 14px/1.45 Consolas, monospace; white-space: pre-wrap; overflow: auto; }
+  #console .erreur { color: #fca5a5; }
+  #console .aide { color: #fde68a; }
+  #etat { margin-left: auto; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Atelier Python — dessin</h1>
+  <button class="principal" id="executer" title="Ctrl + Entrée">▶ Exécuter</button>
+  <button id="arreter" disabled>■ Arrêter</button>
+  <label class="bouton" title="Ouvrir un fichier .py">📂 Ouvrir un fichier<input type="file" id="fichier" accept=".py,.txt"></label>
+  <button id="telecharger">💾 Télécharger le script</button>
+  <button id="exemple" title="Remplace le code par le programme de la mission 2">Charger dessin_neon.py</button>
+  <span id="etat">Fonctionne sans Internet</span>
+</header>
+<main>
+  <section class="colonne">
+    <div class="titre">Ton programme (Ctrl + Entrée pour exécuter)</div>
+    <div class="editeur"><pre id="numeros">1</pre><textarea id="code" spellcheck="false" autocomplete="off"></textarea></div>
+  </section>
+  <section class="colonne">
+    <div class="titre">Le dessin</div>
+    <div id="dessin"></div>
+    <div class="titre">Ce qu'affiche Python (et les erreurs)</div>
+    <pre id="console"></pre>
+  </section>
+</main>
+<script>/*SKULPT*/</script>
+<script>/*STDLIB*/</script>
+<script>
+// Atelier Python hors ligne pour les seances de SNT : Skulpt (licence MIT, skulpt.org) execute le Python
+// dans le navigateur, module turtle compris. Aucun serveur, aucune installation, aucun compte.
+const NEON = /*NEON*/;
+const DEPART = 'from turtle import *\n\n# Ecris ton programme ici, puis clique sur Executer\n\ndone()\n';
+const code = document.getElementById('code');
+const numeros = document.getElementById('numeros');
+const sortie = document.getElementById('console');
+const btnExec = document.getElementById('executer');
+const btnStop = document.getElementById('arreter');
+const CLE = 'atelier_python_dessin';
+let arret = false;
+
+function majNumeros() {
+  const n = code.value.split('\n').length;
+  numeros.textContent = Array.from({ length: n }, (_, i) => i + 1).join('\n');
+  numeros.scrollTop = code.scrollTop;
+}
+code.addEventListener('input', () => { majNumeros(); try { localStorage.setItem(CLE, code.value); } catch (_) {} });
+code.addEventListener('scroll', () => { numeros.scrollTop = code.scrollTop; });
+code.addEventListener('keydown', (e) => {
+  if (e.key === 'Tab') {
+    e.preventDefault();
+    const d = code.selectionStart;
+    code.setRangeText('    ', d, code.selectionEnd, 'end');
+    code.dispatchEvent(new Event('input'));
+  } else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+    e.preventDefault(); executer();
+  } else if (e.key === 'Enter') {
+    // Garde le decalage de la ligne, et l'augmente apres « : »
+    e.preventDefault();
+    const d = code.selectionStart;
+    const ligne = code.value.slice(code.value.lastIndexOf('\n', d - 1) + 1, d);
+    let marge = ligne.match(/^ */)[0];
+    if (/:\s*$/.test(ligne)) marge += '    ';
+    code.setRangeText('\n' + marge, d, code.selectionEnd, 'end');
+    code.dispatchEvent(new Event('input'));
+  }
+});
+
+function ecrire(texte, classe) {
+  const s = document.createElement('span');
+  if (classe) s.className = classe;
+  s.textContent = texte;
+  sortie.appendChild(s);
+  sortie.scrollTop = sortie.scrollHeight;
+}
+
+const AIDES = {
+  NameError: 'Python ne connaît pas ce nom : faute de frappe, majuscule, ou guillemets oubliés ?',
+  IndentationError: 'Problème de décalage : les lignes répétées sous « for » sont décalées de 4 espaces, toutes pareil.',
+  SyntaxError: 'Ligne mal écrite : parenthèses, guillemets, ou « : » après for ?',
+  TypeError: 'Une valeur n\'a pas le bon type : un nombre entre guillemets, par exemple ?',
+};
+
+function lireModule(nom) {
+  if (Sk.builtinFiles === undefined || Sk.builtinFiles.files[nom] === undefined) throw 'Module introuvable : ' + nom;
+  return Sk.builtinFiles.files[nom];
+}
+
+function executer() {
+  sortie.textContent = '';
+  arret = false;
+  btnExec.disabled = true;
+  btnStop.disabled = false;
+  document.getElementById('dessin').innerHTML = '';
+  Sk.configure({
+    output: (t) => ecrire(t),
+    read: lireModule,
+    __future__: Sk.python3,
+    killableWhile: true,
+    killableFor: true,
+    inputfun: (q) => window.prompt(q),
+    inputfunTakesPrompt: true,
+  });
+  (Sk.TurtleGraphics || (Sk.TurtleGraphics = {})).target = 'dessin';
+  // Zone de dessin carrée, la plus grande possible en laissant de la place à la console
+  const cote = Math.max(300, Math.min(560, window.innerHeight - 52 - 24 - 150, Math.floor(window.innerWidth * 0.48)));
+  document.documentElement.style.setProperty('--cote', cote + 'px');
+  Sk.TurtleGraphics.width = cote;
+  Sk.TurtleGraphics.height = cote;
+  if (Sk.TurtleGraphics.reset) Sk.TurtleGraphics.reset();
+  // Fonctions de l'ecran (bgcolor, setup) que Skulpt n'exporte pas au niveau du module : ajoutees sur la meme ligne
+  // que l'import, pour garder les numeros de ligne des erreurs
+  const source = code.value.split('\n').map((l) => (/^from turtle import \*\s*$/.test(l)
+    ? l.trimEnd() + '; bgcolor = Screen().bgcolor; setup = Screen().setup; exitonclick = Screen().exitonclick'
+    : /^import turtle\s*$/.test(l) ? l.trimEnd() + '; turtle.bgcolor = turtle.Screen().bgcolor; turtle.setup = turtle.Screen().setup' : l)).join('\n');
+  Sk.misceval.asyncToPromise(() => Sk.importMainWithBody('<programme>', false, source, true), {
+    '*': () => { if (arret) throw new Sk.builtin.KeyboardInterrupt('Arrete'); },
+  }).then(() => {
+    document.getElementById('etat').textContent = 'Programme terminé';
+  }).catch((err) => {
+    const texte = String(err.toString ? err.toString() : err);
+    const type = (texte.match(/^(\w+)/) || [])[1];
+    if (arret) { ecrire('Programme arrêté.\n', 'aide'); return; }
+    const ligne = err.traceback && err.traceback[0] ? err.traceback[0].lineno : null;
+    ecrire((ligne ? 'Erreur ligne ' + ligne + ' : ' : 'Erreur : ') + texte.replace(/ on line \d+/, '') + '\n', 'erreur');
+    const avant = ligne > 1 ? code.value.split('\n')[ligne - 2] : '';
+    if (type === 'SyntaxError' && /:\s*$/.test(avant)) ecrire(AIDES.IndentationError + '\n', 'aide');
+    else if (AIDES[type]) ecrire(AIDES[type] + '\n', 'aide');
+  }).finally(() => {
+    btnExec.disabled = false;
+    btnStop.disabled = true;
+  });
+}
+
+btnExec.addEventListener('click', executer);
+btnStop.addEventListener('click', () => { arret = true; });
+document.getElementById('exemple').addEventListener('click', () => {
+  if (code.value.trim() && !confirm('Remplacer ton programme par dessin_neon.py ?')) return;
+  code.value = NEON; code.dispatchEvent(new Event('input'));
+});
+document.getElementById('fichier').addEventListener('change', (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  f.text().then((t) => { code.value = t.replace(/\r\n/g, '\n'); code.dispatchEvent(new Event('input')); });
+  e.target.value = '';
+});
+document.getElementById('telecharger').addEventListener('click', () => {
+  const nom = (prompt('Nom du fichier :', 'mon_dessin') || 'mon_dessin').replace(/\.py$/i, '').replace(/[^\w-]+/g, '_');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([code.value], { type: 'text/x-python' }));
+  a.download = nom + '.py';
+  a.click();
+});
+
+let sauve = null;
+try { sauve = localStorage.getItem(CLE); } catch (_) {}
+code.value = sauve || DEPART;
+majNumeros();
+document.documentElement.style.setProperty('--cote', Math.max(300, Math.min(560, window.innerHeight - 52 - 24 - 150, Math.floor(window.innerWidth * 0.48))) + 'px');
+</script>
+</body>
+</html>

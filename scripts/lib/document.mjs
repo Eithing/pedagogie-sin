@@ -12,7 +12,7 @@ export const estNote = (meta) => NOTES.includes(meta.type) || (['autonomie', 'co
 export const BLOCS = [
   'question', 'reponse', 'zone', 'prof', 'dire',
   'info', 'attention', 'rappel', 'contexte', 'problematique', 'retenir', 'doc', 'figure',
-  'slide', 'activite', 'variante', 'tableau',
+  'slide', 'activite', 'variante', 'tableau', 'objectif',
 ];
 const BLOCS_SEANCE = ['slide', 'activite', 'dire', 'tableau'];
 

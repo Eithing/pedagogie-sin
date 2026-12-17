@@ -484,6 +484,20 @@ ul.qcm.ligne, ol.qcm.ligne { display: flex; flex-wrap: wrap; gap: 2px 28px; marg
 .type-sequence .doc-corps h2 { margin-top: 12px; }
 .type-sequence .doc-corps tr { break-inside: avoid; }
 
+/* Objectif d'une étape (bloc « ::: objectif ») : mis en évidence, en tête d'activité ou de mission */
+.objectif {
+  margin: 8px 0 10px;
+  padding: 5px 12px 6px 14px;
+  border: 2px solid var(--accent);
+  border-left-width: 7px;
+  background: var(--accent-pale);
+  break-inside: avoid;
+}
+.objectif > header { color: var(--accent-fonce); font-weight: 700; font-size: 10.5pt; text-transform: uppercase; letter-spacing: 0.04em; }
+.objectif > header::before { content: '\25CE  '; }
+.objectif p { margin: 2px 0; }
+.objectif ul, .objectif ol { margin: 2px 0; }
+
 </style>
 <style>
 /* ==========================================================================
@@ -681,6 +695,12 @@ body.presentation {
 .diapo .problematique { font-size: 28px; padding: 14px 22px; }
 .diapo .reponse, .diapo .note-prof, .diapo .note-dire { display: none; }
 
+.diapo .objectif { font-size: 23px; margin: 0 0 12px; padding: 6px 16px 8px 18px; }
+.diapo .objectif > header { font-size: 18px; }
+.diapo .objectif { display: flex; gap: 14px; align-items: baseline; padding: 4px 16px 5px 18px; font-size: 21px; }
+.diapo .objectif > header { flex: none; }
+.diapo .objectif p { margin: 0; }
+
 </style>
 </head>
 <body class="presentation" style="--accent:#0d9488">
@@ -712,6 +732,7 @@ body.presentation {
   <header class="diapo-titre"><h2>Une tortue qui tient un crayon</h2></header>
   <div class="diapo-corps"><p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NjAgMjAwIiBmb250LWZhbWlseT0iQ2FsaWJyaSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTciPjxyZWN0IHdpZHRoPSI3NjAiIGhlaWdodD0iMjAwIiBmaWxsPSIjZmZmIi8+CjxkZWZzPjxtYXJrZXIgaWQ9ImYiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOCIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjUiIG1hcmtlckhlaWdodD0iNSIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiM3YzNhZWQiLz48L21hcmtlcj48L2RlZnM+CjxnIHRleHQtYW5jaG9yPSJtaWRkbGUiPjx0ZXh0IHg9IjE0MCIgeT0iMzAiIGZvbnQtZmFtaWx5PSJDb25zb2xhcywgbW9ub3NwYWNlIiBmb250LXdlaWdodD0iYm9sZCI+Zm9yd2FyZCgxMDApPC90ZXh0PjxsaW5lIHgxPSI1MCIgeTE9IjkwIiB4Mj0iMjIyIiB5Mj0iOTAiIHN0cm9rZT0iIzA4OTFiMiIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGNpcmNsZSBjeD0iNTAiIGN5PSI5MCIgcj0iNSIgZmlsbD0iIzY0NzQ4YiIvPjxwYXRoIGQ9Ik0yMjAsNzggTDI0NCw5MCBMMjIwLDEwMiB6IiBmaWxsPSIjMTZhMzRhIi8+PHRleHQgeD0iMTQwIiB5PSIxNjIiPmF2YW5jZSBkZSAxMDAgcGFzLDwvdGV4dD48dGV4dCB4PSIxNDAiIHk9IjE4NCI+ZW4gbGFpc3NhbnQgdW4gdHJhaXQ8L3RleHQ+Cjx0ZXh0IHg9IjM5MCIgeT0iMzAiIGZvbnQtZmFtaWx5PSJDb25zb2xhcywgbW9ub3NwYWNlIiBmb250LXdlaWdodD0iYm9sZCI+cmlnaHQoOTApPC90ZXh0PjxwYXRoIGQ9Ik0zNzIsNjYgTDM5Niw3OCBMMzcyLDkwIHoiIGZpbGw9IiNiYmY3ZDAiIHN0cm9rZT0iIzE2YTM0YSIvPjxwYXRoIGQ9Ik00MDQsNzggQTI4LDI4IDAgMCwxIDM4OSwxMTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdjM2FlZCIgc3Ryb2tlLXdpZHRoPSIzIiBtYXJrZXItZW5kPSJ1cmwoI2YpIi8+PHBhdGggZD0iTTM2NiwxMDggTDM3OCwxMzIgTDM5MCwxMDggeiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTQsMCkiIGZpbGw9IiMxNmEzNGEiLz48dGV4dCB4PSIzOTAiIHk9IjE2MiI+dG91cm5lIHN1ciBwbGFjZSBkZSA5MMKwPC90ZXh0Pjx0ZXh0IHg9IjM5MCIgeT0iMTg0Ij52ZXJzIGxhIGRyb2l0ZTwvdGV4dD4KPHRleHQgeD0iNjQwIiB5PSIzMCIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLCBtb25vc3BhY2UiIGZvbnQtd2VpZ2h0PSJib2xkIj5sZXMgZGV1eCwgNCBmb2lzPC90ZXh0PjxyZWN0IHg9IjU5NSIgeT0iNTAiIHdpZHRoPSI5MCIgaGVpZ2h0PSI5MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDg5MWIyIiBzdHJva2Utd2lkdGg9IjQiLz48cGF0aCBkPSJNNTkwLDM4IEw2MTQsNTAgTDU5MCw2MiB6IiBmaWxsPSIjMTZhMzRhIi8+PHRleHQgeD0iNjQwIiB5PSIxNzIiPnVuIGNhcnLDqTwvdGV4dD48L2c+PC9zdmc+Cg==" alt="" width="84%"></p>
 <p>Sur Basthon (<code>console.basthon.fr</code>) : on écrit à gauche, <strong>Exécuter</strong>, puis on clique sur le bouton <strong>image</strong> (vue graphique) sous la partie droite.</p>
+<p>Basthon ne s'ouvre pas ? Ouvre <code>atelier_python_dessin.html</code> (Pronote) : même code, sans Internet, le dessin s'affiche tout seul.</p>
 </div>
   <footer class="diapo-pied"><span>Dessiner avec Python : un programme, des centaines de dessins</span><span>4 / 14</span></footer>
   <div class="diapo-progression" style="--p:28.57142857142857%"></div>
@@ -722,7 +743,8 @@ body.presentation {
         <span class="act-modalite">individuel</span>
         <span class="act-chrono" data-act="1" data-secondes="480" title="Clic ou touche T : démarrer / pause">08:00</span>
       </div>Mission 1 : le carré</h2></header>
-  <div class="diapo-corps"><pre class="hljs langue-python"><code><span class="hljs-keyword">from</span> turtle <span class="hljs-keyword">import</span> *
+  <div class="diapo-corps"><aside class="objectif"><header>Objectif</header><p><strong>Je vais</strong> faire tracer un carré à la tortue, en donnant des ordres l'un après l'autre.</p>
+</aside><pre class="hljs langue-python"><code><span class="hljs-keyword">from</span> turtle <span class="hljs-keyword">import</span> *
 taille = <span class="hljs-number">100</span>
 forward(taille)
 right(<span class="hljs-number">90</span>)
@@ -764,7 +786,8 @@ angle = <span class="hljs-number">90</span>
         <span class="act-modalite">individuel</span>
         <span class="act-chrono" data-act="2" data-secondes="600" title="Clic ou touche T : démarrer / pause">10:00</span>
       </div>Mission 2 : le labo des angles</h2></header>
-  <div class="diapo-corps"><p>Essaie <strong>91</strong>, <strong>121</strong>, <strong>144</strong>, <strong>170</strong>, puis les tiens.</p>
+  <div class="diapo-corps"><aside class="objectif"><header>Objectif</header><p><strong>Je vais</strong> voir qu'en changeant <strong>une seule</strong> variable, on obtient un tout autre dessin.</p>
+</aside><p>Essaie <strong>91</strong>, <strong>121</strong>, <strong>144</strong>, <strong>170</strong>, puis les tiens.</p>
 <p>Note tes deux meilleurs angles : tu en auras besoin à la fin.</p>
 </div>
   <footer class="diapo-pied"><span>Dessiner avec Python : un programme, des centaines de dessins</span><span>8 / 14</span></footer>
@@ -795,7 +818,8 @@ angle = <span class="hljs-number">121</span>
         <span class="act-modalite">individuel</span>
         <span class="act-chrono" data-act="3" data-secondes="420" title="Clic ou touche T : démarrer / pause">07:00</span>
       </div>Mission 3 : deux dessins en un</h2></header>
-  <div class="diapo-corps"><p>Les lignes s'ajoutent <strong>avant</strong> <code>done()</code>.</p>
+  <div class="diapo-corps"><aside class="objectif"><header>Objectif</header><p><strong>Je vais</strong> superposer deux dessins en donnant de nouvelles valeurs aux variables.</p>
+</aside><p>Les lignes s'ajoutent <strong>avant</strong> <code>done()</code>.</p>
 <p><code>IndentationError</code> ? Les trois lignes sous <code>for</code> sont décalées de 4 espaces.</p>
 </div>
   <footer class="diapo-pied"><span>Dessiner avec Python : un programme, des centaines de dessins</span><span>10 / 14</span></footer>
@@ -813,7 +837,8 @@ angle = <span class="hljs-number">121</span>
         <span class="act-modalite">individuel</span>
         <span class="act-chrono" data-act="4" data-secondes="600" title="Clic ou touche T : démarrer / pause">10:00</span>
       </div>Mission 4 : ton dessin</h2></header>
-  <div class="diapo-corps"><p>Tes angles · tes couleurs · <code>width(4)</code> · <code>bgcolor(&quot;navy&quot;)</code></p>
+  <div class="diapo-corps"><aside class="objectif"><header>Objectif</header><p><strong>Je vais</strong> créer <strong>mon</strong> dessin en choisissant moi-même les valeurs.</p>
+</aside><p>Tes angles · tes couleurs · <code>width(4)</code> · <code>bgcolor(&quot;navy&quot;)</code></p>
 <p>À la fin : vue graphique ouverte à l'écran, pour la galerie.</p>
 </div>
   <footer class="diapo-pied"><span>Dessiner avec Python : un programme, des centaines de dessins</span><span>12 / 14</span></footer>

@@ -99,6 +99,10 @@ export function decouper(doc) {
         if (courante?.type !== 'activite') erreurs.push({ ligne: ligne(b.debut), msg: 'Question hors activité : la placer après un bloc `::: activite`' });
         else courante.questions.push({ args: b.args, contenu: contenu(b), brut: brut(b), reponse: null });
         break;
+      case 'objectif':
+        if (courante?.type !== 'activite') erreurs.push({ ligne: ligne(b.debut), msg: 'Bloc objectif hors activité : le placer juste après un bloc `::: activite`' });
+        else courante.objectif = contenu(b);
+        break;
       case 'reponse': {
         const q = courante?.questions?.at(-1);
         if (q) { q.reponse = { contenu: contenu(b), brut: brut(b) }; }
@@ -242,8 +246,10 @@ export function rendreDiapos(doc, seance, config) {
         const texte = q.contenu.split('\n').filter((l) => !/^\s*(!\[|- \[)/.test(l)).join('\n').trim();
         return `<li value="${num}">${rendre(texte, 'slides')}</li>`;
       }).join('')}</ol>`;
-      if (e.tableaux) e.tableaux.forEach((tb, k) => out.push(diapo({ classe: 'diapo-activite', titre: `${bandeau}${esc(e.titre)}`, corps: enColonnes(tb.contenu, 'slides'), n: e.diapos[k], total, meta })));
-      else out.push(diapo({ classe: 'diapo-activite', titre: `${bandeau}${esc(e.titre)}`, corps: enColonnes(e.contenu, 'slides') + rappel, n, total, meta }));
+      // Diapo : « je vais » seulement, sur une ligne (la fiche a aussi le critère de réussite)
+      const but = e.objectif ? `<aside class="objectif"><header>Objectif</header>${rendre(e.objectif.split(/\n\s*\n/).slice(0, 1).join(''), 'slides')}</aside>` : '';
+      if (e.tableaux) e.tableaux.forEach((tb, k) => out.push(diapo({ classe: 'diapo-activite', titre: `${bandeau}${esc(e.titre)}`, corps: (k === 0 ? but : '') + enColonnes(tb.contenu, 'slides'), n: e.diapos[k], total, meta })));
+      else out.push(diapo({ classe: 'diapo-activite', titre: `${bandeau}${esc(e.titre)}`, corps: but + enColonnes(e.contenu, 'slides') + rappel, n, total, meta }));
       if (e.projeter) e.questions.forEach((q, k) => {
         const num = q.args.match(/^\d+/)?.[0] ?? '';
         out.push(diapo({
@@ -315,6 +321,7 @@ export function rendreDeroule(doc, seance, config, tActivite) {
       }).join('');
       contenu = `<div class="deroule-lancer">Lancer l'activité ${e.numero} : ${esc(e.titre)}
           <span>${[minutage && `${e.duree} min`, e.modalite && esc(MODALITES[e.modalite]), e.projeter && 'questions projetées'].filter(Boolean).join(', ')}</span></div>
+        ${e.objectif ? `<aside class="objectif"><header>Objectif</header>${rendre(e.objectif, 'prof')}</aside>` : ''}
         <details open><summary>Consigne</summary><div class="deroule-consigne">${rendre(e.contenu, 'prof')}</div></details>
         ${notes(e)}
         ${corriges ? `<div class="deroule-corriges"><div class="deroule-sous-titre">Réponses attendues</div>${corriges}</div>` : ''}`;
@@ -386,7 +393,7 @@ ${tb.contenu}
       // La durée n'apparaît que dans la version prof (masquée dans la version élève par la feuille de style)
       const duree = seance.minutage ? `<span class="act-duree">${e.duree} min${e.modalite ? ', ' : ''}</span>` : '';
       for (const tb of (e.tableaux ?? []).filter((x) => x.fiche)) parts.push(`<section class="bloc-insecable memo-tableau">\n\n### ${tb.titre || "L'essentiel"}\n\n${tb.contenu.replace(/^\|\|\|\s*$/gm, '')}\n\n</section>`);
-      parts.push(`<section class="bloc-insecable">\n\n## Activité ${e.numero} : ${e.titre}\n\n<p class="act-meta">${duree}${esc(e.modalite ? MODALITES[e.modalite] : '')}</p>\n\n${e.contenu}\n\n</section>`);
+      parts.push(`<section class="bloc-insecable">\n\n## Activité ${e.numero} : ${e.titre}\n\n<p class="act-meta">${duree}${esc(e.modalite ? MODALITES[e.modalite] : '')}</p>\n\n${e.objectif ? `::: objectif\n${e.objectif}\n:::\n\n` : ''}${e.contenu}\n\n</section>`);
       for (const q of e.questions) parts.push(q.brut + (q.reponse ? `\n\n${q.reponse.brut}` : ''));
     } else if (e.type === 'retenir' && !e.projetee) {
       parts.push(`:::: retenir\n${e.contenu.replace(/^\|\|\|\s*$/gm, '')}\n::::`);

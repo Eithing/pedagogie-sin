@@ -175,6 +175,7 @@ Un cours n'est **jamais descendant** : c'est une séance qui alterne exposés co
 * **Modalités** d'activité : `individuel`, `binome`, `groupe`, `classe`. **Drapeaux** : `projeter` (questions projetées une par une, réponse à main levée), `fiche` sur un slide (son contenu est recopié sur la fiche élève, utile pour un schéma de référence).
 * **Colonnes** dans une diapo : une ligne `|||` seule sépare la colonne gauche de la droite.
 * **Rythme vérifié automatiquement** (`pipeline.config.json > rythme`) : au moins 40 % du temps en activités, jamais plus de 10 min d'affilée sans activité, au moins une trace écrite `::: retenir`.
+* **Objectif d'étape** : `::: objectif` juste après `::: activite` (ou sous un titre de mission `###` dans un TP), trois paragraphes : **Je vais** …, **Je commence par** …, **C'est réussi quand** …. Encadré en couleur sur la fiche, en tête de la consigne dans le déroulé, ligne « Je vais » seule sur la diapo.
 * **Minutage** : les durées des étapes servent au contrôle du rythme et au minuteur des diapos. Elles ne sont pas imprimées dans la fiche de déroulé, la fiche prof ni le texte Pronote (étapes numérotées, durée globale seulement), sauf avec `minutageDetaille: true` dans `pipeline.config.json`.
 * **Phase d'activation** : commencer par une courte vidéo déclenchante (slide avec deux questions, lien et extrait), voir `COURS_TermSIN_Web_PremierePage`.
 * Varier les formats d'activité : quiz projeté de démarrage et de sortie, jeu de rôle débranché, exercice en binôme, simulation (outils de `materiel/labo-baggio.md`), mise en commun.

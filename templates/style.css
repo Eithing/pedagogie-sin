@@ -458,3 +458,17 @@ ul.qcm.ligne, ol.qcm.ligne { display: flex; flex-wrap: wrap; gap: 2px 28px; marg
 .type-sequence .doc-corps thead:has(th:empty):not(:has(th:not(:empty))) { display: none; }
 .type-sequence .doc-corps h2 { margin-top: 12px; }
 .type-sequence .doc-corps tr { break-inside: avoid; }
+
+/* Objectif d'une étape (bloc « ::: objectif ») : mis en évidence, en tête d'activité ou de mission */
+.objectif {
+  margin: 8px 0 10px;
+  padding: 5px 12px 6px 14px;
+  border: 2px solid var(--accent);
+  border-left-width: 7px;
+  background: var(--accent-pale);
+  break-inside: avoid;
+}
+.objectif > header { color: var(--accent-fonce); font-weight: 700; font-size: 10.5pt; text-transform: uppercase; letter-spacing: 0.04em; }
+.objectif > header::before { content: '\25CE  '; }
+.objectif p { margin: 2px 0; }
+.objectif ul, .objectif ol { margin: 2px 0; }

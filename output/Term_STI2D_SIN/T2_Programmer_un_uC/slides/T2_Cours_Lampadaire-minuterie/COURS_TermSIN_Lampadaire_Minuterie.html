@@ -484,6 +484,20 @@ ul.qcm.ligne, ol.qcm.ligne { display: flex; flex-wrap: wrap; gap: 2px 28px; marg
 .type-sequence .doc-corps h2 { margin-top: 12px; }
 .type-sequence .doc-corps tr { break-inside: avoid; }
 
+/* Objectif d'une étape (bloc « ::: objectif ») : mis en évidence, en tête d'activité ou de mission */
+.objectif {
+  margin: 8px 0 10px;
+  padding: 5px 12px 6px 14px;
+  border: 2px solid var(--accent);
+  border-left-width: 7px;
+  background: var(--accent-pale);
+  break-inside: avoid;
+}
+.objectif > header { color: var(--accent-fonce); font-weight: 700; font-size: 10.5pt; text-transform: uppercase; letter-spacing: 0.04em; }
+.objectif > header::before { content: '\25CE  '; }
+.objectif p { margin: 2px 0; }
+.objectif ul, .objectif ol { margin: 2px 0; }
+
 </style>
 <style>
 /* ==========================================================================
@@ -680,6 +694,12 @@ body.presentation {
 .diapo .encadre, .diapo .problematique, .diapo .doc-ressource, .diapo .contexte { font-size: 22px; }
 .diapo .problematique { font-size: 28px; padding: 14px 22px; }
 .diapo .reponse, .diapo .note-prof, .diapo .note-dire { display: none; }
+
+.diapo .objectif { font-size: 23px; margin: 0 0 12px; padding: 6px 16px 8px 18px; }
+.diapo .objectif > header { font-size: 18px; }
+.diapo .objectif { display: flex; gap: 14px; align-items: baseline; padding: 4px 16px 5px 18px; font-size: 21px; }
+.diapo .objectif > header { flex: none; }
+.diapo .objectif p { margin: 0; }
 
 </style>
 </head>

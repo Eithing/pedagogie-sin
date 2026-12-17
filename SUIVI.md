@@ -2,6 +2,12 @@
 
 Ce fichier remplace la mémoire de conversation entre les postes (PC fixe, portable du lycée). Claude le lit au démarrage (voir `CLAUDE.md`) et le met à jour en fin de session : décisions prises, travail fait, questions en attente.
 
+## 17 décembre 2026 (nuit) : objectifs d'étape et plan B pour Basthon
+
+- **Demande de l'enseignant** : les élèves sont perdus pour se lancer ; rendre l'objectif de chaque étape clair et visible. Nouveau bloc **`::: objectif`** (chaîne : `markdown.mjs`, `seance.mjs`, `style.css`, `slides.css`) : **Je vais** / **Je commence par** / **C'est réussi quand**, encadré en couleur. Ajouté aux trois séances de demain : `COURS_SNT_Python_Dessin` (missions 1 à 4, fiche toujours sur 3 pages), `COURS_TermSIN_Web_PremierePage` (activités 1 à 5, **fiche passée de 5 à 6 pages**), `TP_TermSIN_Web_JeuClics` (missions 0 à 5, 7 pages). Règle ajoutée dans `CLAUDE.md` et la charte : à faire pour toute nouvelle séance.
+- **Plan B si Basthon n'est pas sur les postes** : `atelier_python_dessin.html` (joint à `COURS_SNT_Python_Dessin`), éditeur Python **sans Internet** en un seul fichier (Skulpt 1.2.0, licence MIT, intégré), dessin `turtle` affiché directement, bouton « Charger dessin_neon.py », téléchargement du script, erreurs expliquées en français, bouton Arrêter. **Testé dans Chrome le 17 au soir** : carré, néon, deux dessins superposés, flocon, `width`, `bgcolor`, `print`, erreurs NameError / décalage / majuscule, arrêt d'une boucle infinie. Skulpt n'exporte pas `bgcolor` au niveau du module : l'atelier l'ajoute sur la ligne de l'import. Plan C, non vérifié : IDLE si Python est installé. Générateur : `scripts/outils/atelier_python.mjs` (réutilisable pour `COURS_SNT_Python_Variables` du groupe 2, en janvier).
+- **À faire par l'enseignant** : déposer aussi `atelier_python_dessin.html` sur Pronote (ou sur clé USB) ; réimprimer les fiches si elles l'étaient déjà.
+
 ## 17 décembre 2026 (soir) : retours de la tutrice sur la séquence web
 
 - **Son avis** (mail) : « presque parfait ». Quatre demandes, appliquées : évaluer en TP par des questions de cours ou une modification de la page ; lancer le cours par une petite vidéo ; mettre à disposition un dossier ressources ; retirer le minutage étape par étape (garder la durée globale).

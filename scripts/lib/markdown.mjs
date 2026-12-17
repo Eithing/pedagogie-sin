@@ -109,6 +109,9 @@ export function creerMarkdown() {
   }
   bloc(md, 'contexte', (a) => `<section class="contexte"><header>${esc(a[0] || 'Mise en situation')}</header><div class="contexte-corps">\n`, '</div></section>\n');
   bloc(md, 'problematique', () => '<aside class="problematique"><header>Problématique</header>\n', '</aside>\n');
+  // Objectif d'une étape, mis en évidence : ce que je vais savoir faire, par quoi je commence, c'est réussi quand…
+  bloc(md, 'objectif', (a) => `<aside class="objectif"><header>${esc(a.join(' — ') || 'Objectif')}</header>
+`, '</aside>\n');
   bloc(md, 'retenir', () => '<section class="retenir"><header>À retenir</header>\n', '</section>\n');
   bloc(md, 'doc', (a) => `<section class="doc-ressource"><header><span class="dr-code">${esc(a[0] ?? 'DR')}</span><span>${esc(a[1] ?? '')}</span></header><div class="dr-corps">\n`, '</div></section>\n');
   bloc(md, 'figure', (a, env) => {

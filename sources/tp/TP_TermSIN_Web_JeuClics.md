@@ -132,6 +132,14 @@ Comment une page web, qui n'est que du texte et des balises, peut-elle réagir a
 
 ### Mission 0 — Lancer le jeu
 
+::: objectif
+**Vous allez** prendre en main l'éditeur et le jeu de départ.
+
+**Vous commencez par** ouvrir `atelier_jeu_clics.html` et cliquer sur la voiture.
+
+**C'est réussi quand** vous avez cliqué sur **▶ Lancer** et vu les trois onglets.
+:::
+
 ::: info Démarrer
 1. Ouvrez `atelier_jeu_clics.html` d'un double-clic. Écrivez vos **deux noms** en haut.
 2. Cliquez sur la voiture : le message change, mais **les crédits restent à 0**. C'est normal, c'est à vous de le programmer.
@@ -142,6 +150,14 @@ Comment une page web, qui n'est que du texte et des balises, peut-elle réagir a
 :::
 
 ### Mission 1 — Votre page
+
+::: objectif
+**Vous allez** compléter la page (HTML) et changer son apparence (CSS).
+
+**Vous commencez par** l'onglet **CSS** : recopier la règle `body` de l'exemple, puis lancer.
+
+**C'est réussi quand** le fond a changé, votre paragraphe est affiché et le titre a sa couleur.
+:::
 
 **Je découvre.** Onglet **HTML** : changez le titre. Onglet **CSS** : ajoutez une couleur de fond et une couleur de texte dans `body`, puis lancez.
 
@@ -185,6 +201,14 @@ Le `#` désigne un élément par son `id`. Toutes les couleurs sont acceptées. 
 
 ### Mission 2 — Le clic compte
 
+::: objectif
+**Vous allez** faire réagir la page à un clic : une fonction met à jour une variable, puis l'affichage.
+
+**Vous commencez par** remplacer `// TODO mission 2` par les deux lignes de l'exemple.
+
+**C'est réussi quand** les crédits montent à chaque clic, et le bouton « Nouvelle partie » les remet à 0.
+:::
+
 **Je découvre.** Onglet **JavaScript** : à la place de `// TODO mission 2`, écrivez ces deux lignes, puis lancez et cliquez.
 
 ```js
@@ -221,6 +245,14 @@ Erreurs typiques : `id` différent dans le HTML et le JavaScript, `afficher()` o
 :::
 
 ### Mission 3 — La boutique
+
+::: objectif
+**Vous allez** faire choisir le programme selon une condition (`if` / `else`).
+
+**Vous commencez par** recopier le bouton turbo, puis sa fonction, et tester avec 5 puis 20 crédits.
+
+**C'est réussi quand** le turbo s'achète seulement s'il y a assez de crédits, et les trois rangs s'affichent au bon moment.
+:::
 
 **Je découvre.** Le turbo coûte 20 crédits et chaque clic rapporte 1 de plus. Onglet **HTML**, sous le message :
 
@@ -277,6 +309,14 @@ Avec `>= 50` en premier, un joueur à 300 crédits reste Mécano : la première 
 
 ### Mission 4 — Le jeu travaille tout seul
 
+::: objectif
+**Vous allez** faire exécuter une fonction toutes les secondes.
+
+**Vous commencez par** recopier l'exemple sous `// ----- Mission 4`.
+
+**C'est réussi quand** les crédits montent sans cliquer après l'achat d'un mécanicien.
+:::
+
 **Je découvre.** `setInterval` appelle une fonction à intervalle régulier, en millisecondes. Sous `// ----- Mission 4` :
 
 ```js
@@ -318,6 +358,14 @@ Et dans le HTML : `<button id="boutonMecanicien">Mécanicien : 50 crédits</butt
 :::
 
 ### Mission 5 — Réparer et tricher, chacun sur sa fiche
+
+::: objectif
+**Vous allez** lire un message d'erreur, et comprendre ce qui s'exécute chez le client.
+
+**Vous commencez par** la première ligne du tableau : comparez-la avec un code qui marche.
+
+**C'est réussi quand** les trois lignes sont corrigées et vous savez où vérifier les crédits dans un vrai jeu.
+:::
 
 ::: question 5 [3 pt]
 **Je montre que je sais trouver et corriger une erreur.** Trois lignes écrites par un autre binôme. Expliquez l'erreur et corrigez la ligne.

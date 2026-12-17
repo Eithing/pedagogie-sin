@@ -484,6 +484,20 @@ ul.qcm.ligne, ol.qcm.ligne { display: flex; flex-wrap: wrap; gap: 2px 28px; marg
 .type-sequence .doc-corps h2 { margin-top: 12px; }
 .type-sequence .doc-corps tr { break-inside: avoid; }
 
+/* Objectif d'une étape (bloc « ::: objectif ») : mis en évidence, en tête d'activité ou de mission */
+.objectif {
+  margin: 8px 0 10px;
+  padding: 5px 12px 6px 14px;
+  border: 2px solid var(--accent);
+  border-left-width: 7px;
+  background: var(--accent-pale);
+  break-inside: avoid;
+}
+.objectif > header { color: var(--accent-fonce); font-weight: 700; font-size: 10.5pt; text-transform: uppercase; letter-spacing: 0.04em; }
+.objectif > header::before { content: '\25CE  '; }
+.objectif p { margin: 2px 0; }
+.objectif ul, .objectif ol { margin: 2px 0; }
+
 </style>
 <style>
 /* ==========================================================================
@@ -681,6 +695,12 @@ body.presentation {
 .diapo .problematique { font-size: 28px; padding: 14px 22px; }
 .diapo .reponse, .diapo .note-prof, .diapo .note-dire { display: none; }
 
+.diapo .objectif { font-size: 23px; margin: 0 0 12px; padding: 6px 16px 8px 18px; }
+.diapo .objectif > header { font-size: 18px; }
+.diapo .objectif { display: flex; gap: 14px; align-items: baseline; padding: 4px 16px 5px 18px; font-size: 21px; }
+.diapo .objectif > header { flex: none; }
+.diapo .objectif p { margin: 0; }
+
 </style>
 </head>
 <body class="presentation" style="--accent:#2563eb">
@@ -736,7 +756,8 @@ body.presentation {
         <span class="act-modalite">individuel</span>
         <span class="act-chrono" data-act="1" data-secondes="240" title="Clic ou touche T : démarrer / pause">04:00</span>
       </div>Qui fait quoi ?</h2></header>
-  <div class="diapo-corps"><p>Un visiteur clique sur un lien vers <code>sport.html</code>.</p>
+  <div class="diapo-corps"><aside class="objectif"><header>Objectif</header><p><strong>Je vais</strong> retrouver qui agit, du client ou du serveur, quand on clique sur un lien.</p>
+</aside><p>Un visiteur clique sur un lien vers <code>sport.html</code>.</p>
 <p><strong>a)</strong> Remets les quatre étapes <strong>dans l'ordre</strong>, puis note <strong>C</strong> (client) ou <strong>S</strong> (serveur).</p>
 <p><strong>b)</strong> Le fichier a été renommé, mais pas le lien : que répond le serveur ?</p>
 </div>
@@ -762,7 +783,8 @@ body.presentation {
         <span class="act-modalite">individuel</span>
         <span class="act-chrono" data-act="2" data-secondes="360" title="Clic ou touche T : démarrer / pause">06:00</span>
       </div>Lire une page</h2></header>
-  <div class="diapo-corps"><div class="grand-code">
+  <div class="diapo-corps"><aside class="objectif"><header>Objectif</header><p><strong>Je vais</strong> lire du code HTML et prévoir ce qui s'affiche.</p>
+</aside><div class="grand-code">
 <pre class="hljs langue-html"><code><span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
   <span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>AS du lycée<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
   <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;style.css&quot;</span>&gt;</span>
@@ -791,7 +813,8 @@ body.presentation {
         <span class="act-modalite">individuel</span>
         <span class="act-chrono" data-act="3" data-secondes="300" title="Clic ou touche T : démarrer / pause">05:00</span>
       </div>Trois erreurs à corriger</h2></header>
-  <div class="diapo-corps"><div class="grand-code">
+  <div class="diapo-corps"><aside class="objectif"><header>Objectif</header><p><strong>Je vais</strong> trouver et corriger des erreurs de balises.</p>
+</aside><div class="grand-code">
 <pre class="hljs langue-html"><code><span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Soutien scolaire<span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Chaque mardi, en <span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>salle 204<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">a</span>&gt;</span>Nous contacter<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
@@ -821,7 +844,8 @@ body.presentation {
         <span class="act-modalite">individuel</span>
         <span class="act-chrono" data-act="4" data-secondes="240" title="Clic ou touche T : démarrer / pause">04:00</span>
       </div>Prévoir et écrire un style</h2></header>
-  <div class="diapo-corps"><div class="grand-code">
+  <div class="diapo-corps"><aside class="objectif"><header>Objectif</header><p><strong>Je vais</strong> lire une règle CSS, puis en écrire une.</p>
+</aside><div class="grand-code">
 <pre class="hljs langue-css"><code><span class="hljs-selector-tag">h1</span> { <span class="hljs-attribute">color</span>: navy; }
 <span class="hljs-selector-tag">a</span>  { <span class="hljs-attribute">color</span>: darkorange; }
 </code></pre>
@@ -852,7 +876,8 @@ body.presentation {
         <span class="act-modalite">individuel</span>
         <span class="act-chrono" data-act="5" data-secondes="480" title="Clic ou touche T : démarrer / pause">08:00</span>
       </div>La page de la MDL</h2></header>
-  <div class="diapo-corps"><p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NjAgMjcwIiBmb250LWZhbWlseT0iQ2FsaWJyaSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiPgogIDxyZWN0IHdpZHRoPSI3NjAiIGhlaWdodD0iMjcwIiBmaWxsPSIjZmZmZmZmIi8+CiAgPHJlY3QgeD0iMjAiIHk9IjEwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI1MCIgcng9IjgiIGZpbGw9IiNmZmZmZTAiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8cGF0aCBkPSJNMjAgNDAgVjE4IGE4IDggMCAwIDEgOCAtOCBINDEyIGE4IDggMCAwIDEgOCA4IFY0MCB6IiBmaWxsPSIjNDc1NTY5Ii8+PHRleHQgeD0iNDAiIHk9IjMwIiBmaWxsPSIjZmZmIiBmb250LXNpemU9IjE0Ij53d3cubHljZWUtZXhlbXBsZS5mci9tZGwuaHRtbDwvdGV4dD4KICA8ZyBmb250LWZhbWlseT0iR2VvcmdpYSwgVGltZXMgTmV3IFJvbWFuLCBzZXJpZiI+CiAgICA8dGV4dCB4PSI0MiIgeT0iODIiIGZvbnQtc2l6ZT0iMjciIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMDA4MDAwIj5NYWlzb24gZGVzIGx5Y8OpZW5zPC90ZXh0PgogICAgPHRleHQgeD0iNDIiIHk9IjExNiIgZm9udC1zaXplPSIxNyI+VW4gbGlldSBnw6lyw6kgcGFyIGxlcyDDqWzDqHZlcy48L3RleHQ+CiAgICA8dGV4dCB4PSI2NCIgeT0iMTQ4IiBmb250LXNpemU9IjE3Ij7igKIgIENsdWIgamV1eDwvdGV4dD48dGV4dCB4PSI2NCIgeT0iMTc0IiBmb250LXNpemU9IjE3Ij7igKIgIENsdWIgbXVzaXF1ZTwvdGV4dD4KICAgIDx0ZXh0IHg9IjQyIiB5PSIyMTYiIGZvbnQtc2l6ZT0iMTciIGZpbGw9IiMxZDRlZDgiIHRleHQtZGVjb3JhdGlvbj0idW5kZXJsaW5lIj5BZGjDqXJlcjwvdGV4dD4KICA8L2c+CiAgPGcgc3Ryb2tlPSIjOTRhM2I4IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNCA0Ij48bGluZSB4MT0iMzAwIiB5MT0iNzQiIHgyPSI0NTAiIHkyPSI3NCIvPjxsaW5lIHgxPSIyNTAiIHkxPSIxMTEiIHgyPSI0NTAiIHkyPSIxMTEiLz48bGluZSB4MT0iMTkwIiB5MT0iMTU4IiB4Mj0iNDUwIiB5Mj0iMTU4Ii8+PGxpbmUgeDE9IjExMCIgeTE9IjIxMSIgeDI9IjQ1MCIgeTI9IjIxMSIvPjwvZz4KICA8ZyBmb250LXNpemU9IjE2Ij48dGV4dCB4PSI0NTgiIHk9Ijc5Ij5ncmFuZCB0aXRyZSwgZW4gdmVydDwvdGV4dD48dGV4dCB4PSI0NTgiIHk9IjExNiI+dW4gcGFyYWdyYXBoZTwvdGV4dD48dGV4dCB4PSI0NTgiIHk9IjE2MyI+dW5lIGxpc3RlIGRlIGRldXggw6lsw6ltZW50czwvdGV4dD48dGV4dCB4PSI0NTgiIHk9IjIxNiI+dW4gbGllbiB2ZXJzIGxhIHBhZ2UgYWRoZXNpb24uaHRtbDwvdGV4dD48dGV4dCB4PSI0NTgiIHk9IjI0OCIgZmlsbD0iIzQ3NTU2OSI+Zm9uZCBkZSBsYSBwYWdlIDogamF1bmUgY2xhaXI8L3RleHQ+PC9nPgo8L3N2Zz4K" alt="" width="82%"></p>
+  <div class="diapo-corps"><aside class="objectif"><header>Objectif</header><p><strong>Je vais</strong> écrire une page HTML et son style à partir d'une maquette.</p>
+</aside><p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NjAgMjcwIiBmb250LWZhbWlseT0iQ2FsaWJyaSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiPgogIDxyZWN0IHdpZHRoPSI3NjAiIGhlaWdodD0iMjcwIiBmaWxsPSIjZmZmZmZmIi8+CiAgPHJlY3QgeD0iMjAiIHk9IjEwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI1MCIgcng9IjgiIGZpbGw9IiNmZmZmZTAiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8cGF0aCBkPSJNMjAgNDAgVjE4IGE4IDggMCAwIDEgOCAtOCBINDEyIGE4IDggMCAwIDEgOCA4IFY0MCB6IiBmaWxsPSIjNDc1NTY5Ii8+PHRleHQgeD0iNDAiIHk9IjMwIiBmaWxsPSIjZmZmIiBmb250LXNpemU9IjE0Ij53d3cubHljZWUtZXhlbXBsZS5mci9tZGwuaHRtbDwvdGV4dD4KICA8ZyBmb250LWZhbWlseT0iR2VvcmdpYSwgVGltZXMgTmV3IFJvbWFuLCBzZXJpZiI+CiAgICA8dGV4dCB4PSI0MiIgeT0iODIiIGZvbnQtc2l6ZT0iMjciIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMDA4MDAwIj5NYWlzb24gZGVzIGx5Y8OpZW5zPC90ZXh0PgogICAgPHRleHQgeD0iNDIiIHk9IjExNiIgZm9udC1zaXplPSIxNyI+VW4gbGlldSBnw6lyw6kgcGFyIGxlcyDDqWzDqHZlcy48L3RleHQ+CiAgICA8dGV4dCB4PSI2NCIgeT0iMTQ4IiBmb250LXNpemU9IjE3Ij7igKIgIENsdWIgamV1eDwvdGV4dD48dGV4dCB4PSI2NCIgeT0iMTc0IiBmb250LXNpemU9IjE3Ij7igKIgIENsdWIgbXVzaXF1ZTwvdGV4dD4KICAgIDx0ZXh0IHg9IjQyIiB5PSIyMTYiIGZvbnQtc2l6ZT0iMTciIGZpbGw9IiMxZDRlZDgiIHRleHQtZGVjb3JhdGlvbj0idW5kZXJsaW5lIj5BZGjDqXJlcjwvdGV4dD4KICA8L2c+CiAgPGcgc3Ryb2tlPSIjOTRhM2I4IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNCA0Ij48bGluZSB4MT0iMzAwIiB5MT0iNzQiIHgyPSI0NTAiIHkyPSI3NCIvPjxsaW5lIHgxPSIyNTAiIHkxPSIxMTEiIHgyPSI0NTAiIHkyPSIxMTEiLz48bGluZSB4MT0iMTkwIiB5MT0iMTU4IiB4Mj0iNDUwIiB5Mj0iMTU4Ii8+PGxpbmUgeDE9IjExMCIgeTE9IjIxMSIgeDI9IjQ1MCIgeTI9IjIxMSIvPjwvZz4KICA8ZyBmb250LXNpemU9IjE2Ij48dGV4dCB4PSI0NTgiIHk9Ijc5Ij5ncmFuZCB0aXRyZSwgZW4gdmVydDwvdGV4dD48dGV4dCB4PSI0NTgiIHk9IjExNiI+dW4gcGFyYWdyYXBoZTwvdGV4dD48dGV4dCB4PSI0NTgiIHk9IjE2MyI+dW5lIGxpc3RlIGRlIGRldXggw6lsw6ltZW50czwvdGV4dD48dGV4dCB4PSI0NTgiIHk9IjIxNiI+dW4gbGllbiB2ZXJzIGxhIHBhZ2UgYWRoZXNpb24uaHRtbDwvdGV4dD48dGV4dCB4PSI0NTgiIHk9IjI0OCIgZmlsbD0iIzQ3NTU2OSI+Zm9uZCBkZSBsYSBwYWdlIDogamF1bmUgY2xhaXI8L3RleHQ+PC9nPgo8L3N2Zz4K" alt="" width="82%"></p>
 <p>Couleurs : vert <code>green</code>, jaune clair <code>lightyellow</code>.</p>
 </div>
   <footer class="diapo-pied"><span>Écrire une page web : HTML, CSS, client / serveur</span><span>17 / 23</span></footer>
