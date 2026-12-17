@@ -2,6 +2,13 @@
 
 Ce fichier remplace la mémoire de conversation entre les postes (PC fixe, portable du lycée). Claude le lit au démarrage (voir `CLAUDE.md`) et le met à jour en fin de session : décisions prises, travail fait, questions en attente.
 
+## 17 décembre 2026 (fin de soirée) : dessin Python refait, progressif et évaluable
+
+- **Demandes de l'enseignant** : (1) garder les encadrés « Objectif » pour **toutes** les séances, toutes classes (règle de `CLAUDE.md`, de la charte et des commandes `/cours`, `/tp`, `/td`, `/autonomie`) ; (2) la séance de dessin était trop dure trop vite : la rendre progressive, et **évaluable par compétences sans annoncer de note**.
+- **`COURS_SNT_Python_Dessin` réécrit** (8 h, groupe 1) : quatre marches, chacune reprend et raccourcit le programme de la précédente. Mission 1 **variable** (carré, `taille`), mission 2 **fonction** (`def carre(cote):`, trois carrés emboîtés), mission 3 **boucle** (`for i in range(4)`, puis rosace de 12 carrés), mission 4 **choisir les valeurs** (rosace de 8 carrés : angle 45) puis dessin libre ; **condition** (`if n < 6`, deux couleurs) et spirale néon en défis ★. Fiche de 4 pages ; nouvelles figures `escalier-dessin.svg` et `rosace-8-carres.svg`. Tout le code testé dans l'atelier hors ligne le 17 au soir (y compris `def` sans appel, et `right(90)` mal décalé).
+- **Évaluable sans le dire** : `bareme: 20` + `note_masquee: true` + `grille:` (4 compétences, PY.1). Fiche élève sans note ni points, « Montre au professeur » à chaque mission ; grille de niveaux dans la fiche prof et tableur `GRILLE_COURS_SNT_Python_Dessin.xlsx`. Pronote : « compétences observées sur poste ». **À décider plus tard** : en faire une note ou non (le groupe 2 la fera dans d'autres conditions).
+- **Pour le groupe 2 en janvier** : il n'a pas fait « Python pas à pas (1) » ; lui faire cette séance après.
+
 ## 17 décembre 2026 (nuit) : objectifs d'étape et plan B pour Basthon
 
 - **Demande de l'enseignant** : les élèves sont perdus pour se lancer ; rendre l'objectif de chaque étape clair et visible. Nouveau bloc **`::: objectif`** (chaîne : `markdown.mjs`, `seance.mjs`, `style.css`, `slides.css`) : **Je vais** / **Je commence par** / **C'est réussi quand**, encadré en couleur. Ajouté aux trois séances de demain : `COURS_SNT_Python_Dessin` (missions 1 à 4, fiche toujours sur 3 pages), `COURS_TermSIN_Web_PremierePage` (activités 1 à 5, **fiche passée de 5 à 6 pages**), `TP_TermSIN_Web_JeuClics` (missions 0 à 5, 7 pages). Règle ajoutée dans `CLAUDE.md` et la charte : à faire pour toute nouvelle séance.

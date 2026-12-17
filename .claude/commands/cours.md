@@ -13,7 +13,7 @@ Structure type d'une séance de 55 min : accroche + hypothèses → quiz « ce q
 ## Procédure (obligatoire)
 1. Lire `referentiels/charte-rendu.md` (§ 6 : format des séances), le référentiel du niveau dans `referentiels/`, `materiel/labo-baggio.md` (tout est en simulation pour l'instant) et le gabarit `templates/gabarit-cours.md`. Le cours `sources/cours/COURS_SNT_TCP_IP.md` sert d'exemple de référence.
 2. Dessiner les illustrations en **SVG** dans `sources/cours/img/<sujet>/` (couverture + au moins un schéma par notion clé), selon la charte § 7.
-3. Écrire la source dans `sources/cours/` (nommage : `COURS_<Niveau>_<Sujet>.md`) avec `type: cours`, `objectifs`, `prerequis`, `preparation`. Pour chaque étape, rédiger les blocs `::: dire` : ce que l'enseignant dit, les questions à poser à la classe, les transitions, la mise en commun. Les activités contiennent leurs questions et des corrigés complets.
+3. Écrire la source dans `sources/cours/` (nommage : `COURS_<Niveau>_<Sujet>.md`) avec `type: cours`, `objectifs`, `prerequis`, `preparation`. Pour chaque étape, rédiger les blocs `::: dire` : ce que l'enseignant dit, les questions à poser à la classe, les transitions, la mise en commun. Les activités contiennent leurs questions et des corrigés complets. **Après chaque `::: activite`, un bloc `::: objectif`** (toutes les classes) : **Je vais** / **Je commence par** / **C'est réussi quand**.
 4. Lancer `npm run build -- sources/cours/<fichier>.md` et corriger toutes les erreurs (durées, rythme, images) et les diapos signalées comme trop longues.
 5. Indiquer à l'enseignant les chemins des 4 PDF et du HTML de projection, et tout point « à vérifier » (compétence absente du référentiel, outil hors inventaire, valeur incertaine).
 

@@ -1,2 +1,5 @@
 node_modules/
 output/.cache/
+
+# Dossier préparé pour la clé USB (copie locale, régénérable)
+cle_usb_*/

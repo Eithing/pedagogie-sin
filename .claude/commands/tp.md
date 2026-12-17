@@ -9,6 +9,8 @@ Génère une activité de Travaux Pratiques complète pour la spécialité SIN (
 4. **Bilan :** synthèse complète dans un `::: retenir` (mots clés en `[[mot]]`) + tableau d'auto-évaluation.
 5. **Barème & Grille d'évaluation :** Tableau critérié par compétences (`templates/grille-evaluation.md`).
 
+**Objectif de chaque étape** (toutes les classes) : un bloc `::: objectif` en trois lignes, **Je vais** / **Je commence par** / **C'est réussi quand**,sous chaque titre de mission `###` (au pluriel en binôme : « Vous allez »…).
+
 Inclus systématiquement le code C/C++ ou Python de départ pour l'élève et la solution fonctionnelle complète dans la partie réponse.
 
 ## Procédure (obligatoire)

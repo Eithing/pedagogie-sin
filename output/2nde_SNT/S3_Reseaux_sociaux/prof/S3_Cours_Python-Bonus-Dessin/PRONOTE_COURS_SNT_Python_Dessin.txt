@@ -1,31 +1,36 @@
 ﻿=== 2nde, TP du 1er demi-groupe (vendredi 18 décembre, 8 h) ===
 Titre de la séance :
-S3 Les réseaux sociaux — Séance : Python, réinvestir les variables avec le module turtle
+S3 Les réseaux sociaux — Séance : Python, variables, fonctions et boucles avec le module turtle
 
 Description :
-S3, demi-groupe sur Basthon, séance d'approfondissement : réinvestir les variables (créer, modifier, suivre) dans un programme de tracé, première rencontre avec la répétition. Non noté.
+S3, demi-groupe sur poste (Basthon, Python 3, module turtle) : réinvestir les variables, définir et appeler une fonction avec paramètre, répéter avec une boucle bornée. Compétences observées sur poste.
 
 === Contenu détaillé (cahier de textes) ===
-Modalités (55 min) : Séance guidée en demi-groupe, travail individuel sur poste informatique (Basthon, Python 3, module turtle), programme de départ fourni. Démarche : modifier un paramètre, exécuter, observer, expliquer à l'oral.
+Modalités (55 min) : Séance guidée en demi-groupe, travail individuel sur poste informatique (Basthon, ou atelier Python hors ligne), progression en quatre étapes : variable, fonction, boucle, puis condition en approfondissement. Démarche : écrire, exécuter, observer, corriger. Chaque étape est validée sur le poste par le professeur.
 
 Prérequis :
 - « Python pas à pas (1) » : print et les variables
 
 Objectifs :
-- Réinvestir la notion de variable : créer, modifier, utiliser dans une instruction
-- Lire et modifier un programme fourni, et relier la valeur d'une variable au résultat obtenu
-- Découvrir une boucle bornée toute faite (for … in range) et l'effet du nombre de répétitions
-- Écrire un programme personnel à partir d'un modèle
+- Utiliser une variable pour paramétrer un programme
+- Définir une fonction avec un paramètre, et l'appeler avec des valeurs différentes
+- Répéter des instructions avec une boucle bornée (for … in range)
+- Choisir les valeurs d'un programme pour obtenir un résultat attendu
+- Approfondissement : instruction conditionnelle (if … else)
 
 Déroulé :
-- Introduction : présentation de l'objectif, un même programme et plusieurs tracés
-- Apport : les instructions de déplacement et de rotation ; activité 1 (individuel) : tracer un carré dont le côté est une variable
-- Apport : répéter des instructions ; activité 2 (individuel) : faire varier l'angle et observer
-- Apport : une variable modifiée à chaque répétition ; activité 3 (individuel) : faire varier les paramètres, superposer deux tracés
-- Activité 4 (individuel) : programme personnel
-- Mise en commun (classe) : présentation des réalisations ; bilan : trace écrite projetée
+- Introduction : objectif de la séance et les quatre étapes
+- Apport : instructions de déplacement ; activité 1 (individuel) : tracer un carré dont le côté est une variable
+- Apport : définir et appeler une fonction ; activité 2 (individuel) : une fonction carre(cote), appelée trois fois
+- Apport : la boucle bornée ; activité 3 (individuel) : raccourcir la fonction, puis répéter ses appels
+- Activité 4 (individuel) : choisir les valeurs pour obtenir un dessin donné, puis programme personnel ; approfondissement : condition
+- Bilan : présentation de quelques réalisations, trace écrite projetée
 
 Compétences et connaissances du programme :
 - PY.1 : Affectations, variables ; séquences ; instructions conditionnelles ; boucles bornées et non bornées ; définitions et appels de fonctions
 
-Activité non notée : évaluation formative, observation et questionnement oral pendant la séance.
+Évaluation par compétences (niveaux : non acquis, en cours, acquis, maîtrisé) :
+- Utiliser une variable (PY.1)
+- Définir et appeler une fonction (PY.1)
+- Répéter avec une boucle (PY.1)
+- Choisir les valeurs pour obtenir un dessin (PY.1)
