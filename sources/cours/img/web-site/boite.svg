@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" font-family="Calibri, Arial, sans-serif" font-size="15">
+<defs><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#ea580c"/></marker><marker id="v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#15803d"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#475569"/></marker></defs>
+<rect x="0" y="0" width="760" height="280" rx="0" fill="#fff" stroke="none" stroke-width="2"/>
+<rect x="30" y="20" width="330" height="240" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="195" y="42" font-size="15" text-anchor="middle" font-weight="bold" fill="#9a3412">margin : l'espace autour</text>
+<rect x="74" y="54" width="242" height="172" rx="8" fill="#eff6ff" stroke="#1e293b" stroke-width="6"/>
+<text x="195" y="82" font-size="15" text-anchor="middle" font-weight="bold" fill="#1d4ed8">padding : l'espace dedans</text>
+<rect x="116" y="96" width="158" height="88" rx="8" fill="#fff" stroke="#15803d" stroke-width="2"/>
+<text x="195" y="136" font-size="17" text-anchor="middle" font-weight="bold" fill="#166534">le contenu</text>
+<text x="195" y="160" font-size="15" text-anchor="middle" fill="#166534">texte, image</text>
+<text x="195" y="212" font-size="15" text-anchor="middle" font-weight="bold" fill="#1e293b">border : le trait</text>
+<rect x="400" y="44" width="336" height="186" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="418" y="74" font-size="17" font-family="Consolas, monospace" fill="#1e293b" xml:space="preserve">.carte {</text>
+<text x="418" y="101" font-size="17" font-family="Consolas, monospace" fill="#1e293b" xml:space="preserve">  margin: 10px;</text>
+<text x="418" y="128" font-size="17" font-family="Consolas, monospace" fill="#1e293b" xml:space="preserve">  border: 2px solid black;</text>
+<text x="418" y="155" font-size="17" font-family="Consolas, monospace" fill="#1e293b" xml:space="preserve">  padding: 20px;</text>
+<text x="418" y="182" font-size="17" font-family="Consolas, monospace" fill="#1e293b" xml:space="preserve">  border-radius: 12px;</text>
+<text x="418" y="209" font-size="17" font-family="Consolas, monospace" fill="#1e293b" xml:space="preserve">}</text>
+<text x="400" y="256" font-size="15" fill="#475569">border-radius arrondit les coins.</text>
+</svg>

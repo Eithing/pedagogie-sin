@@ -13,15 +13,16 @@ profondeur: approfondi
 pistes:
   - id: classe
     nom: Cours SIN — D2
-    resume: vendredi après-midi (3 h, puis 1 h à partir de janvier)
+    resume: vendredi après-midi, 3 h
     creneaux:
-      - { jour: vendredi, heures: 3, au: 2027-01-01, libelle: "Vendredi après-midi, 3 h, de septembre à décembre" }
-      - { jour: vendredi, heures: 1, du: 2027-01-04, libelle: "Vendredi après-midi, 1 h, de janvier à juin (2 h passent au projet)" }
-  - id: projet
-    nom: Projet 72 h — D2
-    resume: vendredi après-midi, 2 h, janvier → mai
-    creneaux:
-      - { jour: vendredi, heures: 2, du: 2027-01-04, au: 2027-05-28, libelle: "Vendredi après-midi, 2 h, de janvier à fin mai" }
+      - { jour: vendredi, heures: 3, libelle: "Vendredi après-midi, 3 h" }
+  # Projet de 72 h retire le 30 decembre 2026, en attendant l'avis de la tutrice. Pour le remettre :
+  # couper le creneau ci-dessus en deux (3 h, puis 1 h), retablir cette piste et la sequence P plus bas.
+  # - id: projet
+  #   nom: Projet 72 h — D2
+  #   resume: vendredi après-midi, 2 h
+  #   creneaux:
+  #     - { jour: vendredi, heures: 2, du: AAAA-MM-JJ, au: 2027-05-28, libelle: "Vendredi après-midi, 2 h" }
   - id: commun
     partagee: true
 sequences:
@@ -34,17 +35,17 @@ sequences:
     ressources: [EVAL_TermSIN_CAN, AUTO_TermSIN_TMP36_Tinkercad, AUTO_TermSIN_Cuve_Lissage, AUTO_TermSIN_CAN_CNA_Guide]
   - ref: T2
     semaines: 7
-    etat: en-cours
+    etat: fait
     debut: 2026-11-06
     fin: 2026-12-18
     ressources: [TP_TermSIN_Lampadaire_Wokwi, AUTO_TermSIN_Lampadaire_Wokwi, AUTO_TermSIN_Lampadaire_Pieton, COURS_TermSIN_Python_Jeu, COURS_TermSIN_Conditions_Parking, TP_TermSIN_Python_Reflexes, TP_TermSIN_Python_Memoire]
-  - { ref: TW, semaines: 3, note: "D2 : TP site web en groupes le vendredi après-midi, **à partir de janvier** (3 séances), à présenter à la journée portes ouvertes. **À définir** : en janvier, le TP prend-il tout l'après-midi, ou 1 h, les 2 autres heures restant au projet ?", ressources: [TP_TermSIN_Web_JeuClics, COURS_TermSIN_Web_PremierePage, SEQUENCE_TermSIN_Web] }
+  - { ref: TW, semaines: 3, note: "D2 : TP site web en groupes le vendredi après-midi, **à partir de janvier** (3 séances), à présenter à la journée portes ouvertes. Trois séances de 3 h : 1 h en petite salle (un poste pour deux), 2 h au labo (un poste par élève).", ressources: [TP_TermSIN_Web_JeuClics, TP_TermSIN_Web_D2_Concevoir, TP_TermSIN_Web_D2_Construire, TP_TermSIN_Web_D2_Verifier, SEQUENCE_TermSIN_Web] }
   - { ref: TR, semaines: 2, note: "D2 : TP réseau sur simulateur (Filius, Cisco Packet Tracer), avec rappels de cours (modèle OSI, IPv4, IPv6)." }
   - { ref: TB, semaines: 2, note: "D2 : deux TP de la banque des épreuves (ecebac.fr), juste avant les vacances d'hiver. **À choisir** : quels sujets." }
   - { ref: GO, semaines: 1 }
   - { ref: T4, semaines: 5 }
   - { ref: T5, semaines: fin }
-  - { ref: P, piste: projet, semaines: fin }
+  # - { ref: P, piste: projet, semaines: fin }
 hors_perimetre:
   - items: [3.4.3b, 5.3.4b]
     raison: "Liaisons série et bus : vus en partie en novembre (TP « chambre froide », I2C pas à pas) ; la séquence T3 est abandonnée le 14 décembre (la tutrice les traite avec D1). **À définir** : faut-il les compléter ?"
@@ -52,6 +53,8 @@ hors_perimetre:
     raison: "Constituants sonores, visuels, tactiles : manipulés en T2 (LED, buzzer, boutons, lampe du lampadaire), sans cours dédié depuis l'abandon de T3. **À définir** : suffisant ?"
   - items: [6.1b]
     raison: "Virtualisation : prévue en C2 (serveur dans une machine virtuelle), remplacée le 14 décembre par le web en classe commune. **À définir** : la placer dans le web ou le réseau ?"
+  - items: [6.1a, 6.2a, 6.2b, 6.3a]
+    raison: "Se travaillent dans le projet de 72 h, non prévu dans mes créneaux pour l'instant (organisation à voir avec l'équipe)."
 annulations:
   - { date: 2026-12-11, raison: "professeur malade" }
 journal:
@@ -97,14 +100,17 @@ journal:
     texte: "Heure commune du vendredi 18 décembre : premier cours web préparé (HTML, CSS, client / serveur, 55 min, fiche notée /20 par compétences), le même que pour les D1. Fiche de séquence rédigée : 4 cours, et 3 TP en groupes les 8, 15 et 22 janvier."
   - date: 2026-12-17
     texte: "Bloc de 3 h du vendredi 18 décembre : fin d'Écho (45 min), puis TP noté « le jeu de clics » (2 h, HTML, CSS et premiers pas en JavaScript : événements, variables, conditions), dans la suite du premier cours web de l'heure commune. Le TP site web en groupes commence comme prévu en janvier."
+  - date: 2026-12-30
+    texte: "Séquence web préparée pour la rentrée. Vendredi après-midi, un site par groupe de trois en trois TP : concevoir (8 janvier), assembler et mettre en forme (15), tester et présenter (22). Heure commune : cours 2, 3 et 4 les mêmes jours, identiques à ceux des D1. Tout est évaluable par compétences, sans note annoncée. T2 est close."
+  - date: 2026-12-30
+    texte: "Les TP web des D2 passent à 3 h (8, 15 et 22 janvier) : première heure en petite salle, un poste pour deux (rappel court et préparation), puis deux heures au labo, un poste par élève. Le projet de 72 h est retiré de la progression pour l'instant, en attendant d'en parler avec la tutrice : le bloc de 3 h reste entièrement aux séquences jusqu'en juin."
 ---
 
 ## Organisation
 
 - **Depuis le 14 décembre** : le vendredi après-midi suit le même calendrier que le cours des D1, des D3 et de l'heure commune (web, puis réseau, puis TP de bac) : les D2 en font la version TP.
 - **Mêmes séquences T que D1 et D3, sur les mêmes semaines**, mais approfondies.
-  - **De septembre à décembre**, le bloc de 3 h du vendredi après-midi permet des TP longs et des mini-projets sur chaque séquence.
-  - **De janvier à fin mai**, ce bloc devient 1 h de séquence + 2 h de projet (environ 32 h de projet sur mes créneaux, sur les 72 h prévues par le programme).
+  - Le bloc de 3 h du vendredi après-midi permet des TP longs et des mini-projets sur chaque séquence.
 - **L'heure commune du vendredi midi** (avec D3, 26 élèves en labo, 1 poste pour 2) suit un fil propre : réseaux, client/serveur, objets connectés. Ce fil ne dépend pas de l'avancement de chaque classe.
-- **Partage du programme SIN et du projet avec l'équipe : proposition à confirmer.**
+- **Partage du programme SIN avec l'équipe : proposition à confirmer.**
 - **Démarche** : séquences problématisées sur les thèmes de la ressource Éduscol, progression spiralaire, simulation systématique (Wokwi, Filius, Packet Tracer).

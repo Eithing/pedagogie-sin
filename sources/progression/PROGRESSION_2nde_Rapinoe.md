@@ -53,7 +53,7 @@ sequences:
     evaluation: "Interrogation de 30 min (sujets A / B, 45 min avec tiers-temps, 2 pages de questions de compréhension), vendredi 18 décembre (reportée du 27 novembre, du 4 décembre, puis du 11 décembre, professeur absent). Notes de TP : page web (9 octobre), moteurs de recherche (13 novembre), coulisses d'une page (20 et 27 novembre) ; fiche de synthèse notée (20 novembre)."
     ressources: [AUTO_SNT_Web_Decouverte, AUTO_SNT_Web_PremierePage, AUTO_SNT_Web_ClicPage, AUTO_SNT_Web_MoteursRecherche, AUTO_SNT_Web_MoteursRecherche_Note, AUTO_SNT_Web_Cookies, COURS_SNT_Web_Reprise, TP_SNT_Web_PagePerso, COURS_SNT_Web_Synthese, TP_SNT_Web_Coulisses, COURS_SNT_Web_Escape, COURS_SNT_Web_Revision, REVISION_SNT_Web, REVISION_SNT_Web_Essentiel, EVAL_SNT_Web]
     semaines: 4
-    etat: en-cours
+    etat: fait
     debut: 2026-10-09
     fin: 2026-12-18
 
@@ -67,13 +67,15 @@ sequences:
     activites:
       - "Identité numérique, e-réputation, paramétrage de la confidentialité d'un compte"
       - "Modèle économique : « quand c'est gratuit, c'est vous le produit » (étude de documents)"
-      - "Graphes en débranché : rayon, diamètre, centre, notion de « petit monde »"
-      - "Python : représenter un graphe d'amis (dictionnaire) et calculer le degré d'un sommet (demi-groupe)"
+      - "Graphes sur table : distance, rayon, diamètre, centre, notion de « petit monde »"
+      - "Python pas à pas, une notion par séance : variables, listes, conditions, boucles, puis suggestions d'amis (demi-groupe)"
       - "Cyberviolence : article 222-33-2-2 du code pénal et ressources d'aide"
     outils: [Python (Thonny ou Basthon), activités débranchées]
-    evaluation: "Évaluation écrite : caractéristiques d'un graphe simple et analyse d'une situation de cyberviolence."
-    ressources: [COURS_SNT_Python_Variables, COURS_SNT_Python_Dessin, TP_SNT_RS_Suggestions]
+    evaluation: "Compétences observées à chaque séance ; évaluation écrite proposée le vendredi 29 janvier : graphe simple et situation de cyberviolence."
+    ressources: [COURS_SNT_RS_Pistes_Reflexion, COURS_SNT_RS_Identite, COURS_SNT_RS_Petit_Monde, COURS_SNT_RS_Cyberviolence, COURS_SNT_Python_Variables, COURS_SNT_Python_Dessin, COURS_SNT_Python_Listes, TP_SNT_RS_Suggestions, REVISION_SNT_RS_Ressources, SEQUENCE_SNT_RS]
     semaines: 4
+    etat: en-cours
+    debut: 2027-01-04
 
   - id: S4
     titre: Les données structurées et leur traitement
@@ -196,6 +198,8 @@ journal:
     texte: "Vendredi 11 décembre : professeur malade, cours non assurés. L'interrogation Web (sujets A / B) passe au vendredi 18 décembre, 9 h, dernier cours avant les vacances ; la séance « Python pas à pas (1) : afficher et ranger dans une variable » du groupe 2 (8 h) n'a pas eu lieu : elle est à reprogrammer (le 18 décembre à 8 h, c'est le tour du groupe 1). Le thème « Réseaux sociaux » commence en classe entière à la rentrée de janvier."
   - date: 2026-12-17
     texte: "Vendredi 18 décembre, 8 h : le groupe 1, qui a déjà fait « Python pas à pas (1) », a une séance bonus non notée, « Dessiner avec Python » (variables et tracés avec le module turtle, boucle donnée toute faite). Le groupe 2 ne l'aura pas : il fait « Python pas à pas (1) » à son prochain TP (8 janvier, proposition). Les deux groupes sont alors au même point, et la séance sur les listes suit (15 et 22 janvier, proposition)."
+  - date: 2026-12-30
+    texte: "L'interrogation Web a eu lieu le vendredi 18 décembre : le thème Web est clos. À la rentrée, tout porte sur les réseaux sociaux. Classe entière (9 h) : identité numérique et modèle économique (8 janvier), petit monde et graphes (15), cyberviolence (22) ; évaluation du thème proposée le 29. TP (8 h) : Python pas à pas (1), variables, pour le groupe 2 le 8 janvier ; Python pas à pas (2), listes, pour le groupe 1 le 15 et le groupe 2 le 22. Tout est évaluable par compétences, sans note annoncée."
 ---
 
 ## Intentions pédagogiques

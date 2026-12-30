@@ -1,0 +1,33 @@
+﻿=== 2nde, classe entière (vendredi 15 janvier, 9 h) ===
+Titre de la séance :
+S3 Les réseaux sociaux — Séance 2 : graphes et « petit monde »
+
+Description :
+S3, classe entière : représenter un réseau social par un graphe, distance, rayon, diamètre et centre, expérience de Milgram, influence du choix de ses amis sur l'information reçue. Compétences observées.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : Séance sur table en classe entière, sans poste informatique : courte vidéo de lancement, apports courts, exercices sur un graphe simple, mise en commun.
+
+Prérequis :
+- Aucun
+
+Objectifs :
+- Représenter un réseau d'amis par un graphe
+- Trouver une distance, un diamètre, un rayon, un centre
+- Raconter l'expérience de Milgram
+- Expliquer pourquoi mes amis influencent ce que je vois
+
+Déroulé :
+- Des ronds et des traits : présentation au tableau ; activité « Lire le graphe », individuel
+- Mesurer un réseau : présentation au tableau ; activité « Qui est au centre ? », en binôme
+- Le petit monde : présentation au tableau ; activité « Un seul lien de plus », en binôme ; activité « Dans quelle bulle ? », individuel
+- Bilan : activité « Quiz de sortie », individuel ; trace écrite
+
+Compétences et connaissances du programme :
+- RS.4 : Rayon, diamètre et centre d'un graphe
+- RS.5 : Notion de « petit monde » ; expérience de Milgram
+
+Évaluation par compétences (niveaux : non acquis, en cours, acquis, maîtrisé) :
+- Lire un graphe : liens et distances (RS.4)
+- Trouver le rayon, le diamètre et le centre (RS.4)
+- Expliquer le « petit monde » et ses effets (RS.5)

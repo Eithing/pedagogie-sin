@@ -1,0 +1,27 @@
+﻿=== TSTI2D3 (mardi 5 janvier) ===
+Titre de la séance :
+TW Créer un site web pour la journée portes ouvertes — TP 1 : écrire le contenu d'une page (HTML)
+
+Description :
+TW, TP sur poste : choisir un sujet, organiser ses idées, écrire une page HTML (titres, paragraphes, liste, image), relire et corriger ses balises. Compétences observées.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : TP individuel ou en binôme sur poste informatique, éditeur de site hors ligne, sans compte. Mise en pratique du cours du 18 décembre.
+
+Déroulé :
+- Contextualisation et Système Étudié
+- Mission 1 — Mes idées, avant le code
+- Mission 2 — J'écris ma page
+- Mission 3 — Une image
+- Mission 4 — Je relis, je corrige
+- Bilan et Synthèse des Acquis
+
+Compétences et connaissances du programme :
+- CO4.1 : Décrire une idée, un principe, une solution, un projet en utilisant des outils de représentation adaptés.
+- 4.3.5b : Codage dans un langage spécifique. Règles d'écriture (organisation du code, commentaires, documentation, etc.).
+- 4.3.5c : Mise au point.
+
+Évaluation par compétences (niveaux : non acquis, en cours, acquis, maîtrisé) :
+- Organiser ses idées avant d'écrire (CO4.1)
+- Écrire une page HTML (4.3.5b)
+- Relire et corriger ses balises (4.3.5c)

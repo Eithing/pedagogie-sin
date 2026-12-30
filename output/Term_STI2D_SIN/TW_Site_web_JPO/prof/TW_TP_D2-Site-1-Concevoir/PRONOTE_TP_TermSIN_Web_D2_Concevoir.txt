@@ -1,0 +1,32 @@
+﻿=== TSTI2D2 (vendredi 8 janvier, après-midi) ===
+Titre de la séance :
+TW Créer un site web pour la journée portes ouvertes — TP 1 : concevoir le site (plan, maquette) et écrire les pages
+
+Description :
+TW, TP en groupes de trois : analyse de sites existants, plan et maquette, écriture d'une page HTML structurée par élève, assemblage du site. Compétences observées.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (3 h 00 min) : Première heure à deux par poste : analyse de sites et conception sur papier. Deux heures au laboratoire, un poste par élève : écriture des pages et assemblage. Éditeur de site hors ligne, sans compte. Chaque étape est validée par le professeur.
+
+Déroulé :
+- Contextualisation et Système Étudié
+- Mission 1 — Regarder deux sites
+- Mission 2 — Votre sujet et vos visiteurs
+- Mission 3 — Le plan et la maquette
+- Mission 4 — Chacun écrit sa page
+- Mission 5 — Vérifier sa page
+- Mission 6 — Réunir les trois pages
+- Bilan et Synthèse des Acquis
+
+Compétences et connaissances du programme :
+- CO4.1 : Décrire une idée, un principe, une solution, un projet en utilisant des outils de représentation adaptés.
+- CO5.1 : S'impliquer dans une démarche de projet menée en groupe.
+- 4.3.5b : Codage dans un langage spécifique. Règles d'écriture (organisation du code, commentaires, documentation, etc.).
+- 4.3.5c : Mise au point.
+
+Évaluation par compétences (niveaux : non acquis, en cours, acquis, maîtrisé) :
+- Définir le site et partager le travail (CO5.1)
+- Représenter le site par un plan et une maquette (CO4.1)
+- Écrire une page HTML structurée (4.3.5b)
+- Vérifier et corriger sa page (4.3.5c)
+- Assembler un site à plusieurs (CO5.1)

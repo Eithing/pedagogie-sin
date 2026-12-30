@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier : un bouton qui répond</title>
+<style>
+  :root { --fond:#f1f5f9; --carte:#fff; --texte:#1e293b; --doux:#64748b; --bord:#cbd5e1; --accent:#1d4ed8; --code:#0f172a; --code-texte:#e2e8f0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; background: var(--fond); color: var(--texte); display: flex; flex-direction: column; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 8px 16px; background: var(--carte); border-bottom: 1px solid var(--bord); }
+  header h1 { font-size: 16px; margin: 0 8px 0 0; color: var(--accent); }
+  header label { font-size: 13px; color: var(--doux); }
+  header input { font: inherit; font-size: 14px; padding: 5px 8px; border: 1px solid var(--bord); border-radius: 6px; width: 170px; }
+  .espace { flex: 1; }
+  #etat { font-size: 12px; color: var(--doux); }
+  button { font: inherit; font-size: 14px; padding: 6px 11px; border-radius: 6px; border: 1px solid var(--bord); background: var(--carte); color: var(--texte); cursor: pointer; }
+  button.principal { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  main { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px 16px; min-height: 0; }
+  .panneau { display: flex; flex-direction: column; min-height: 0; min-width: 0; background: var(--carte); border: 1px solid var(--bord); border-radius: 8px; overflow: hidden; }
+  .barre { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 7px 10px; border-bottom: 1px solid var(--bord); font-size: 13px; }
+  #fichiers { display: flex; flex-wrap: wrap; gap: 4px; }
+  #fichiers button { font: 13px Consolas, "Courier New", monospace; padding: 5px 9px; background: #f8fafc; }
+  #fichiers button.actif { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+  .zone { flex: 1; display: flex; min-height: 0; background: var(--code); }
+  .zone[hidden], #image[hidden] { display: none; }
+  .numeros { width: 44px; overflow: hidden; padding: 12px 8px 12px 0; text-align: right; color: #64748b; font: 14px/1.5 Consolas, "Courier New", monospace; white-space: pre; user-select: none; }
+  .code { flex: 1; position: relative; min-width: 0; }
+  .code textarea, .code pre { position: absolute; inset: 0; margin: 0; padding: 12px; border: 0; font: 14px/1.5 Consolas, "Courier New", monospace; white-space: pre; overflow-wrap: normal; tab-size: 2; }
+  .code textarea { width: 100%; height: 100%; resize: none; outline: none; overflow: auto; background: transparent; color: transparent; caret-color: #f8fafc; z-index: 1; }
+  .code textarea::selection { background: rgba(96, 165, 250, 0.35); color: transparent; }
+  .code pre { overflow: hidden; color: var(--code-texte); pointer-events: none; }
+  .code pre code { display: block; font: inherit; }
+  .t-balise { color: #60a5fa; } .t-attr { color: #fcd34d; } .t-ponct { color: #94a3b8; } .t-select { color: #fcd34d; } .t-prop { color: #93c5fd; }
+  .t-mot { color: #c084fc; } .t-fonc { color: #60a5fa; } .t-base { color: #22d3ee; } .t-chaine { color: #86efac; } .t-nombre { color: #fdba74; } .t-comm { color: #94a3b8; }
+  #image { flex: 1; min-height: 0; padding: 16px; text-align: center; overflow: auto; }
+  #image img { max-width: 100%; max-height: 80%; border: 1px solid var(--bord); }
+  #adresse { flex: 1; min-width: 120px; font: 13px Consolas, "Courier New", monospace; padding: 6px 10px; border: 1px solid var(--bord); border-radius: 14px; background: #f8fafc; }
+  iframe { flex: 1; width: 100%; border: 0; background: #fff; min-height: 0; }
+  #journal { height: 128px; overflow: auto; padding: 6px 12px; border-top: 1px solid var(--bord); font: 13px/1.5 Consolas, "Courier New", monospace; background: #f8fafc; }
+  #journal .ok { color: #15803d; } #journal .ko { color: #b91c1c; font-weight: 700; } #journal .note { color: #9a3412; }
+  .petit { font-size: 12px; color: var(--doux); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Atelier : un bouton qui répond</h1>
+  <label>Nom(s) <input id="noms" autocomplete="off"></label>
+  <span class="espace"></span>
+  <span id="etat"></span>
+  <button id="ouvrir" type="button">Ouvrir un site (.zip)</button>
+  <button id="reinit" type="button">Recommencer</button>
+  <button id="telecharger" type="button">Télécharger mon site (.zip)</button>
+  <input id="zip" type="file" accept=".zip" hidden>
+  <input id="ajout" type="file" accept=".html,.css,.js,.jpg,.jpeg,.png,.gif,.webp,.svg" multiple hidden>
+</header>
+<main>
+  <section class="panneau">
+    <div class="barre"><div id="fichiers"></div><span class="espace"></span><button id="lancer" class="principal" type="button" title="Ctrl + Entrée">▶ Afficher</button></div>
+    <div class="barre"><button id="nouveau" type="button">+ Nouveau fichier</button><button id="ajouter" type="button">+ Image ou fichier</button><button id="renommer" type="button">Renommer</button><button id="supprimer" type="button">Supprimer</button><button id="verifier" type="button">Vérifier cette page</button></div>
+    <div class="zone"><div class="numeros"></div><div class="code"><pre aria-hidden="true"><code></code></pre><textarea id="code" spellcheck="false" autocomplete="off" aria-label="Code du fichier"></textarea></div></div>
+    <div id="image" hidden></div>
+  </section>
+  <section class="panneau">
+    <div class="barre"><button id="retour" type="button" title="Page précédente">←</button><button id="accueil" type="button">Accueil</button><input id="adresse" aria-label="Adresse" spellcheck="false"></div>
+    <iframe id="apercu" title="Le site" sandbox="allow-scripts allow-modals"></iframe>
+    <div id="journal" aria-live="polite"></div>
+  </section>
+</main>
+<script>
+var CONFIG = {"cle":"atelier_bouton_visiteur","verifier":true,"fichiers":{"index.html":"\u003c!DOCTYPE html>\n\u003chtml lang=\"fr\">\n\u003chead>\n  \u003cmeta charset=\"utf-8\">\n  \u003ctitle>La spécialité STI2D\u003c/title>\n  \u003clink rel=\"stylesheet\" href=\"style.css\">\n\u003c/head>\n\u003cbody>\n\n  \u003cheader>\n    \u003ch1>La spécialité STI2D\u003c/h1>\n  \u003c/header>\n\n  \u003cmain>\n    \u003ch2>Les questions des visiteurs\u003c/h2>\n    \u003cbutton id=\"boutonReponse\">Faut-il être fort en maths ?\u003c/button>\n    \u003cp id=\"texteReponse\">\u003c/p>\n  \u003c/main>\n\n  \u003c!-- Le programme, charge apres le bouton -->\n  \u003cscript src=\"reponse.js\">\u003c/script>\n\u003c/body>\n\u003c/html>\n","reponse.js":"const bouton = document.getElementById(\"boutonReponse\");\nconst texte = document.getElementById(\"texteReponse\");\n\nfunction repondre() {\n  texte.textContent = \"Il faut surtout aimer chercher et construire.\";\n}\nbouton.addEventListener(\"click\", repondre);\n","style.css":"body { font-family: Arial, sans-serif; margin: 0; background-color: whitesmoke; }\nheader { background-color: midnightblue; color: white; padding: 10px; text-align: center; }\nmain { padding: 20px; }\nbutton { font-size: 18px; padding: 12px 18px; }\n"}};
+var $ = function (id) { return document.getElementById(id); };
+var code = $('code'), noms = $('noms'), etat = $('etat'), apercu = $('apercu'), journal = $('journal'), adresse = $('adresse');
+var numeros = document.querySelector('.numeros'), calque = document.querySelector('.code pre code');
+var SITE = 'http://monsite.fr/';
+var fichiers = {}, courant = '', page = 'index.html', historique = [];
+var estImage = function (n) { return /\.(jpe?g|png|gif|webp|svg)$/i.test(n); };
+var genre = function (n) { return /\.css$/i.test(n) ? 'css' : /\.js$/i.test(n) ? 'js' : 'html'; };
+var copie = function (o) { return JSON.parse(JSON.stringify(o)); };
+
+function sauver() {
+  try {
+    localStorage.setItem(CONFIG.cle, JSON.stringify({ fichiers: fichiers, noms: noms.value }));
+    etat.textContent = 'Enregistré dans ce navigateur';
+  } catch (e) { etat.textContent = 'Pense à télécharger ton site avant de fermer'; }
+}
+// Coloration syntaxique : HTML, CSS, JavaScript
+function echapper(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function span(classe, t) { return '<span class="' + classe + '">' + echapper(t) + '</span>'; }
+function colorerHtml(texte) {
+  return texte.replace(/(<!--[\s\S]*?(?:-->|$))|(<\/?[A-Za-z][^>]*>?)|([^<]+|<)/g, function (t, comm, balise, reste) {
+    if (comm) return span('t-comm', comm);
+    if (reste) return echapper(reste);
+    var m = balise.match(/^(<\/?)([A-Za-z][\w-]*)([\s\S]*?)(\/?>)?$/);
+    var attrs = m[3].replace(/("[^"]*"?|'[^']*'?)|([^\s=]+)(?=\s*=)|([\s\S])/g, function (u, val, nom, autre) {
+      if (val) return span('t-chaine', val);
+      if (nom) return span('t-attr', nom);
+      return echapper(autre);
+    });
+    return span('t-ponct', m[1]) + span('t-balise', m[2]) + attrs + (m[4] ? span('t-ponct', m[4]) : '');
+  });
+}
+function colorerCss(texte) {
+  var dedans = 0;
+  return texte.replace(/(\/\*[\s\S]*?(?:\*\/|$))|("[^"\n]*"?|'[^'\n]*'?)|([{}])|(#[0-9a-fA-F]{3,8}\b|-?\d*\.?\d+(?:px|em|rem|%|s|ms|vh|vw|deg|fr)?\b%?)|([\w-]+)(?=\s*:)|([^"'{}\/\s]+|[\s\S])/g,
+    function (t, comm, chaine, acc, nombre, prop, autre) {
+      if (comm) return span('t-comm', comm);
+      if (acc) { dedans = acc === '{' ? dedans + 1 : Math.max(0, dedans - 1); return span('t-ponct', acc); }
+      if (!dedans) return /\s/.test(t) ? t : span('t-select', t);
+      if (chaine) return span('t-chaine', chaine);
+      if (nombre) return span('t-nombre', nombre);
+      if (prop) return span('t-prop', prop);
+      return echapper(autre);
+    });
+}
+var MOTS_JS = ' var let const function return if else for while do new true false null undefined this class typeof of in break continue switch case default try catch finally async await ';
+var BASE_JS = ' document window console Math alert setInterval setTimeout clearInterval clearTimeout localStorage JSON Number String parseInt parseFloat Date ';
+function colorerJs(texte) {
+  return texte.replace(/(\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|("(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?|`(?:\\.|[^`\\])*`?)|(\b\d+\.?\d*\b)|([A-Za-z_$][\w$]*)(\s*\()?|([\s\S])/g,
+    function (t, comm, chaine, nombre, mot, appel, autre) {
+      if (comm) return span('t-comm', comm);
+      if (chaine) return span('t-chaine', chaine);
+      if (nombre) return span('t-nombre', nombre);
+      if (mot) {
+        var suite = appel || '';
+        if (MOTS_JS.indexOf(' ' + mot + ' ') >= 0) return span('t-mot', mot) + suite;
+        if (BASE_JS.indexOf(' ' + mot + ' ') >= 0) return span('t-base', mot) + suite;
+        if (appel) return span('t-fonc', mot) + suite;
+        return echapper(mot);
+      }
+      return echapper(autre);
+    });
+}
+var COLORER = { html: colorerHtml, css: colorerCss, js: colorerJs };
+function suivre() {
+  numeros.scrollTop = code.scrollTop;
+  calque.style.transform = 'translate(' + (-code.scrollLeft) + 'px, ' + (-code.scrollTop) + 'px)';
+}
+function colorer() {
+  var n = code.value.split('\n').length, t = '';
+  for (var i = 1; i <= n; i++) t += i + '\n';
+  numeros.textContent = t + '\n';
+  calque.innerHTML = COLORER[genre(courant)](code.value) + ' ';
+  suivre();
+}
+function ouvrirFichier(n) {
+  courant = n;
+  var img = estImage(n);
+  document.querySelector('.zone').hidden = img;
+  $('image').hidden = !img;
+  if (img) {
+    $('image').innerHTML = '';
+    var i = document.createElement('img'), p = document.createElement('p');
+    i.src = fichiers[n]; i.alt = '';
+    p.textContent = 'Pour afficher cette image : <img src="' + n + '" alt="décris l\'image">';
+    $('image').append(i, p);
+  } else { code.value = fichiers[n]; code.scrollTop = 0; colorer(); }
+  lister();
+}
+function lister() {
+  var ordre = function (n) { return (n === 'index.html' ? '0' : /\.html$/.test(n) ? '1' : /\.css$/.test(n) ? '2' : /\.js$/.test(n) ? '3' : '4') + n; };
+  $('fichiers').innerHTML = '';
+  Object.keys(fichiers).sort(function (a, b) { return ordre(a) < ordre(b) ? -1 : 1; }).forEach(function (n) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = n; b.className = n === courant ? 'actif' : '';
+    b.addEventListener('click', function () { ouvrirFichier(n); });
+    $('fichiers').appendChild(b);
+  });
+}
+
+// ----- Le faux serveur : chaque fichier demande donne une ligne dans le journal -----
+function noter(classe, texte) {
+  var d = document.createElement('div');
+  d.className = classe; d.textContent = texte;
+  journal.appendChild(d); journal.scrollTop = journal.scrollHeight;
+}
+function demander(n) {
+  var ok = Object.prototype.hasOwnProperty.call(fichiers, n);
+  noter(ok ? 'ok' : 'ko', 'GET /' + n + '   →   ' + (ok ? '200 OK' : '404 Not Found'));
+  if (!ok) {
+    var proche = Object.keys(fichiers).find(function (f) { return f.toLowerCase() === n.toLowerCase(); });
+    if (proche && CONFIG.verifier) noter('note', '     Majuscules et minuscules comptent : le fichier s\'appelle ' + proche);
+  }
+  return ok ? fichiers[n] : null;
+}
+var local = function (u) { return u && !/^([a-z][a-z0-9+.-]*:|\/\/|#)/i.test(u); };
+var chemin = function (u) { try { u = decodeURIComponent(u); } catch (e) {} return u.replace(/[?#].*$/, '').replace(/^\.?\//, ''); };
+var PONT = '(' + function () {
+  function dire(o) { o.site = true; parent.postMessage(o, '*'); }
+  window.onerror = function (m) { dire({ erreur: String(m).replace(/^Uncaught /, '') }); };
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a');
+    if (!a || ev.defaultPrevented) return;
+    var h = a.getAttribute('href');
+    ev.preventDefault();
+    if (h && h[0] === '#') { var c = document.getElementById(h.slice(1)); if (c) c.scrollIntoView(); return; }
+    dire({ lien: h });
+  });
+  document.addEventListener('submit', function (ev) { ev.preventDefault(); });
+} + ')();';
+function aller(n, garder) {
+  journal.textContent = '';
+  if (!garder && n !== page) historique.push(page);
+  page = n; adresse.value = SITE + (n === 'index.html' ? '' : n);
+  var source = demander(n);
+  if (source === null || estImage(n) || genre(n) !== 'html') {
+    var e = document.createElement('div'); e.textContent = n;
+    apercu.srcdoc = source === null
+      ? '<!doctype html><meta charset="utf-8"><body style="font-family:sans-serif;text-align:center;padding:40px"><h1 style="font-size:64px;margin:0;color:#b91c1c">404</h1><h2>Not Found</h2><p>Le serveur ne trouve pas le fichier <b>' + e.innerHTML + '</b>.</p></body>'
+      : '<!doctype html><meta charset="utf-8"><p style="font-family:sans-serif">Ce fichier n\'est pas une page.</p>';
+    sauver(); return;
+  }
+  var doc = new DOMParser().parseFromString(source, 'text/html');
+  doc.querySelectorAll('link[rel~="stylesheet"][href]').forEach(function (l) {
+    var u = l.getAttribute('href'); if (!local(u)) return;
+    var css = demander(chemin(u)), s = doc.createElement('style');
+    s.textContent = (css || '').replace(/url\(\s*["']?([^"')]+)["']?\s*\)/g, function (t, v) {
+      if (!local(v)) return t;
+      var d = demander(chemin(v)); return d ? 'url("' + d + '")' : 'none';
+    });
+    l.replaceWith(s);
+  });
+  doc.querySelectorAll('img[src]').forEach(function (i) {
+    var u = i.getAttribute('src'); if (!local(u)) return;
+    i.setAttribute('src', demander(chemin(u)) || 'data:,');
+  });
+  doc.querySelectorAll('script[src]').forEach(function (s) {
+    var u = s.getAttribute('src'); if (!local(u)) return;
+    var js = demander(chemin(u)); s.removeAttribute('src');
+    s.textContent = (js || '').replace(/<\/script/gi, '<\\/script');
+  });
+  var pont = doc.createElement('script'); pont.textContent = PONT;
+  doc.head.prepend(pont);
+  apercu.srcdoc = '<!doctype html>\n' + doc.documentElement.outerHTML;
+  sauver();
+}
+window.addEventListener('message', function (ev) {
+  if (ev.source !== apercu.contentWindow || !ev.data || !ev.data.site) return;
+  if (ev.data.erreur) return noter('ko', 'JavaScript : ' + ev.data.erreur);
+  var h = ev.data.lien;
+  if (h == null) return noter('note', 'Ce lien ne mène nulle part : il n\'a pas de href.');
+  if (!local(h)) return noter('note', 'Lien vers un autre site (il s\'ouvrira dans le vrai site) : ' + h);
+  aller(chemin(h) || 'index.html');
+});
+
+// ----- Verifier la page : balises, titre, images, liens -----
+var VIDES = ' area base br col embed hr img input link meta source track wbr ';
+function verifierPage(t) {
+  var pb = [], pile = [], m;
+  var ligne = function (i) { return t.slice(0, i).split('\n').length; };
+  var re = /<!--[\s\S]*?-->|<!doctype[^>]*>|<(script|style)\b[\s\S]*?<\/\1\s*>|<(\/?)([A-Za-z][\w-]*)((?:"[^"]*"|'[^']*'|[^"'>])*)>/gi;
+  while ((m = re.exec(t))) {
+    if (!m[3]) continue;
+    var b = m[3].toLowerCase(), l = ligne(m.index);
+    if (m[2]) {
+      var haut = pile[pile.length - 1];
+      if (haut && haut.b === b) { pile.pop(); continue; }
+      var k = pile.map(function (x) { return x.b; }).lastIndexOf(b);
+      if (k < 0) pb.push('ligne ' + l + ' : </' + b + '> ferme une balise qui n\'est pas ouverte');
+      else { pile.splice(k).slice(1).forEach(function (x) { pb.push('ligne ' + x.l + ' : <' + x.b + '> n\'est pas fermée avant </' + b + '> (ligne ' + l + ')'); }); }
+      continue;
+    }
+    if (b === 'img' && !/\balt\s*=/i.test(m[4])) pb.push('ligne ' + l + ' : image sans texte de remplacement (alt)');
+    if (b === 'a' && !/\bhref\s*=/i.test(m[4])) pb.push('ligne ' + l + ' : lien sans href');
+    var u = (m[4].match(/\b(?:href|src)\s*=\s*["']([^"']*)["']/i) || [])[1];
+    if (u && local(u) && !fichiers[chemin(u)] && chemin(u)) pb.push('ligne ' + l + ' : le fichier ' + chemin(u) + ' n\'existe pas dans le site');
+    if (VIDES.indexOf(' ' + b + ' ') < 0) pile.push({ b: b, l: l });
+  }
+  pile.forEach(function (x) { pb.push('ligne ' + x.l + ' : <' + x.b + '> n\'est jamais fermée'); });
+  if (!/<title>\s*\S/i.test(t)) pb.push('il manque le titre de l\'onglet (title)');
+  return pb;
+}
+$('verifier').hidden = !CONFIG.verifier;
+$('verifier').addEventListener('click', function () {
+  journal.textContent = '';
+  if (genre(courant) !== 'html' || estImage(courant)) return noter('note', 'Ouvre d\'abord une page .html');
+  var pb = verifierPage(code.value);
+  if (!pb.length) return noter('ok', courant + ' : aucune erreur de balise, de lien ou d\'image.');
+  noter('ko', courant + ' : ' + pb.length + ' point(s) à revoir');
+  pb.forEach(function (x) { noter('note', '- ' + x); });
+});
+
+// ----- Les fichiers -----
+function nomPropre(n) { return n.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/^-+|-+$/g, ''); }
+var MODELE = '<!DOCTYPE html>\n<html lang="fr">\n<head>\n  <meta charset="utf-8">\n  <title>Titre de l\'onglet</title>\n  <link rel="stylesheet" href="style.css">\n</head>\n<body>\n\n  <h1>Titre de la page</h1>\n\n</body>\n</html>\n';
+$('nouveau').addEventListener('click', function () {
+  var n = prompt('Nom du nouveau fichier (ex. contact.html)', 'page2.html'); if (!n) return;
+  n = nomPropre(n); if (!/\.(html|css|js)$/.test(n)) n += '.html';
+  if (fichiers[n] != null) return alert('Le fichier ' + n + ' existe déjà.');
+  fichiers[n] = genre(n) === 'html' ? MODELE : ''; ouvrirFichier(n); sauver();
+});
+$('renommer').addEventListener('click', function () {
+  if (courant === 'index.html') return alert('La page d\'accueil doit garder le nom index.html : c\'est elle que le serveur envoie en premier.');
+  var n = prompt('Nouveau nom pour ' + courant, courant); if (!n || n === courant) return;
+  n = nomPropre(n); if (!/\.[a-z]+$/.test(n)) n += courant.match(/\.[^.]+$/)[0];
+  if (fichiers[n] != null) return alert('Le fichier ' + n + ' existe déjà.');
+  fichiers[n] = fichiers[courant]; delete fichiers[courant]; ouvrirFichier(n); sauver();
+});
+$('supprimer').addEventListener('click', function () {
+  if (courant === 'index.html') return alert('La page d\'accueil ne peut pas être supprimée.');
+  if (!confirm('Supprimer ' + courant + ' ?')) return;
+  delete fichiers[courant]; ouvrirFichier('index.html'); sauver();
+});
+function lireImage(f) {
+  return new Promise(function (ok) {
+    var r = new FileReader();
+    r.onload = function () {
+      if (/\.svg$/i.test(f.name) || f.size < 250000) return ok(r.result);
+      var i = new Image();
+      i.onload = function () {
+        var k = Math.min(1, 1000 / Math.max(i.width, i.height)), c = document.createElement('canvas');
+        c.width = Math.round(i.width * k); c.height = Math.round(i.height * k);
+        var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(i, 0, 0, c.width, c.height);
+        ok(c.toDataURL('image/jpeg', 0.85));
+      };
+      i.onerror = function () { ok(null); };
+      i.src = r.result;
+    };
+    r.readAsDataURL(f);
+  });
+}
+$('ajouter').addEventListener('click', function () { $('ajout').click(); });
+$('ajout').addEventListener('change', async function () {
+  var dernier = null;
+  for (var f of Array.from($('ajout').files)) {
+    var n = nomPropre(f.name), v = estImage(n) ? await lireImage(f) : (await f.text()).replace(/\r\n/g, '\n');
+    if (v == null) { alert('Image illisible : ' + f.name); continue; }
+    if (/^data:image\/jpeg/.test(v)) n = n.replace(/\.[^.]+$/, '.jpg');
+    if (fichiers[n] != null && !confirm('Remplacer le fichier ' + n + ' ?')) continue;
+    fichiers[n] = v; dernier = n;
+  }
+  $('ajout').value = '';
+  if (dernier) { ouvrirFichier(dernier); sauver(); }
+});
+
+// ----- Archive .zip (sans compression a l'ecriture) -----
+var CRC = (function () { var t = []; for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(b) { var c = 0xFFFFFFFF; for (var i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function octets(n) {
+  var v = fichiers[n];
+  if (!estImage(n)) return new TextEncoder().encode(v);
+  var m = v.match(/^data:[^,]*?(;base64)?,([\s\S]*)$/);
+  if (!m[1]) return new TextEncoder().encode(decodeURIComponent(m[2]));
+  return Uint8Array.from(atob(m[2]), function (c) { return c.charCodeAt(0); });
+}
+function faireZip() {
+  var morceaux = [], index = [], pos = 0, noms2 = Object.keys(fichiers), d = new Date();
+  var h = (d.getHours() << 11) | (d.getMinutes() << 5), j = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+  noms2.forEach(function (n) {
+    var nom = new TextEncoder().encode(n), o = octets(n), c = crc32(o);
+    var e = new DataView(new ArrayBuffer(30)), x = new DataView(new ArrayBuffer(46));
+    e.setUint32(0, 0x04034b50, true); e.setUint16(4, 20, true); e.setUint16(6, 0x800, true); e.setUint16(10, h, true); e.setUint16(12, j, true);
+    e.setUint32(14, c, true); e.setUint32(18, o.length, true); e.setUint32(22, o.length, true); e.setUint16(26, nom.length, true);
+    x.setUint32(0, 0x02014b50, true); x.setUint16(4, 20, true); x.setUint16(6, 20, true); x.setUint16(8, 0x800, true); x.setUint16(12, h, true); x.setUint16(14, j, true);
+    x.setUint32(16, c, true); x.setUint32(20, o.length, true); x.setUint32(24, o.length, true); x.setUint16(28, nom.length, true); x.setUint32(42, pos, true);
+    morceaux.push(e.buffer, nom, o); index.push(x.buffer, nom); pos += 30 + nom.length + o.length;
+  });
+  var taille = index.reduce(function (s, b) { return s + b.byteLength; }, 0), f = new DataView(new ArrayBuffer(22));
+  f.setUint32(0, 0x06054b50, true); f.setUint16(8, noms2.length, true); f.setUint16(10, noms2.length, true); f.setUint32(12, taille, true); f.setUint32(16, pos, true);
+  return new Blob(morceaux.concat(index, [f.buffer]), { type: 'application/zip' });
+}
+async function lireZip(blob) {
+  var b = new Uint8Array(await blob.arrayBuffer()), v = new DataView(b.buffer), i = b.length - 22, r = {};
+  while (i >= 0 && v.getUint32(i, true) !== 0x06054b50) i--;
+  if (i < 0) throw new Error('zip');
+  var n = v.getUint16(i + 10, true), p = v.getUint32(i + 16, true);
+  for (var k = 0; k < n; k++) {
+    var mode = v.getUint16(p + 10, true), t = v.getUint32(p + 20, true), ln = v.getUint16(p + 28, true), o = v.getUint32(p + 42, true);
+    var nom = new TextDecoder().decode(b.subarray(p + 46, p + 46 + ln));
+    p += 46 + ln + v.getUint16(p + 30, true) + v.getUint16(p + 32, true);
+    var court = nom.split('/').pop();
+    if (!court || !/\.(html|css|js|jpe?g|png|gif|webp|svg)$/i.test(court) || /__MACOSX/.test(nom)) continue;
+    var debut = o + 30 + v.getUint16(o + 26, true) + v.getUint16(o + 28, true), d = b.slice(debut, debut + t);
+    if (mode === 8) d = new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+    if (!estImage(court)) r[court] = new TextDecoder().decode(d).replace(/\r\n/g, '\n');
+    else {
+      var s = ''; d.forEach(function (c) { s += String.fromCharCode(c); });
+      var ext = court.split('.').pop().toLowerCase();
+      r[court] = 'data:image/' + ({ jpg: 'jpeg', svg: 'svg+xml' }[ext] || ext) + ';base64,' + btoa(s);
+    }
+  }
+  return r;
+}
+$('telecharger').addEventListener('click', function () {
+  if (!noms.value.trim()) return alert('Écris ton nom en haut avant de télécharger.');
+  var lien = document.createElement('a');
+  lien.href = URL.createObjectURL(faireZip());
+  lien.download = nomPropre('site_' + noms.value) + '.zip';
+  document.body.appendChild(lien); lien.click(); lien.remove();
+  etat.textContent = 'Téléchargé : ' + lien.download;
+});
+$('ouvrir').addEventListener('click', function () { $('zip').click(); });
+$('zip').addEventListener('change', async function () {
+  var f = $('zip').files[0]; $('zip').value = ''; if (!f) return;
+  try {
+    var r = await lireZip(f);
+    if (!r['index.html']) return alert('Ce fichier .zip ne contient pas de page index.html.');
+    if (!confirm('Remplacer le site affiché par celui du fichier ' + f.name + ' ?')) return;
+    fichiers = r; historique = []; ouvrirFichier('index.html'); aller('index.html', true);
+  } catch (e) { alert('Ce fichier .zip est illisible.'); }
+});
+$('reinit').addEventListener('click', function () {
+  if (!confirm('Effacer ton travail et repartir du site de départ ?')) return;
+  fichiers = copie(CONFIG.fichiers); historique = []; ouvrirFichier('index.html'); aller('index.html', true);
+});
+
+// ----- L'editeur -----
+var minuteur = null;
+code.addEventListener('input', function () { fichiers[courant] = code.value; colorer(); clearTimeout(minuteur); minuteur = setTimeout(sauver, 400); });
+code.addEventListener('scroll', suivre);
+code.addEventListener('keydown', function (ev) {
+  if (ev.key !== 'Tab') return;
+  ev.preventDefault(); code.setRangeText('  ', code.selectionStart, code.selectionEnd, 'end');
+  code.dispatchEvent(new Event('input'));
+});
+noms.addEventListener('input', sauver);
+function afficher() { aller(genre(courant) === 'html' && !estImage(courant) ? courant : fichiers[page] != null ? page : 'index.html'); }
+$('lancer').addEventListener('click', afficher);
+document.addEventListener('keydown', function (ev) { if (ev.ctrlKey && ev.key === 'Enter') { ev.preventDefault(); afficher(); } });
+$('accueil').addEventListener('click', function () { aller('index.html'); });
+$('retour').addEventListener('click', function () { if (historique.length) aller(historique.pop(), true); });
+adresse.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') aller(chemin(adresse.value.replace(/^https?:\/\/[^/]*\/?/, '')) || 'index.html'); });
+
+var garde = null;
+try { garde = JSON.parse(localStorage.getItem(CONFIG.cle)); } catch (e) {}
+noms.value = garde ? garde.noms || '' : '';
+fichiers = garde && garde.fichiers && garde.fichiers['index.html'] != null ? garde.fichiers : copie(CONFIG.fichiers);
+ouvrirFichier('index.html'); aller('index.html', true);
+if (garde) etat.textContent = 'Travail précédent retrouvé';
+</script>
+</body>
+</html>

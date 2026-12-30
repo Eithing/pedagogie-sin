@@ -30,7 +30,7 @@ sequences:
     debut: 2026-11-06
     fin: 2026-12-04
     ressources: [COURS_TermSIN_Lampadaire_Etats, AUTO_TermSIN_Lampadaire_Etats, AUTO_TermSIN_Lampadaire_Programme, COURS_TermSIN_Lampadaire_Programme, COURS_TermSIN_Lampadaire_PasAPas, COURS_TermSIN_Lampadaire_Panne, COURS_TermSIN_Lampadaire_Minuterie]
-  - { ref: TW, semaines: 4, note: "D1 : le web commence **en avance, dès le vendredi 18 décembre** (premier cours), car le TP site web commence le jeudi de la rentrée, avec la tutrice. L'heure du vendredi reste un cours / TD sur table (HTML, CSS, client / serveur).", ressources: [COURS_TermSIN_Web_PremierePage, SEQUENCE_TermSIN_Web] }
+  - { ref: TW, semaines: 4, etat: en-cours, debut: 2026-12-18, note: "D1 : le web commence **en avance, dès le vendredi 18 décembre** (premier cours), car le TP site web commence le jeudi de la rentrée, avec la tutrice. L'heure du vendredi : cours 2 et 3 sur poste en binôme (8 et 15 janvier), cours 4 et bilan écrit sur table (22 janvier).", ressources: [COURS_TermSIN_Web_PremierePage, COURS_TermSIN_Web_Structure, COURS_TermSIN_Web_Style, COURS_TermSIN_Web_Bilan, REVISION_TermSIN_Web_Ressources, SEQUENCE_TermSIN_Web] }
   - { ref: TR, semaines: 2 }
   - { ref: TB, semaines: 2, note: "**À définir** : contenu de l'heure des D1 (vendredi) pendant ces deux semaines (proposition : étude d'un sujet de bac sur table)." }
   - { ref: T4, semaines: 5 }
@@ -83,6 +83,8 @@ journal:
     texte: "Précision : le premier cours web a lieu dès le vendredi 18 décembre (en avance sur D3 et le TP des D2), parce que la tutrice commence le TP site web des D1 le jeudi de la rentrée."
   - date: 2026-12-15
     texte: "Premier cours web du vendredi 18 décembre préparé (HTML, CSS, client / serveur, 55 min, fiche notée /20 par compétences), le même que pour l'heure commune D2 + D3. Fiche de séquence rédigée : 4 cours du vendredi, TP du jeudi avec la tutrice."
+  - date: 2026-12-30
+    texte: "Suite de la séquence web préparée pour la rentrée : cours 2, structurer et réparer un site (vendredi 8 janvier), cours 3, mettre en forme (15 janvier), cours 4, HTTP et bilan écrit individuel (22 janvier). Les cours 2 et 3 se font sur poste, en binôme, avec un éditeur de site hors ligne. Mêmes cours que l'heure commune D2 + D3. Tout est évaluable par compétences, sans note annoncée ; la décision de noter se prend après chaque séance."
 ---
 
 ## Organisation

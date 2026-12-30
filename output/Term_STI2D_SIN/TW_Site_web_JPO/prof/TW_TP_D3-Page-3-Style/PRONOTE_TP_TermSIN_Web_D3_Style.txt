@@ -1,0 +1,27 @@
+﻿=== TSTI2D3 (mardi 19 janvier) ===
+Titre de la séance :
+TW Créer un site web pour la journée portes ouvertes — TP 3 : feuille de style et présentation orale
+
+Description :
+TW, TP sur poste : écrire la feuille de style commune à ses deux pages (couleurs, menu, classe, espaces), contrôler la lisibilité, présenter son site en une minute. Compétences observées.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : TP individuel ou en binôme sur poste informatique, éditeur de site hors ligne. Mise en pratique du cours du 15 janvier, puis courte présentation orale.
+
+Déroulé :
+- Contextualisation et Système Étudié
+- Mission 1 — Le style des deux pages
+- Mission 2 — Un bloc qui se remarque
+- Mission 3 — Un autre regard
+- Mission 4 — Une minute pour montrer
+- Bilan et Synthèse des Acquis
+
+Compétences et connaissances du programme :
+- CO4.3 : Présenter de manière argumentée des démarches, des résultats, y compris dans une langue étrangère.
+- 4.3.5b : Codage dans un langage spécifique. Règles d'écriture (organisation du code, commentaires, documentation, etc.).
+- 4.3.5c : Mise au point.
+
+Évaluation par compétences (niveaux : non acquis, en cours, acquis, maîtrisé) :
+- Écrire une feuille de style commune (4.3.5b)
+- Contrôler et améliorer la lisibilité (4.3.5c)
+- Présenter son travail (CO4.3)

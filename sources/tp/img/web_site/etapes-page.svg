@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 150" font-family="Calibri, Arial, sans-serif" font-size="15">
+<defs><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#ea580c"/></marker><marker id="v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#15803d"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#475569"/></marker></defs>
+<rect x="0" y="0" width="760" height="150" rx="0" fill="#fff" stroke="none" stroke-width="2"/>
+<rect x="14" y="14" width="228" height="122" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<circle cx="42" cy="42" r="17" fill="#2563eb"/>
+<text x="42" y="48" font-size="18" text-anchor="middle" font-weight="bold" fill="#fff">1</text>
+<text x="68" y="49" font-size="19" font-weight="bold" fill="#1e293b">Le contenu</text>
+<text x="30" y="86" font-size="15" fill="#1e293b">titres, textes, liste,</text>
+<text x="30" y="112" font-size="15" fill="#1e293b">une image</text>
+<line x1="244" y1="75" x2="260" y2="75" stroke="#ea580c" stroke-width="2.5" marker-end="url(#o)"/>
+<rect x="264" y="14" width="228" height="122" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<circle cx="292" cy="42" r="17" fill="#2563eb"/>
+<text x="292" y="48" font-size="18" text-anchor="middle" font-weight="bold" fill="#fff">2</text>
+<text x="318" y="49" font-size="19" font-weight="bold" fill="#1e293b">Les pages</text>
+<text x="280" y="86" font-size="15" fill="#1e293b">des zones, un menu,</text>
+<text x="280" y="112" font-size="15" fill="#1e293b">une deuxième page</text>
+<line x1="494" y1="75" x2="510" y2="75" stroke="#ea580c" stroke-width="2.5" marker-end="url(#o)"/>
+<rect x="514" y="14" width="228" height="122" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<circle cx="542" cy="42" r="17" fill="#2563eb"/>
+<text x="542" y="48" font-size="18" text-anchor="middle" font-weight="bold" fill="#fff">3</text>
+<text x="568" y="49" font-size="19" font-weight="bold" fill="#1e293b">Le style</text>
+<text x="530" y="86" font-size="15" fill="#1e293b">couleurs, cadres,</text>
+<text x="530" y="112" font-size="15" fill="#1e293b">présentation en 1 min</text>
+</svg>

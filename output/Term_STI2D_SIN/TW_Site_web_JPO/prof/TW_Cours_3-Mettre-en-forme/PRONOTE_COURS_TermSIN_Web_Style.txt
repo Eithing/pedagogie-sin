@@ -1,0 +1,40 @@
+﻿=== TSTI2D1 (vendredi 15 janvier, 12 h) ===
+Titre de la séance :
+TW Créer un site web pour la journée portes ouvertes — Cours : mise en forme avec CSS (classes, modèle de boîte)
+
+Description :
+Troisième séance web : sélecteurs CSS de balise et de classe, marges et bordures, contraste et lisibilité. Reproduction d'une maquette sur poste, en binôme. Compétences observées.
+
+=== TSTI2D2 + TSTI2D3, heure commune (vendredi 15 janvier, 13 h) ===
+Titre de la séance :
+CW Le web en classe commune — Cours : mise en forme avec CSS (classes, modèle de boîte)
+
+Description :
+Troisième séance web, heure commune D2 + D3 : sélecteurs CSS de balise et de classe, marges et bordures, contraste et lisibilité. Reproduction d'une maquette sur poste, en binôme. Compétences observées.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : apports courts au tableau, puis travail en binôme sur poste informatique avec un éditeur de site hors ligne ; une fiche par élève.
+
+Prérequis :
+- Écrire une règle CSS : sélecteur, propriété, valeur (cours du 18 décembre)
+
+Objectifs :
+- Appliquer un style à une balise, puis à un groupe d'éléments avec une classe
+- Régler les espaces et les bordures d'un élément
+- Contrôler la lisibilité d'une page (contraste, taille)
+- Reproduire une maquette en modifiant seulement la feuille de style
+
+Déroulé :
+- Viser les bons éléments : présentation au tableau ; activité « Qui reçoit quel style ? », individuel
+- Tout est une boîte : présentation au tableau ; activité « Trois cartes », en binôme ; activité « De la maquette à la page », en binôme
+- Bilan : activité « Quiz de sortie », individuel ; trace écrite
+
+Compétences et connaissances du programme :
+- CO4.1 : Décrire une idée, un principe, une solution, un projet en utilisant des outils de représentation adaptés.
+- 4.3.5b : Codage dans un langage spécifique. Règles d'écriture (organisation du code, commentaires, documentation, etc.).
+- 4.3.5c : Mise au point.
+
+Évaluation par compétences (niveaux : non acquis, en cours, acquis, maîtrisé) :
+- Prévoir l'effet d'une feuille de style (4.3.5c)
+- Écrire des règles CSS (classe, boîte) (4.3.5b)
+- Reproduire une maquette lisible (CO4.1)

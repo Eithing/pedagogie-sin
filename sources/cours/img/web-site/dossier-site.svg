@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Calibri, Arial, sans-serif" font-size="15">
+<defs><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#ea580c"/></marker><marker id="v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#15803d"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#475569"/></marker></defs>
+<rect x="0" y="0" width="760" height="300" rx="0" fill="#fff" stroke="none" stroke-width="2"/>
+<rect x="20" y="16" width="250" height="268" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+<text x="36" y="44" font-size="17" font-weight="bold" fill="#1e293b">Le dossier du site</text>
+<rect x="36" y="58" width="218" height="34" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="50" y="81" font-size="16" font-weight="bold" font-family="Consolas, monospace" fill="#1e293b" xml:space="preserve">index.html</text>
+<rect x="36" y="101" width="218" height="34" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="50" y="124" font-size="16" font-family="Consolas, monospace" fill="#1e293b" xml:space="preserve">reglement.html</text>
+<rect x="36" y="144" width="218" height="34" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="50" y="167" font-size="16" font-family="Consolas, monospace" fill="#1e293b" xml:space="preserve">inscription.html</text>
+<rect x="36" y="187" width="218" height="34" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+<text x="50" y="210" font-size="16" font-family="Consolas, monospace" fill="#1e293b" xml:space="preserve">style.css</text>
+<rect x="36" y="230" width="218" height="34" rx="5" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+<text x="50" y="253" font-size="16" font-family="Consolas, monospace" fill="#1e293b" xml:space="preserve">affiche.svg</text>
+<text x="300" y="44" font-size="17" font-weight="bold" fill="#1e293b">Le code demande un fichier par son nom EXACT</text>
+<text x="300" y="82" font-size="16" font-family="Consolas, monospace" fill="#1e293b" xml:space="preserve">&lt;a href="reglement.html"&gt;</text>
+<text x="566" y="82" font-size="15" font-weight="bold" fill="#15803d">✔ trouvé : 200 OK</text>
+<text x="300" y="114" font-size="16" font-family="Consolas, monospace" fill="#1e293b" xml:space="preserve">&lt;a href="Reglement.html"&gt;</text>
+<text x="566" y="114" font-size="15" font-weight="bold" fill="#b91c1c">✘ majuscule : 404</text>
+<text x="300" y="146" font-size="16" font-family="Consolas, monospace" fill="#1e293b" xml:space="preserve">&lt;a href="reglements.html"&gt;</text>
+<text x="566" y="146" font-size="15" font-weight="bold" fill="#b91c1c">✘ un s en trop : 404</text>
+<text x="300" y="178" font-size="16" font-family="Consolas, monospace" fill="#1e293b" xml:space="preserve">&lt;img src="affiche.jpg"&gt;</text>
+<text x="566" y="178" font-size="15" font-weight="bold" fill="#b91c1c">✘ extension : 404</text>
+<rect x="300" y="200" width="440" height="84" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+<text x="316" y="226" font-size="16" font-weight="bold" fill="#166534">Bien nommer un fichier</text>
+<text x="316" y="248" font-size="15" fill="#166534">minuscules, sans accent, sans espace : page-equipes.html</text>
+<text x="316" y="270" font-size="15" fill="#166534">La page d'accueil s'appelle toujours index.html.</text>
+</svg>

@@ -1,0 +1,35 @@
+﻿=== 2nde, classe entière (vendredi 8 janvier, 9 h) ===
+Titre de la séance :
+S3 Les réseaux sociaux — Séance 1 : identité numérique et modèle économique
+
+Description :
+S3, classe entière : caractéristiques des principaux réseaux sociaux, identité numérique et e-réputation, réglages de confidentialité, sources de revenus des réseaux sociaux. Compétences observées.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : Séance sur table en classe entière, sans poste informatique : courte vidéo de lancement, apports courts, exercices individuels et en binôme sur fiche, mise en commun.
+
+Prérequis :
+- Aucun ; les réponses du 18 décembre servent de point de départ
+
+Objectifs :
+- Comparer des réseaux sociaux
+- Comprendre ce qu'est une identité numérique, et qui la construit
+- Choisir des réglages de confidentialité
+- Expliquer d'où vient l'argent d'un réseau gratuit
+
+Déroulé :
+- Des réseaux, pas un réseau : présentation au tableau ; activité « Quatre réseaux, quatre usages », en binôme
+- Mon identité numérique : présentation au tableau ; activité « L'enquête », en binôme ; activité « Les bons réglages », individuel
+- Qui paie ? : présentation au tableau ; activité « Les comptes de Loopi », en binôme
+- Bilan : activité « Quiz de sortie », individuel ; trace écrite
+
+Compétences et connaissances du programme :
+- RS.1 : Identité numérique, e-réputation, identification, authentification
+- RS.2 : Réseaux sociaux existants
+- RS.3 : Modèle économique des réseaux sociaux
+
+Évaluation par compétences (niveaux : non acquis, en cours, acquis, maîtrisé) :
+- Distinguer des réseaux sociaux par leurs caractéristiques (RS.2)
+- Repérer les traces d'une identité numérique (RS.1)
+- Choisir des réglages qui protègent (RS.2)
+- Expliquer comment un réseau gratuit gagne de l'argent (RS.3)

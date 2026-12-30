@@ -1,0 +1,32 @@
+﻿=== TSTI2D2 (vendredi 15 janvier, après-midi) ===
+Titre de la séance :
+TW Créer un site web pour la journée portes ouvertes — TP 2 : écrire la feuille de style commune et illustrer les pages
+
+Description :
+TW, TP en groupes de trois : recherche d'erreurs dans une feuille CSS, charte graphique, feuille de style commune, images et droits d'auteur, relecture croisée. Compétences observées.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (3 h 00 min) : Première heure à deux par poste : rappels de CSS par la recherche d'erreurs, puis choix de la charte. Deux heures au laboratoire, un poste par élève : feuille de style commune, page personnelle, relecture.
+
+Déroulé :
+- Contextualisation et Système Étudié
+- Mission 1 — Cinq pannes de style
+- Mission 2 — La charte du groupe
+- Mission 3 — Une seule feuille de style
+- Mission 4 — Chacun améliore sa page
+- Mission 5 — Relire la page d'un autre
+- ★ Bonus
+- Bilan et Synthèse des Acquis
+
+Compétences et connaissances du programme :
+- CO4.1 : Décrire une idée, un principe, une solution, un projet en utilisant des outils de représentation adaptés.
+- CO5.1 : S'impliquer dans une démarche de projet menée en groupe.
+- 4.3.5b : Codage dans un langage spécifique. Règles d'écriture (organisation du code, commentaires, documentation, etc.).
+- 4.3.5c : Mise au point.
+
+Évaluation par compétences (niveaux : non acquis, en cours, acquis, maîtrisé) :
+- Trouver et corriger des erreurs de style (4.3.5c)
+- Décider ensemble d'une charte (CO5.1)
+- Écrire une feuille de style commune (4.3.5b)
+- Enrichir sa page (image, bloc mis en forme) (CO4.1)
+- Relire et corriger le code d'un autre (4.3.5c)

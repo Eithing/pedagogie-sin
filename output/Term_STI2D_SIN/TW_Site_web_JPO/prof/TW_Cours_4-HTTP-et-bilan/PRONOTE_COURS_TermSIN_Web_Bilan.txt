@@ -1,0 +1,41 @@
+﻿=== TSTI2D1 (vendredi 22 janvier, 12 h) ===
+Titre de la séance :
+TW Créer un site web pour la journée portes ouvertes — Cours : protocole HTTP, pages dynamiques, bilan de la séquence
+
+Description :
+Quatrième séance web : lecture d'une requête et d'une réponse HTTP, page statique ou dynamique, HTTPS. Puis bilan écrit individuel sur toute la séquence. Compétences observées.
+
+=== TSTI2D2 + TSTI2D3, heure commune (vendredi 22 janvier, 13 h) ===
+Titre de la séance :
+CW Le web en classe commune — Cours : protocole HTTP, pages dynamiques, bilan de la séquence
+
+Description :
+Quatrième séance web, heure commune D2 + D3 : lecture d'une requête et d'une réponse HTTP, page statique ou dynamique, HTTPS. Puis bilan écrit individuel sur toute la séquence. Compétences observées.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : apports courts au tableau et exercices sur table, puis bilan écrit individuel, sans document ni poste informatique.
+
+Prérequis :
+- Cours web 1 à 3
+
+Objectifs :
+- Lire une requête et une réponse HTTP
+- Expliquer ce qu'est une page dynamique
+- Savoir ce que garantit HTTPS, et ce qu'il ne garantit pas
+- Faire le point sur toute la séquence
+
+Déroulé :
+- Derrière la page : présentation au tableau ; activité « Qui a un problème ? », individuel ; activité « Statique ou dynamique ? », individuel ; trace écrite
+- Le bilan : activité « Je fais le point sur la séquence », individuel
+
+Compétences et connaissances du programme :
+- CO4.2 : Décrire le fonctionnement et/ou l'exploitation d'un produit en utilisant l'outil de description le plus pertinent.
+- 2.4.4c : Architecture Client/Serveur.
+- 3.4.3d : Communication au sein d'un réseau : trames TCP/IP, UDP ; sockets ; protocoles FTP, http.
+- 4.3.5b : Codage dans un langage spécifique. Règles d'écriture (organisation du code, commentaires, documentation, etc.).
+- 4.3.5c : Mise au point.
+
+Évaluation par compétences (niveaux : non acquis, en cours, acquis, maîtrisé) :
+- Décrire le dialogue entre le client et le serveur (2.4.4c)
+- Lire le code d'une page et corriger ses erreurs (4.3.5c)
+- Écrire une page HTML et son style (4.3.5b)

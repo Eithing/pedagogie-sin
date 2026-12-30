@@ -426,7 +426,9 @@
     "2nde_SNT/S3_Reseaux_sociaux/slides/S3_Cours_Python-1-Variables/COURS_SNT_Python_Variables.html",
     "2nde_SNT/S3_Reseaux_sociaux/slides/S3_Cours_Python-1-Variables/SLIDES_COURS_SNT_Python_Variables.pdf",
     "2nde_SNT/S3_Reseaux_sociaux/prof/S3_Cours_Python-1-Variables/PRONOTE_COURS_SNT_Python_Variables.txt",
-    "2nde_SNT/S3_Reseaux_sociaux/prof/S3_Cours_Python-1-Variables/GRILLE_COURS_SNT_Python_Variables.xlsx"
+    "2nde_SNT/S3_Reseaux_sociaux/prof/S3_Cours_Python-1-Variables/GRILLE_COURS_SNT_Python_Variables.xlsx",
+    "2nde_SNT/S3_Reseaux_sociaux/eleve/S3_Cours_Python-1-Variables/compteur_abonnes.py",
+    "2nde_SNT/S3_Reseaux_sociaux/eleve/S3_Cours_Python-1-Variables/atelier_python_variables.html"
   ],
   "sources/cours/COURS_TermSIN_Conditions_Parking.md": [
     "Term_STI2D_SIN/T2_Programmer_un_uC/eleve/T2_Cours_Panneau-du-parking/ELEVE_COURS_TermSIN_Conditions_Parking.pdf",
@@ -503,5 +505,119 @@
     "2nde_SNT/S3_Reseaux_sociaux/slides/S3_Cours_Pistes-de-reflexion/COURS_SNT_RS_Pistes_Reflexion.html",
     "2nde_SNT/S3_Reseaux_sociaux/slides/S3_Cours_Pistes-de-reflexion/SLIDES_COURS_SNT_RS_Pistes_Reflexion.pdf",
     "2nde_SNT/S3_Reseaux_sociaux/prof/S3_Cours_Pistes-de-reflexion/PRONOTE_COURS_SNT_RS_Pistes_Reflexion.txt"
+  ],
+  "sources/cours/COURS_SNT_Python_Listes.md": [
+    "2nde_SNT/S3_Reseaux_sociaux/eleve/S3_Cours_Python-2-Listes/ELEVE_COURS_SNT_Python_Listes.pdf",
+    "2nde_SNT/S3_Reseaux_sociaux/prof/S3_Cours_Python-2-Listes/PROF_COURS_SNT_Python_Listes.pdf",
+    "2nde_SNT/S3_Reseaux_sociaux/prof/S3_Cours_Python-2-Listes/DEROULE_COURS_SNT_Python_Listes.pdf",
+    "2nde_SNT/S3_Reseaux_sociaux/slides/S3_Cours_Python-2-Listes/COURS_SNT_Python_Listes.html",
+    "2nde_SNT/S3_Reseaux_sociaux/slides/S3_Cours_Python-2-Listes/SLIDES_COURS_SNT_Python_Listes.pdf",
+    "2nde_SNT/S3_Reseaux_sociaux/prof/S3_Cours_Python-2-Listes/PRONOTE_COURS_SNT_Python_Listes.txt",
+    "2nde_SNT/S3_Reseaux_sociaux/prof/S3_Cours_Python-2-Listes/GRILLE_COURS_SNT_Python_Listes.xlsx",
+    "2nde_SNT/S3_Reseaux_sociaux/eleve/S3_Cours_Python-2-Listes/liste_amis.py",
+    "2nde_SNT/S3_Reseaux_sociaux/eleve/S3_Cours_Python-2-Listes/atelier_python_listes.html"
+  ],
+  "sources/cours/COURS_SNT_RS_Cyberviolence.md": [
+    "2nde_SNT/S3_Reseaux_sociaux/eleve/S3_Cours_3-Cyberviolence/ELEVE_COURS_SNT_RS_Cyberviolence.pdf",
+    "2nde_SNT/S3_Reseaux_sociaux/prof/S3_Cours_3-Cyberviolence/PROF_COURS_SNT_RS_Cyberviolence.pdf",
+    "2nde_SNT/S3_Reseaux_sociaux/prof/S3_Cours_3-Cyberviolence/DEROULE_COURS_SNT_RS_Cyberviolence.pdf",
+    "2nde_SNT/S3_Reseaux_sociaux/slides/S3_Cours_3-Cyberviolence/COURS_SNT_RS_Cyberviolence.html",
+    "2nde_SNT/S3_Reseaux_sociaux/slides/S3_Cours_3-Cyberviolence/SLIDES_COURS_SNT_RS_Cyberviolence.pdf",
+    "2nde_SNT/S3_Reseaux_sociaux/prof/S3_Cours_3-Cyberviolence/PRONOTE_COURS_SNT_RS_Cyberviolence.txt",
+    "2nde_SNT/S3_Reseaux_sociaux/prof/S3_Cours_3-Cyberviolence/GRILLE_COURS_SNT_RS_Cyberviolence.xlsx"
+  ],
+  "sources/cours/COURS_SNT_RS_Identite.md": [
+    "2nde_SNT/S3_Reseaux_sociaux/eleve/S3_Cours_1-Identite-numerique/ELEVE_COURS_SNT_RS_Identite.pdf",
+    "2nde_SNT/S3_Reseaux_sociaux/prof/S3_Cours_1-Identite-numerique/PROF_COURS_SNT_RS_Identite.pdf",
+    "2nde_SNT/S3_Reseaux_sociaux/prof/S3_Cours_1-Identite-numerique/DEROULE_COURS_SNT_RS_Identite.pdf",
+    "2nde_SNT/S3_Reseaux_sociaux/slides/S3_Cours_1-Identite-numerique/COURS_SNT_RS_Identite.html",
+    "2nde_SNT/S3_Reseaux_sociaux/slides/S3_Cours_1-Identite-numerique/SLIDES_COURS_SNT_RS_Identite.pdf",
+    "2nde_SNT/S3_Reseaux_sociaux/prof/S3_Cours_1-Identite-numerique/PRONOTE_COURS_SNT_RS_Identite.txt",
+    "2nde_SNT/S3_Reseaux_sociaux/prof/S3_Cours_1-Identite-numerique/GRILLE_COURS_SNT_RS_Identite.xlsx"
+  ],
+  "sources/cours/COURS_SNT_RS_Petit_Monde.md": [
+    "2nde_SNT/S3_Reseaux_sociaux/eleve/S3_Cours_2-Petit-monde-et-graphes/ELEVE_COURS_SNT_RS_Petit_Monde.pdf",
+    "2nde_SNT/S3_Reseaux_sociaux/prof/S3_Cours_2-Petit-monde-et-graphes/PROF_COURS_SNT_RS_Petit_Monde.pdf",
+    "2nde_SNT/S3_Reseaux_sociaux/prof/S3_Cours_2-Petit-monde-et-graphes/DEROULE_COURS_SNT_RS_Petit_Monde.pdf",
+    "2nde_SNT/S3_Reseaux_sociaux/slides/S3_Cours_2-Petit-monde-et-graphes/COURS_SNT_RS_Petit_Monde.html",
+    "2nde_SNT/S3_Reseaux_sociaux/slides/S3_Cours_2-Petit-monde-et-graphes/SLIDES_COURS_SNT_RS_Petit_Monde.pdf",
+    "2nde_SNT/S3_Reseaux_sociaux/prof/S3_Cours_2-Petit-monde-et-graphes/PRONOTE_COURS_SNT_RS_Petit_Monde.txt",
+    "2nde_SNT/S3_Reseaux_sociaux/prof/S3_Cours_2-Petit-monde-et-graphes/GRILLE_COURS_SNT_RS_Petit_Monde.xlsx"
+  ],
+  "sources/cours/COURS_TermSIN_Web_Bilan.md": [
+    "Term_STI2D_SIN/TW_Site_web_JPO/eleve/TW_Cours_4-HTTP-et-bilan/ELEVE_COURS_TermSIN_Web_Bilan.pdf",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_Cours_4-HTTP-et-bilan/PROF_COURS_TermSIN_Web_Bilan.pdf",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_Cours_4-HTTP-et-bilan/DEROULE_COURS_TermSIN_Web_Bilan.pdf",
+    "Term_STI2D_SIN/TW_Site_web_JPO/slides/TW_Cours_4-HTTP-et-bilan/COURS_TermSIN_Web_Bilan.html",
+    "Term_STI2D_SIN/TW_Site_web_JPO/slides/TW_Cours_4-HTTP-et-bilan/SLIDES_COURS_TermSIN_Web_Bilan.pdf",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_Cours_4-HTTP-et-bilan/PRONOTE_COURS_TermSIN_Web_Bilan.txt",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_Cours_4-HTTP-et-bilan/GRILLE_COURS_TermSIN_Web_Bilan.xlsx"
+  ],
+  "sources/cours/COURS_TermSIN_Web_Structure.md": [
+    "Term_STI2D_SIN/TW_Site_web_JPO/eleve/TW_Cours_2-Structurer-un-site/ELEVE_COURS_TermSIN_Web_Structure.pdf",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_Cours_2-Structurer-un-site/PROF_COURS_TermSIN_Web_Structure.pdf",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_Cours_2-Structurer-un-site/DEROULE_COURS_TermSIN_Web_Structure.pdf",
+    "Term_STI2D_SIN/TW_Site_web_JPO/slides/TW_Cours_2-Structurer-un-site/COURS_TermSIN_Web_Structure.html",
+    "Term_STI2D_SIN/TW_Site_web_JPO/slides/TW_Cours_2-Structurer-un-site/SLIDES_COURS_TermSIN_Web_Structure.pdf",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_Cours_2-Structurer-un-site/PRONOTE_COURS_TermSIN_Web_Structure.txt",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_Cours_2-Structurer-un-site/GRILLE_COURS_TermSIN_Web_Structure.xlsx",
+    "Term_STI2D_SIN/TW_Site_web_JPO/eleve/TW_Cours_2-Structurer-un-site/atelier_site_tournoi.html"
+  ],
+  "sources/cours/COURS_TermSIN_Web_Style.md": [
+    "Term_STI2D_SIN/TW_Site_web_JPO/eleve/TW_Cours_3-Mettre-en-forme/ELEVE_COURS_TermSIN_Web_Style.pdf",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_Cours_3-Mettre-en-forme/PROF_COURS_TermSIN_Web_Style.pdf",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_Cours_3-Mettre-en-forme/DEROULE_COURS_TermSIN_Web_Style.pdf",
+    "Term_STI2D_SIN/TW_Site_web_JPO/slides/TW_Cours_3-Mettre-en-forme/COURS_TermSIN_Web_Style.html",
+    "Term_STI2D_SIN/TW_Site_web_JPO/slides/TW_Cours_3-Mettre-en-forme/SLIDES_COURS_TermSIN_Web_Style.pdf",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_Cours_3-Mettre-en-forme/PRONOTE_COURS_TermSIN_Web_Style.txt",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_Cours_3-Mettre-en-forme/GRILLE_COURS_TermSIN_Web_Style.xlsx",
+    "Term_STI2D_SIN/TW_Site_web_JPO/eleve/TW_Cours_3-Mettre-en-forme/atelier_style_salon.html"
+  ],
+  "sources/revision/REVISION_SNT_RS_Ressources.md": [
+    "2nde_SNT/S3_Reseaux_sociaux/eleve/S3_revision_Dossier-ressources/REVISION_SNT_RS_Ressources.pdf",
+    "2nde_SNT/S3_Reseaux_sociaux/prof/S3_revision_Dossier-ressources/PRONOTE_REVISION_SNT_RS_Ressources.txt"
+  ],
+  "sources/sequence/SEQUENCE_SNT_RS.md": [
+    "2nde_SNT/S3_Reseaux_sociaux/prof/S3_Sequence_Reseaux-sociaux/SEQUENCE_SNT_RS.pdf"
+  ],
+  "sources/tp/TP_TermSIN_Web_D2_Concevoir.md": [
+    "Term_STI2D_SIN/TW_Site_web_JPO/eleve/TW_TP_D2-Site-1-Concevoir/ELEVE_TP_TermSIN_Web_D2_Concevoir.pdf",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_TP_D2-Site-1-Concevoir/PROF_TP_TermSIN_Web_D2_Concevoir.pdf",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_TP_D2-Site-1-Concevoir/PRONOTE_TP_TermSIN_Web_D2_Concevoir.txt",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_TP_D2-Site-1-Concevoir/GRILLE_TP_TermSIN_Web_D2_Concevoir.xlsx",
+    "Term_STI2D_SIN/TW_Site_web_JPO/eleve/TW_TP_D2-Site-1-Concevoir/atelier_site_groupe.html"
+  ],
+  "sources/tp/TP_TermSIN_Web_D2_Construire.md": [
+    "Term_STI2D_SIN/TW_Site_web_JPO/eleve/TW_TP_D2-Site-2-Construire/ELEVE_TP_TermSIN_Web_D2_Construire.pdf",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_TP_D2-Site-2-Construire/PROF_TP_TermSIN_Web_D2_Construire.pdf",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_TP_D2-Site-2-Construire/PRONOTE_TP_TermSIN_Web_D2_Construire.txt",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_TP_D2-Site-2-Construire/GRILLE_TP_TermSIN_Web_D2_Construire.xlsx",
+    "Term_STI2D_SIN/TW_Site_web_JPO/eleve/TW_TP_D2-Site-2-Construire/atelier_css_pannes.html"
+  ],
+  "sources/tp/TP_TermSIN_Web_D2_Verifier.md": [
+    "Term_STI2D_SIN/TW_Site_web_JPO/eleve/TW_TP_D2-Site-3-Verifier/ELEVE_TP_TermSIN_Web_D2_Verifier.pdf",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_TP_D2-Site-3-Verifier/PROF_TP_TermSIN_Web_D2_Verifier.pdf",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_TP_D2-Site-3-Verifier/PRONOTE_TP_TermSIN_Web_D2_Verifier.txt",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_TP_D2-Site-3-Verifier/GRILLE_TP_TermSIN_Web_D2_Verifier.xlsx",
+    "Term_STI2D_SIN/TW_Site_web_JPO/eleve/TW_TP_D2-Site-3-Verifier/atelier_bouton_visiteur.html"
+  ],
+  "sources/tp/TP_TermSIN_Web_D3_Contenu.md": [
+    "Term_STI2D_SIN/TW_Site_web_JPO/eleve/TW_TP_D3-Page-1-Contenu/ELEVE_TP_TermSIN_Web_D3_Contenu.pdf",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_TP_D3-Page-1-Contenu/PROF_TP_TermSIN_Web_D3_Contenu.pdf",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_TP_D3-Page-1-Contenu/PRONOTE_TP_TermSIN_Web_D3_Contenu.txt",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_TP_D3-Page-1-Contenu/GRILLE_TP_TermSIN_Web_D3_Contenu.xlsx",
+    "Term_STI2D_SIN/TW_Site_web_JPO/eleve/TW_TP_D3-Page-1-Contenu/atelier_ma_page.html"
+  ],
+  "sources/tp/TP_TermSIN_Web_D3_Pages.md": [
+    "Term_STI2D_SIN/TW_Site_web_JPO/eleve/TW_TP_D3-Page-2-Pages-reliees/ELEVE_TP_TermSIN_Web_D3_Pages.pdf",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_TP_D3-Page-2-Pages-reliees/PROF_TP_TermSIN_Web_D3_Pages.pdf",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_TP_D3-Page-2-Pages-reliees/PRONOTE_TP_TermSIN_Web_D3_Pages.txt",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_TP_D3-Page-2-Pages-reliees/GRILLE_TP_TermSIN_Web_D3_Pages.xlsx"
+  ],
+  "sources/tp/TP_TermSIN_Web_D3_Style.md": [
+    "Term_STI2D_SIN/TW_Site_web_JPO/eleve/TW_TP_D3-Page-3-Style/ELEVE_TP_TermSIN_Web_D3_Style.pdf",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_TP_D3-Page-3-Style/PROF_TP_TermSIN_Web_D3_Style.pdf",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_TP_D3-Page-3-Style/PRONOTE_TP_TermSIN_Web_D3_Style.txt",
+    "Term_STI2D_SIN/TW_Site_web_JPO/prof/TW_TP_D3-Page-3-Style/GRILLE_TP_TermSIN_Web_D3_Style.xlsx"
   ]
 }

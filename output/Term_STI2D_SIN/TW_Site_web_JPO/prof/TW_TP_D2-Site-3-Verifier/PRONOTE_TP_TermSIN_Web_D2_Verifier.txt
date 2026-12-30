@@ -1,0 +1,31 @@
+﻿=== TSTI2D2 (vendredi 22 janvier, après-midi) ===
+Titre de la séance :
+TW Créer un site web pour la journée portes ouvertes — TP 3 : ajouter une interaction, tester le site, présenter
+
+Description :
+TW, TP en groupes de trois : interaction en JavaScript (événement clic, condition), test du site par un autre groupe avec un protocole, corrections, présentation orale. Compétences observées.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (3 h 00 min) : Première heure à deux par poste : rappels de JavaScript sur un programme court. Deux heures au laboratoire, un poste par élève : tests croisés entre groupes, corrections, puis présentation orale de trois minutes par groupe.
+
+Déroulé :
+- Contextualisation et Système Étudié
+- Mission 1 — Un bouton qui répond
+- Mission 2 — Tester le site d'un autre groupe
+- Mission 3 — Corriger votre site
+- Mission 4 — Le bouton sur ma page
+- Mission 5 — Trois minutes pour convaincre
+- Bilan et Synthèse des Acquis
+
+Compétences et connaissances du programme :
+- CO4.3 : Présenter de manière argumentée des démarches, des résultats, y compris dans une langue étrangère.
+- CO5.1 : S'impliquer dans une démarche de projet menée en groupe.
+- CO5.8-SIN2 : Concevoir — Rechercher et écrire l'algorithme de fonctionnement puis programmer la réponse logicielle relative au traitement d'une problématique posée.
+- 4.3.5b : Codage dans un langage spécifique. Règles d'écriture (organisation du code, commentaires, documentation, etc.).
+- 4.3.5c : Mise au point.
+
+Évaluation par compétences (niveaux : non acquis, en cours, acquis, maîtrisé) :
+- Programmer une réaction à un clic (CO5.8-SIN2)
+- Tester un site avec méthode (4.3.5c)
+- Corriger à partir d'un rapport de test (4.3.5b)
+- Présenter son travail et ses choix (CO4.3)

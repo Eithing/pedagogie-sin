@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" font-family="Calibri, Arial, sans-serif" font-size="15">
+<defs><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#ea580c"/></marker><marker id="v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#15803d"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#475569"/></marker></defs>
+<rect x="0" y="0" width="760" height="260" rx="0" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="20" y="34" font-size="21" font-weight="bold" font-family="Consolas, monospace" fill="#1e293b" xml:space="preserve">amis = ["Lea", "Tom", "Ines"]</text>
+<text x="20" y="96" font-size="20" font-weight="bold" font-family="Consolas, monospace" fill="#0d9488" xml:space="preserve">amis</text>
+<line x1="76" y1="90" x2="116" y2="90" stroke="#475569" stroke-width="2.5" marker-end="url(#g)"/>
+<rect x="124" y="62" width="112" height="54" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="3"/>
+<text x="180" y="96" font-size="20" text-anchor="middle" font-weight="bold" font-family="Consolas, monospace" fill="#1e293b" xml:space="preserve">"Lea"</text>
+<text x="180" y="140" font-size="17" text-anchor="middle" font-weight="bold" fill="#9a3412">n° 0</text>
+<rect x="244" y="62" width="112" height="54" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="3"/>
+<text x="300" y="96" font-size="20" text-anchor="middle" font-weight="bold" font-family="Consolas, monospace" fill="#1e293b" xml:space="preserve">"Tom"</text>
+<text x="300" y="140" font-size="17" text-anchor="middle" font-weight="bold" fill="#9a3412">n° 1</text>
+<rect x="364" y="62" width="112" height="54" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="3"/>
+<text x="420" y="96" font-size="20" text-anchor="middle" font-weight="bold" font-family="Consolas, monospace" fill="#1e293b" xml:space="preserve">"Ines"</text>
+<text x="420" y="140" font-size="17" text-anchor="middle" font-weight="bold" fill="#9a3412">n° 2</text>
+<text x="500" y="84" font-size="17" fill="#1e293b">Une seule variable,</text>
+<text x="500" y="106" font-size="17" fill="#1e293b">plusieurs cases.</text>
+<text x="500" y="138" font-size="17" font-weight="bold" fill="#9a3412">On compte à partir de 0 !</text>
+<line x1="20" y1="160" x2="740" y2="160" stroke="#cbd5e1" stroke-width="2"/>
+<text x="20" y="192" font-size="18" font-weight="bold" font-family="Consolas, monospace" fill="#1e293b" xml:space="preserve">amis[0]</text>
+<text x="150" y="192" font-size="17" fill="#1e293b">la première case : Lea</text>
+<text x="20" y="220" font-size="18" font-weight="bold" font-family="Consolas, monospace" fill="#1e293b" xml:space="preserve">amis[2]</text>
+<text x="150" y="220" font-size="17" fill="#1e293b">la case n° 2 : Ines</text>
+<text x="20" y="248" font-size="18" font-weight="bold" font-family="Consolas, monospace" fill="#b91c1c" xml:space="preserve">amis[3]</text>
+<text x="150" y="248" font-size="17" fill="#b91c1c">n'existe pas : IndexError</text>
+<text x="420" y="192" font-size="18" font-weight="bold" font-family="Consolas, monospace" fill="#1e293b" xml:space="preserve">len(amis)</text>
+<text x="560" y="192" font-size="17" fill="#1e293b">combien de cases : 3</text>
+<text x="420" y="220" font-size="18" font-weight="bold" font-family="Consolas, monospace" fill="#1e293b" xml:space="preserve">amis.append("Sam")</text>
+<text x="420" y="246" font-size="17" fill="#1e293b">ajoute une case à la fin</text>
+</svg>

@@ -150,13 +150,13 @@ sequences:
     competences: [CO4.1, CO4.3, CO5.1]
     activites:
       socle:
-        - "D1 (vendredi, 1 h) : cours / TD sur table, le même que l'heure commune (HTML, CSS, client / serveur), dès le 18 décembre ; TP site web le jeudi avec la tutrice, à partir de la rentrée"
-        - "D3 (mardi, 1 h) : TP / TD allégé, même sujet que D2, une page au lieu d'un site"
+        - "D1 (vendredi, 1 h) : le même cours que l'heure commune (HTML, CSS, client / serveur), dès le 18 décembre ; TP site web le jeudi avec la tutrice, à partir de la rentrée"
+        - "D3 (mardi, 1 h) : un petit site personnel en trois TP, chacun réinvestit le cours du vendredi précédent"
         - "Sujets proposés : Baggio asso solidarité, asso sport, MDL, spécialité STI2D, soutien scolaire (jeu ludique), résultats du bac, poursuite d'études, une autre passion, semaine de l'orientation"
       approfondissement:
-        - "D2 (vendredi après-midi) : TP site web en groupes, 3 séances à partir de janvier, pages présentées à la journée portes ouvertes"
+        - "D2 (vendredi après-midi) : TP site web en groupes, 3 séances (concevoir, construire, vérifier et présenter), pages présentées à la journée portes ouvertes"
     outils: [éditeur de texte, navigateur, outils de développement (F12)]
-    evaluation: "Pages évaluées sur grille de compétences (structure HTML, mise en forme CSS, contenu, présentation orale à la JPO). Grille à construire, si possible commune aux trois classes."
+    evaluation: "Compétences observées à chaque TP, élève par élève sur le poste, et présentation orale à la dernière séance."
     note: "**Plan du 14 décembre, ouvert au changement.** À définir : date de la journée portes ouvertes ; où les pages seront hébergées et montrées (postes du labo, serveur du lycée) ; droit à l'image et validation du contenu par chaque association."
 
   - id: TR
@@ -194,17 +194,17 @@ sequences:
     evaluation: "TP noté au format de l'épreuve (D2)."
 
   - id: GO
-    titre: Préparer le grand oral à partir du projet
+    titre: Préparer le grand oral
     court: Grand oral
     couleur: "#9333ea"
-    problematique: Comment transformer son projet en une question à défendre seul, à l'oral, en quelques minutes ?
+    problematique: Comment transformer un travail de l'année en une question à défendre seul, à l'oral, en quelques minutes ?
     programme: [6.3b]
     competences: [CO4.3]
     activites:
       socle:
         - "Choisir une question, construire un plan, s'entraîner à l'oral (D2, 1 séance)"
     evaluation: Formative.
-    note: "**À définir** : la date (pas de place avant les vacances d'hiver) et le lien avec le projet de 72 h."
+    note: "**À définir** : la date (pas de place avant les vacances d'hiver) et le travail sur lequel s'appuyer."
 
   - id: CW
     titre: "Le web en classe commune : HTML, CSS, client / serveur"
@@ -216,11 +216,11 @@ sequences:
     competences: [CO4.2, CO3.2]
     activites:
       socle:
-        - "Sur table, sans PC : cours et TD courts, exposé au tableau avec schémas puis petites activités (format du 4 décembre) ; premier cours le 18 décembre, le même que pour les D1"
+        - "Quatre cours, les mêmes que pour les D1 : première page (18 décembre, sur table), structurer un site (8 janvier, sur poste), mettre en forme (15 janvier, sur poste), HTTP et bilan (22 janvier, sur table)"
         - "Client / serveur, requête et réponse HTTP, URL"
         - "Lire et écrire du HTML (balises, structure d'une page), mettre en forme avec CSS (sélecteurs, propriétés)"
-    evaluation: "Fiche d'activités notée par compétences le 18 décembre, bilan noté le 22 janvier."
-    ressources: [COURS_TermSIN_Web_PremierePage, REVISION_TermSIN_Web_Ressources, SEQUENCE_TermSIN_Web]
+    evaluation: "Fiche d'activités notée par compétences le 18 décembre ; compétences observées ensuite, bilan écrit individuel le 22 janvier."
+    ressources: [COURS_TermSIN_Web_PremierePage, COURS_TermSIN_Web_Structure, COURS_TermSIN_Web_Style, COURS_TermSIN_Web_Bilan, REVISION_TermSIN_Web_Ressources, SEQUENCE_TermSIN_Web]
 
   - id: CR
     titre: "Le réseau en classe commune : OSI, IPv4, IPv6"
@@ -492,7 +492,7 @@ pistes_partagees:
     sequences:
       - { ref: C0, semaines: 7, etat: fait, fin: 2026-10-16 }
       - { ref: C1, semaines: 7, etat: fait, debut: 2026-11-06, fin: 2026-12-04 }
-      - { ref: CW, semaines: 4 }
+      - { ref: CW, semaines: 4, etat: en-cours, debut: 2026-12-18 }
       - { ref: CR, semaines: 2 }
       - { ref: CB, semaines: 2 }
       - { ref: C3, semaines: 6 }

@@ -1,0 +1,28 @@
+﻿=== TSTI2D3 (mardi 12 janvier) ===
+Titre de la séance :
+TW Créer un site web pour la journée portes ouvertes — TP 2 : structurer une page et relier deux pages
+
+Description :
+TW, TP sur poste : ranger le contenu dans header, nav, main et footer, créer une deuxième page, relier les pages par un menu, diagnostiquer une erreur 404. Compétences observées.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : TP individuel ou en binôme sur poste informatique, éditeur de site hors ligne. Mise en pratique du cours du 8 janvier.
+
+Déroulé :
+- Contextualisation et Système Étudié
+- Mission 1 — Quatre zones
+- Mission 2 — La deuxième page
+- Mission 3 — Un lien vers l'extérieur
+- Mission 4 — La panne
+- Bilan et Synthèse des Acquis
+
+Compétences et connaissances du programme :
+- CO3.2 : Identifier et caractériser l'agencement matériel et/ou logiciel d'un produit.
+- 2.4.4c : Architecture Client/Serveur.
+- 4.3.5b : Codage dans un langage spécifique. Règles d'écriture (organisation du code, commentaires, documentation, etc.).
+- 4.3.5c : Mise au point.
+
+Évaluation par compétences (niveaux : non acquis, en cours, acquis, maîtrisé) :
+- Ranger le contenu dans les bonnes zones (CO3.2)
+- Créer une page et la relier (4.3.5b)
+- Diagnostiquer une erreur 404 (4.3.5c)

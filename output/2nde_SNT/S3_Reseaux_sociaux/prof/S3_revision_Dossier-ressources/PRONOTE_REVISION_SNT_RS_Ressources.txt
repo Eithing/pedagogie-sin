@@ -1,0 +1,5 @@
+﻿Titre de la séance :
+S3 Les réseaux sociaux — Dossier ressources : rappels de cours, graphes, Python, aide
+
+Description :
+S3 : dossier de rappels et d'aide pour tout le thème (identité numérique, modèle économique, graphes, cyberviolence, variables et listes en Python), avec vidéos et liens. Non noté.

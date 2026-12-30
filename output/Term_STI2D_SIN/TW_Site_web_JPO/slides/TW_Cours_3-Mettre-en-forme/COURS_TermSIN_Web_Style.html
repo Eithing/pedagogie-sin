@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mettre en forme : classes, boîtes et lisibilité — Diapos</title>
+
+<style>
+pre code.hljs{display:block;overflow-x:auto;padding:1em}code.hljs{padding:3px 5px}/*!
+  Theme: GitHub
+  Description: Light theme as seen on github.com
+  Author: github.com
+  Maintainer: @Hirse
+  Updated: 2021-05-15
+
+  Outdated base version: https://github.com/primer/github-syntax-light
+  Current colors taken from GitHub's CSS
+*/.hljs{color:#24292e;background:#fff}.hljs-doctag,.hljs-keyword,.hljs-meta .hljs-keyword,.hljs-template-tag,.hljs-template-variable,.hljs-type,.hljs-variable.language_{color:#d73a49}.hljs-title,.hljs-title.class_,.hljs-title.class_.inherited__,.hljs-title.function_{color:#6f42c1}.hljs-attr,.hljs-attribute,.hljs-literal,.hljs-meta,.hljs-number,.hljs-operator,.hljs-selector-attr,.hljs-selector-class,.hljs-selector-id,.hljs-variable{color:#005cc5}.hljs-meta .hljs-string,.hljs-regexp,.hljs-string{color:#032f62}.hljs-built_in,.hljs-symbol{color:#e36209}.hljs-code,.hljs-comment,.hljs-formula{color:#6a737d}.hljs-name,.hljs-quote,.hljs-selector-pseudo,.hljs-selector-tag{color:#22863a}.hljs-subst{color:#24292e}.hljs-section{color:#005cc5;font-weight:700}.hljs-bullet{color:#735c0f}.hljs-emphasis{color:#24292e;font-style:italic}.hljs-strong{color:#24292e;font-weight:700}.hljs-addition{color:#22863a;background-color:#f0fff4}.hljs-deletion{color:#b31d28;background-color:#ffeef0}
+</style>
+
+
+
+
+
+<style>
+/* ==========================================================================
+   Feuille de style des documents SIN (aperçu HTML + PDF A4)
+   Mise en page sobre de fiche de cours : texte noir, cadres fins, peu de couleur.
+   --accent est fourni par la chaîne selon le niveau (pipeline.config.json > themes) ;
+   il ne sert qu'aux filets et à quelques repères.
+   ========================================================================== */
+
+:root {
+  --accent: #2563eb;
+  --texte: #1a1a1a;
+  --texte-doux: #5c5c5c;
+  --bordure: #9a9a9a;
+  --filet: #c8c8c8;
+  --fond-code: #f4f4f4;
+  --ligne-reponse: #bdbdbd;
+  --pas-ligne: 8mm;
+  --activite: #b45309;
+  --retenir: #1d6b38;
+  --violet: #5b3e96;
+}
+
+body {
+  --accent-fonce: color-mix(in srgb, var(--accent) 70%, black);
+  --accent-pale: color-mix(in srgb, var(--accent) 6%, white);
+  --accent-doux: color-mix(in srgb, var(--accent) 22%, white);
+  --activite-pale: color-mix(in srgb, var(--activite) 6%, white);
+  --retenir-pale: color-mix(in srgb, var(--retenir) 6%, white);
+  --violet-pale: color-mix(in srgb, var(--violet) 6%, white);
+  counter-reset: figure;
+}
+
+html { background: #e5e5e5; }
+
+body.document {
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-size: 11pt;
+  line-height: 1.4;
+  color: var(--texte);
+  background: #fff;
+  max-width: 180mm;
+  margin: 0 auto;
+  padding: 12mm 15mm;
+  box-sizing: border-box;
+}
+
+@media print {
+  html { background: none; }
+  body.document { max-width: none; margin: 0; padding: 0; }
+}
+
+/* ---------- Cartouche généré depuis le front matter ---------- */
+.doc-entete {
+  border: 1px solid var(--texte);
+  padding: 8px 12px 10px;
+  margin-bottom: 16px;
+}
+.doc-entete.avec-illustration {
+  display: grid;
+  grid-template-columns: 1fr 40mm;
+  column-gap: 14px;
+}
+.doc-entete.avec-illustration > .doc-identite,
+.doc-entete.avec-illustration > .doc-corrige { grid-column: 1 / -1; }
+.doc-illustration { width: 100%; max-height: 34mm; object-fit: contain; align-self: center; }
+.doc-bandeau {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 9.5pt;
+  color: var(--texte-doux);
+  border-bottom: 1px solid var(--filet);
+  padding-bottom: 3px;
+}
+.doc-type { color: var(--texte); font-weight: 700; }
+.doc-titre {
+  font-size: 16pt;
+  line-height: 1.2;
+  color: #000;
+  margin: 8px 0 4px;
+}
+.doc-accroche { margin: 0 0 6px; font-style: italic; color: var(--texte-doux); }
+.doc-meta { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 0; font-size: 9.5pt; color: var(--texte-doux); }
+.doc-meta div { display: flex; gap: 5px; }
+.doc-meta dt { font-weight: 700; color: var(--texte); }
+.doc-meta dt::after { content: ' :'; }
+.doc-meta dd { margin: 0; }
+.doc-identite {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.6fr 0.6fr auto;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 10pt;
+}
+.champ { border-bottom: 1px dotted var(--texte); padding-top: 12px; }
+.champ span::after { content: ' :'; }
+.doc-note {
+  border: 1px solid var(--texte);
+  min-width: 26mm;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 4px 6px;
+  font-weight: 700;
+}
+.doc-corrige {
+  margin-top: 8px;
+  padding-top: 5px;
+  border-top: 1px solid var(--filet);
+  color: var(--retenir);
+  font-weight: 700;
+  font-size: 10pt;
+}
+
+/* ---------- Titres ---------- */
+.document h1, .document h2, .document h3, .document h4 { break-after: avoid; }
+.document h2 {
+  font-size: 13pt;
+  color: #000;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--texte);
+  margin: 20px 0 8px;
+}
+.document h3 {
+  font-size: 11.5pt;
+  color: #000;
+  margin: 16px 0 6px;
+}
+.document h4 { font-size: 11pt; margin: 12px 0 4px; }
+hr { border: none; border-top: 1px solid var(--filet); margin: 16px 0; }
+.document p, .document ul, .document ol { margin: 5px 0; }
+blockquote {
+  margin: 8px 0;
+  padding: 2px 12px;
+  border-left: 2px solid var(--bordure);
+  font-style: italic;
+}
+.act-meta { color: var(--texte-doux); font-style: italic; font-size: 10pt; margin-top: -4px !important; break-after: avoid; }
+
+/* ---------- Questions ---------- */
+/* Une question reste sur la même page que sa zone de réponse (élève) ou son corrigé (prof). */
+.question {
+  margin: 12px 0 4px;
+  break-inside: avoid;
+}
+.bloc-question { break-inside: avoid; }
+.question-titre {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-weight: 700;
+  color: #000;
+  break-after: avoid;
+}
+.question-points { font-weight: 400; font-size: 10pt; color: var(--texte-doux); }
+.question-points::before { content: '('; }
+.question-points::after { content: ')'; }
+.points-masques .question-points { display: none; }
+.variante-eleve .act-duree { display: none; }
+.question-corps > :first-child { margin-top: 1px; }
+
+/* ---------- Corrigé (version prof) ---------- */
+.reponse {
+  margin: 4px 0 12px;
+  border: 1px solid var(--retenir);
+  padding: 3px 10px 6px;
+  color: #10361d;
+  break-inside: avoid;
+}
+.reponse-titre, .note-prof > header, .note-dire > header, .encadre > header,
+.contexte > header, .problematique > header, .retenir > header {
+  font-size: 10pt;
+  font-weight: 700;
+}
+.reponse-titre { color: var(--retenir); }
+.reponse-titre::after { content: ' :'; }
+.reponse pre.hljs { background: #fff; }
+
+/* ---------- Zone de réponse (version élève) ---------- */
+.zone-reponse {
+  margin: 2px 0 12px;
+  break-inside: avoid;
+}
+.ligne-reponse {
+  height: var(--pas-ligne);
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--ligne-reponse);
+}
+
+/* ---------- Encadrés ---------- */
+.note-prof, .note-dire, .encadre, .problematique {
+  margin: 10px 0;
+  padding: 4px 10px 6px;
+  border: 1px solid var(--bordure);
+  break-inside: avoid;
+}
+.note-prof > header, .note-dire > header, .encadre > header { color: #000; }
+.note-prof { border-color: var(--violet); }
+.note-prof > header { color: var(--violet); }
+.encadre-attention { border-color: var(--activite); }
+.encadre-attention > header { color: var(--activite); }
+
+.contexte {
+  margin: 10px 0;
+  border: 1px solid var(--texte);
+  padding: 4px 10px 8px;
+  break-inside: avoid;
+}
+.contexte > header { color: #000; }
+.contexte-corps::after { content: ''; display: block; clear: both; }
+.contexte-corps p:has(> img:only-child) { float: right; width: 40%; margin: 2px 0 6px 14px; }
+
+.problematique {
+  border-width: 1px 0;
+  border-color: var(--texte);
+  padding: 6px 2px;
+  font-style: italic;
+}
+.problematique > header { font-style: normal; }
+
+.retenir {
+  margin: 14px 0;
+  border: 1.5px solid var(--texte);
+  padding: 4px 12px 8px;
+  break-inside: avoid;
+}
+.retenir > header {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-bottom: 2px;
+}
+
+.doc-ressource {
+  margin: 10px 0;
+  border: 1px solid var(--bordure);
+  break-inside: avoid;
+}
+.doc-ressource > header {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 3px 10px;
+  border-bottom: 1px solid var(--bordure);
+  font-weight: 700;
+  font-size: 10pt;
+}
+.dr-code::after { content: ' —'; }
+.dr-corps { padding: 3px 10px 6px; font-size: 10pt; }
+
+/* ---------- Figures ---------- */
+.figure { margin: 10px 0; text-align: center; break-inside: avoid; counter-increment: figure; }
+.figure img { max-width: 100%; }
+.figure figcaption { font-size: 9.5pt; font-style: italic; color: var(--texte-doux); margin-top: 3px; }
+.figure figcaption::before { content: 'Figure ' counter(figure) ' : '; font-style: normal; }
+
+/* ---------- Texte à trous & QCM ---------- */
+.trou {
+  display: inline-block;
+  width: calc(var(--car) * 0.75em + 1.5em);
+  border-bottom: 1px dotted var(--texte);
+  height: 1.1em;
+  vertical-align: baseline;
+}
+.trou-rempli {
+  background: none;
+  color: var(--retenir);
+  font-weight: 700;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+ul.qcm, ol.qcm { list-style: none; padding-left: 4px; }
+.choix { display: flex; gap: 8px; align-items: baseline; margin: 2px 0; }
+.case {
+  flex: none;
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  border: 1px solid var(--texte);
+  position: relative;
+  top: 0.12em;
+}
+.case.coche::after {
+  content: '';
+  position: absolute;
+  left: 0.25em; top: 0.02em;
+  width: 0.25em; height: 0.5em;
+  border: solid var(--retenir);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.choix.bon { color: var(--retenir); font-weight: 700; }
+
+/* ---------- Code ---------- */
+code, pre { font-family: Consolas, 'Fira Code', monospace; font-variant-ligatures: none; }
+:not(pre) > code {
+  background: var(--fond-code);
+  padding: 0 3px;
+  font-size: 0.92em;
+}
+pre.hljs {
+  background: var(--fond-code);
+  border: 1px solid #dcdcdc;
+  padding: 6px 10px;
+  font-size: 9pt;
+  line-height: 1.35;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 6px 0;
+}
+pre.hljs code { background: none; padding: 0; }
+
+/* ---------- Tableaux ---------- */
+.document table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0;
+  font-size: 10pt;
+}
+.document th {
+  background: #ececec;
+  color: #000;
+  font-weight: 700;
+  text-align: left;
+  border: 1px solid var(--bordure);
+  padding: 4px 7px;
+}
+.document td { border: 1px solid var(--bordure); padding: 4px 7px; vertical-align: top; }
+.document tr { break-inside: avoid; }
+
+/* ---------- Mathématiques ---------- */
+.katex { font-size: 1.05em; }
+eqn, section.eqno { display: block; text-align: center; margin: 6px 0; break-inside: avoid; }
+
+/* ---------- Divers ---------- */
+img { max-width: 100%; }
+.doc-corps img { max-height: 70mm; display: block; margin: 6px auto; }
+.doc-corps .contexte-corps img { max-height: 55mm; }
+.doc-corps .memo-tableau img { max-height: 48mm; }
+.bloc-insecable { break-inside: avoid; }
+.bloc-insecable:has(+ .bloc-question) { break-after: avoid; }
+
+/* ==========================================================================
+   Fiche de déroulé (enseignant)
+   ========================================================================== */
+.frise { display: flex; height: 26px; border: 1px solid var(--texte); margin: 4px 0; }
+.frise-seg {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border-right: 1px solid var(--texte); font-size: 8pt; line-height: 1.1; min-width: 0;
+}
+.frise-seg:last-child { border-right: 0; }
+.frise-seg small { font-size: 7pt; color: var(--texte-doux); }
+.frise-expose, .frise-phase { background: #fff; }
+.frise-activite { background: #d9d9d9; font-weight: 700; }
+.frise-retenir { background: #a6a6a6; font-weight: 700; }
+.frise-legende { display: flex; gap: 16px; font-size: 8.5pt; color: var(--texte-doux); margin-bottom: 10px; }
+.frise-legende span::before { content: ''; display: inline-block; width: 10px; height: 10px; border: 1px solid var(--texte); margin-right: 5px; vertical-align: -1px; }
+.l-expose::before { background: #fff; }
+.l-activite::before { background: #d9d9d9; }
+.l-retenir::before { background: #a6a6a6; }
+
+.prepa { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }
+.bloc-prepa h3 { font-size: 10pt !important; margin: 4px 0 !important; }
+.bloc-prepa ul { padding-left: 16px; margin: 0; font-size: 9.5pt; }
+.liste-cases { list-style: none; padding-left: 0 !important; }
+.liste-cases li { display: flex; gap: 6px; align-items: baseline; }
+
+table.deroule { font-size: 9.5pt; }
+table.deroule th:nth-child(1) { width: 19mm; }
+table.deroule th:nth-child(2) { width: 13mm; }
+table.deroule th:nth-child(4) { width: 7mm; text-align: center; }
+table.deroule tbody tr { break-inside: auto; }
+.col-temps small { display: block; color: var(--texte-doux); }
+.col-diapo { color: var(--texte-doux); }
+.col-check { text-align: center; }
+.ligne-phase td {
+  background: #ececec;
+  color: #000;
+  font-weight: 700;
+}
+.ligne-activite td:first-child { border-left: 3px solid var(--texte); }
+.deroule-titre { font-weight: 700; margin-bottom: 2px; }
+.deroule-dire ul, .deroule-dire ol { margin: 2px 0; padding-left: 16px; }
+.deroule-dire p { margin: 2px 0; }
+.deroule-lancer { font-weight: 700; margin-bottom: 4px; }
+.deroule-lancer span { display: block; font-weight: 400; font-style: italic; font-size: 9pt; color: var(--texte-doux); }
+.deroule details summary { font-size: 9pt; font-weight: 700; color: var(--texte-doux); }
+.deroule-consigne { font-size: 9pt; color: #333; border-left: 1px solid var(--bordure); padding-left: 8px; margin: 2px 0 6px; }
+.deroule-consigne img { max-height: 40mm; }
+.deroule-sous-titre { font-size: 9pt; font-weight: 700; margin-top: 4px; }
+.deroule-corrige { display: grid; grid-template-columns: 8mm 1fr; gap: 4px; font-size: 9pt; border-top: 1px dotted var(--bordure); padding-top: 2px; }
+.deroule-corrige > div > :first-child, .deroule-corrige p { margin: 0 0 2px; }
+.deroule-trace { font-size: 9.5pt; }
+.deroule-corrige table { width: auto; }
+.deroule .note-prof { margin: 4px 0; padding: 2px 8px 4px; font-size: 9pt; }
+
+/* ---------- Évaluations : sujet et consignes ---------- */
+.doc-sujet {
+  display: inline-block;
+  border: 1px solid #000;
+  padding: 0 8px;
+  margin-right: 10px;
+  font-size: 0.85em;
+  vertical-align: 1px;
+}
+.doc-consignes { margin: 6px 0 0; padding-left: 16px; font-size: 9.5pt; color: #333; }
+.doc-consignes li { margin: 0; }
+
+/* ---------- Travail en autonomie : plan de travail ---------- */
+.plan-travail {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 3mm;
+  margin: 0 0 5mm;
+  break-inside: avoid;
+}
+.plan-travail h2 {
+  font-size: 10.5pt;
+  margin: 0 0 1.5mm;
+  border: 0;
+  padding: 0;
+}
+.plan-travail > div { border: 1px solid var(--bordure); padding: 2.5mm 3.5mm; }
+.plan-etapes { grid-row: span 2; border-color: var(--texte) !important; }
+.plan-etapes ol { list-style: none; margin: 0; padding: 0; }
+.plan-etapes li { display: flex; align-items: center; gap: 2.5mm; padding: 1mm 0; border-bottom: 1px dotted var(--bordure); }
+.plan-etapes li:last-child { border-bottom: 0; }
+.plan-etapes li em { margin-left: auto; font-style: normal; color: var(--texte-doux); white-space: nowrap; }
+.plan-etapes .case { flex: none; width: 3.5mm; height: 3.5mm; border: 1px solid var(--texte); background: #fff; }
+.plan-rendu ul, .plan-aide ul { margin: 0; padding-left: 4mm; font-size: 10pt; }
+
+/* ---------- Fiche de révision : compacte, pour tenir sur un recto-verso ---------- */
+body.document.type-revision { font-size: 10pt; line-height: 1.28; }
+.type-revision .doc-entete { margin-bottom: 8px; padding: 5px 12px 6px; }
+.type-revision .doc-titre { font-size: 14pt; margin: 4px 0 2px; }
+.type-revision h2 { font-size: 11.5pt; margin: 9px 0 4px; }
+.type-revision .document p, .type-revision .doc-corps p, .type-revision .doc-corps ul, .type-revision .doc-corps ol { margin: 3px 0; }
+.type-revision .doc-corps table { font-size: 9.5pt; margin: 4px 0; }
+.type-revision .doc-corps td, .type-revision .doc-corps th { padding: 2px 6px; }
+.type-revision .encadre { margin: 6px 0; padding: 2px 8px 3px; }
+.type-revision pre.hljs { margin: 4px 0; padding: 4px 8px; font-size: 8.5pt; }
+.type-revision .doc-corps img { margin: 3px auto; }
+
+/* ---------- Sauts de page ---------- */
+/* « \newpage » dans la source ; en autonomie, chaque étape commence une nouvelle page */
+.saut-page { break-after: page; height: 0; }
+.type-autonomie .doc-corps > h2 { break-before: page; }
+/* « compact: true » : fiche courte, sans plan de travail ni saut de page entre les étapes */
+.type-autonomie.compact .doc-corps > h2 { break-before: auto; }
+@media screen {
+  .saut-page { border-top: 1px dashed var(--bordure); margin: 8mm 0; }
+}
+
+/* QCM sur une ligne : liste suivie de {.ligne} (gagne de la place sur un sujet court) */
+ul.qcm.ligne, ol.qcm.ligne { display: flex; flex-wrap: wrap; gap: 2px 28px; margin: 2px 0 6px; }
+
+/* Fiche de séquence : tableaux compacts, sans la ligne d'en-tête vide de la vue d'ensemble */
+.type-sequence .doc-corps table { font-size: 9pt; margin: 4px 0 6px; }
+.type-sequence .doc-corps th, .type-sequence .doc-corps td { padding: 2.5px 6px; line-height: 1.35; }
+.type-sequence .doc-corps thead:has(th:empty):not(:has(th:not(:empty))) { display: none; }
+.type-sequence .doc-corps h2 { margin-top: 12px; }
+.type-sequence .doc-corps tr { break-inside: avoid; }
+
+/* Objectif d'une étape (bloc « ::: objectif ») : mis en évidence, en tête d'activité ou de mission */
+.objectif {
+  margin: 8px 0 10px;
+  padding: 5px 12px 6px 14px;
+  border: 2px solid var(--accent);
+  border-left-width: 7px;
+  background: var(--accent-pale);
+  break-inside: avoid;
+}
+.objectif > header { color: var(--accent-fonce); font-weight: 700; font-size: 10.5pt; text-transform: uppercase; letter-spacing: 0.04em; }
+.objectif > header::before { content: '\25CE  '; }
+.objectif p { margin: 2px 0; }
+.objectif ul, .objectif ol { margin: 2px 0; }
+
+</style>
+<style>
+/* ==========================================================================
+   Diapositives 16:9 (1280 x 720 px)
+   Écran : une diapo à la fois, mise à l'échelle (←/→, F plein écran, T minuteur).
+   Impression / PDF : une diapo par page.
+   ========================================================================== */
+
+body.presentation {
+  margin: 0;
+  background: #0f172a;
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  color: var(--texte);
+  overflow: hidden;
+}
+
+.diapo {
+  width: 1280px;
+  height: 720px;
+  box-sizing: border-box;
+  padding: 44px 64px 52px;
+  background: #fff;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  font-size: 28px;
+  line-height: 1.35;
+}
+
+@media screen {
+  .diapo {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(var(--echelle, 1));
+  }
+  .diapo.active { display: flex; }
+}
+
+@media print {
+  @page { size: 1280px 720px; margin: 0; }
+  html, body.presentation { background: #fff; overflow: visible; }
+  .diapo { display: flex; position: relative; break-after: page; }
+}
+
+/* ---------- Titre de diapo ---------- */
+.diapo-titre { flex: none; margin-bottom: 22px; }
+.diapo-titre h2 {
+  margin: 0;
+  font-size: 42px;
+  line-height: 1.15;
+  font-weight: 700;
+  color: #000;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--accent);
+}
+
+.diapo-corps { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+.diapo-corps > *, .colonnes > div > * { flex: none; }
+
+/* Les images prennent la place restante (texte prioritaire), sans jamais déborder. */
+.diapo-corps > p:has(> img:only-child),
+.colonnes > div > p:has(> img:only-child) {
+  flex: 1 1 0;
+  min-height: 140px;
+  position: relative;
+  margin: 0 0 14px;
+}
+.diapo-corps > p:has(> img:only-child) > img,
+.colonnes > div > p:has(> img:only-child) > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+}
+.diapo-corps > :first-child { margin-top: 0; }
+.diapo-corps p, .diapo-corps ul, .diapo-corps ol { margin: 0 0 14px; }
+.diapo-corps li { margin: 6px 0; }
+.diapo-corps strong { color: #000; }
+.diapo-corps img { max-width: 100%; max-height: 520px; display: block; margin: 0 auto; }
+.diapo-corps h3 { font-size: 30px; color: #000; margin: 0 0 10px; }
+.diapo-corps table { border-collapse: collapse; font-size: 21px; margin: 8px 0; }
+.diapo-corps th, .diapo-corps td { border: 1px solid var(--bordure); padding: 6px 14px; text-align: left; }
+.diapo-corps th { background: #ececec; color: #000; }
+.diapo-corps pre.hljs { font-size: 19px; }
+/* « grand-code » : code peu long projeté pendant une activité, lisible du fond de la salle */
+.diapo-corps .grand-code pre.hljs { font-size: 27px; }
+.diapo-corps :not(pre) > code { font-size: 0.9em; }
+.diapo-corps blockquote { font-size: 30px; font-style: normal; border-left: 4px solid var(--accent); padding: 6px 22px; }
+.diapo-corps .figure figcaption { font-size: 16px; }
+.diapo-corps .figure figcaption::before { content: none; }
+
+.colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; flex: 1 1 0; min-height: 0; }
+.colonnes > div { min-width: 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+
+/* ---------- Pied et barre de progression ---------- */
+.diapo-pied {
+  position: absolute;
+  left: 64px; right: 64px; bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--texte-doux);
+}
+.diapo-progression {
+  position: absolute;
+  left: 0; bottom: 0;
+  height: 3px;
+  width: var(--p);
+  background: var(--bordure);
+}
+.diapo { position: relative; }
+@media screen { .diapo { position: fixed; } }
+
+/* ---------- Couverture ---------- */
+.diapo-couverture {
+  flex-direction: row;
+  align-items: center;
+  gap: 40px;
+  border-top: 10px solid var(--accent);
+}
+.couverture-texte { flex: 1.2; }
+.couverture-bandeau { font-size: 20px; color: var(--texte-doux); }
+.diapo-couverture h1 { font-size: 52px; line-height: 1.1; font-weight: 700; color: #000; margin: 14px 0 18px; }
+.couverture-accroche { font-size: 27px; font-style: italic; color: var(--texte-doux); margin: 0 0 22px; }
+.couverture-objectifs { font-size: 21px; margin: 0; padding-left: 26px; }
+.couverture-objectifs li { margin: 4px 0; }
+.titre-illustration {
+  flex: 1;
+  max-width: 46%;
+  max-height: 560px;
+  object-fit: contain;
+  box-sizing: border-box;
+}
+
+/* ---------- Intercalaire de phase ---------- */
+.diapo-phase { justify-content: center; }
+.diapo-phase .diapo-corps { display: flex; align-items: center; flex: none; }
+.diapo-phase h2 {
+  color: #000;
+  font-size: 60px;
+  font-weight: 700;
+  margin: 0;
+  padding-bottom: 14px;
+  border-bottom: 3px solid var(--accent);
+}
+
+/* ---------- Activité ---------- */
+.diapo-activite, .diapo-question { border-top: 10px solid var(--activite); }
+.diapo-activite .diapo-titre h2, .diapo-question .diapo-titre h2 { border-bottom-color: var(--activite); }
+.act-bandeau {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--texte-doux);
+  margin-bottom: 8px;
+}
+.act-num { font-weight: 700; color: var(--activite); }
+.act-modalite { margin-left: -8px; }
+.act-modalite::before { content: '· '; }
+.act-chrono {
+  margin-left: auto;
+  font-size: 44px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #000;
+  border: 2px solid var(--texte);
+  padding: 0 16px;
+  cursor: pointer;
+  user-select: none;
+}
+.act-chrono.en-cours { background: var(--activite-pale); }
+.act-chrono.bientot { color: #b45309; border-color: #b45309; }
+.act-chrono.fini { background: #dc2626; border-color: #dc2626; color: #fff; }
+.diapo-question .diapo-titre h2 { font-size: 34px; }
+.diapo-question .act-num { font-size: 22px; font-weight: 400; vertical-align: middle; margin-right: 10px; }
+.diapo-question .diapo-corps { font-size: 30px; }
+.act-questions { font-size: 25px; margin: 6px 0 0 !important; padding-left: 52px; }
+.act-questions li { margin: 4px 0 !important; }
+.act-questions li::marker { content: 'Q' counter(list-item) '. '; font-weight: 700; }
+.act-questions p { margin: 0 !important; }
+.diapo-question .choix { font-size: 30px; margin: 14px 0; }
+
+/* ---------- À retenir ---------- */
+.diapo-retenir { border-top: 10px solid var(--retenir); }
+.diapo-retenir .diapo-titre h2 { border-bottom-color: var(--retenir); }
+.diapo-retenir .diapo-corps { font-size: 24px; }
+
+/* ---------- Éléments partagés avec les documents ---------- */
+.diapo .encadre, .diapo .problematique, .diapo .doc-ressource, .diapo .contexte { font-size: 22px; }
+.diapo .problematique { font-size: 28px; padding: 14px 22px; }
+.diapo .reponse, .diapo .note-prof, .diapo .note-dire { display: none; }
+
+.diapo .objectif { font-size: 23px; margin: 0 0 12px; padding: 6px 16px 8px 18px; }
+.diapo .objectif > header { font-size: 18px; }
+.diapo .objectif { display: flex; gap: 14px; align-items: baseline; padding: 4px 16px 5px 18px; font-size: 21px; }
+.diapo .objectif > header { flex: none; }
+.diapo .objectif p { margin: 0; }
+
+</style>
+</head>
+<body class="presentation" style="--accent:#2563eb">
+<main class="diapos">
+<section class="diapo diapo-couverture">
+  <div class="couverture-texte">
+    <div class="couverture-bandeau">Lycée César Baggio · Term STI2D SIN</div>
+    <h1>Mettre en forme : classes, boîtes et lisibilité</h1>
+    <p class="couverture-accroche">Le contenu est écrit, les images sont là, et pourtant personne n'a envie de lire cette page. Vous allez la transformer sans toucher à une seule ligne de HTML.</p>
+    <ul class="couverture-objectifs"><li>Viser une balise, ou un groupe d'éléments avec une classe</li><li>Régler les espaces et les bordures d'une boîte</li><li>Choisir des couleurs lisibles</li><li>Reproduire une maquette avec la feuille de style seulement</li></ul>
+  </div>
+  <img class="titre-illustration" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NjAgMzMwIiBmb250LWZhbWlseT0iQ2FsaWJyaSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiPgo8ZGVmcz48bWFya2VyIGlkPSJvIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAgMCBMMTAgNSBMMCAxMHoiIGZpbGw9IiNlYTU4MGMiLz48L21hcmtlcj48bWFya2VyIGlkPSJ2IiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAgMCBMMTAgNSBMMCAxMHoiIGZpbGw9IiMxNTgwM2QiLz48L21hcmtlcj48bWFya2VyIGlkPSJnIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAgMCBMMTAgNSBMMCAxMHoiIGZpbGw9IiM0NzU1NjkiLz48L21hcmtlcj48L2RlZnM+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI3NjAiIGhlaWdodD0iMzMwIiByeD0iMCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz4KPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iNzQwIiBoZWlnaHQ9IjMxMCIgcng9IjgiIGZpbGw9IiNmMWY1ZjkiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxyZWN0IHg9IjEyIiB5PSIxMiIgd2lkdGg9IjczNiIgaGVpZ2h0PSI1OCIgcng9IjYiIGZpbGw9IiMwZjE3MmEiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjM4MCIgeT0iNDkiIGZvbnQtc2l6ZT0iMjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjZmZmIj5MZSBzYWxvbiBhdXRvIGR1IGx5Y8OpZTwvdGV4dD4KPHRleHQgeD0iMzgwIiB5PSI5OCIgZm9udC1zaXplPSIxNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzFlMjkzYiI+VHJvaXMgcHJvdG90eXBlcyBpbWFnaW7DqXMgcGFyIGxlcyDDqWzDqHZlcyBkZSBTVEkyRC48L3RleHQ+CjxyZWN0IHg9IjQ4IiB5PSIxMTYiIHdpZHRoPSIyMDAiIGhlaWdodD0iMTUwIiByeD0iMTIiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2NiZDVlMSIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk4IDEyNikgc2NhbGUoLjYyKSIgZD0iTTEwIDYwIFY0OCBRMTQgNDAgMzQgMzggTDYwIDIwIEg5OCBMMTIyIDM4IFExNDYgNDAgMTUyIDUyIFY2MCBaIiBmaWxsPSIjMjU2M2ViIi8+PGNpcmNsZSBjeD0iMTI0IiBjeT0iMTY0IiByPSI3IiBmaWxsPSIjMWUyOTNiIi8+PGNpcmNsZSBjeD0iMTcyIiBjeT0iMTY0IiByPSI3IiBmaWxsPSIjMWUyOTNiIi8+Cjx0ZXh0IHg9IjE0OCIgeT0iMjEyIiBmb250LXNpemU9IjE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFlMjkzYiI+TGEgY2l0YWRpbmU8L3RleHQ+Cjx0ZXh0IHg9IjE0OCIgeT0iMjQyIiBmb250LXNpemU9IjE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMWUyOTNiIj7DiWxlY3RyaXF1ZSwgZGV1eCBwbGFjZXMuPC90ZXh0Pgo8cmVjdCB4PSIyODAiIHk9IjExNiIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIxNTAiIHJ4PSIxMiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZWFiMzA4IiBzdHJva2Utd2lkdGg9IjYiLz4KPHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzMwIDEyNikgc2NhbGUoLjYyKSIgZD0iTTEwIDYwIFY0OCBRMTQgNDAgMzQgMzggTDYwIDIwIEg5OCBMMTIyIDM4IFExNDYgNDAgMTUyIDUyIFY2MCBaIiBmaWxsPSIjZGMyNjI2Ii8+PGNpcmNsZSBjeD0iMzU2IiBjeT0iMTY0IiByPSI3IiBmaWxsPSIjMWUyOTNiIi8+PGNpcmNsZSBjeD0iNDA0IiBjeT0iMTY0IiByPSI3IiBmaWxsPSIjMWUyOTNiIi8+Cjx0ZXh0IHg9IjM4MCIgeT0iMjEyIiBmb250LXNpemU9IjE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFlMjkzYiI+TGEgc3BvcnRpdmU8L3RleHQ+Cjx0ZXh0IHg9IjM4MCIgeT0iMjQyIiBmb250LXNpemU9IjE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMWUyOTNiIj5Mw6lnw6hyZSwgdHLDqHMgYmFzc2UuPC90ZXh0Pgo8cmVjdCB4PSI1MTIiIHk9IjExNiIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIxNTAiIHJ4PSIxMiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjY2JkNWUxIiBzdHJva2Utd2lkdGg9IjIiLz4KPHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTYyIDEyNikgc2NhbGUoLjYyKSIgZD0iTTEwIDYwIFY0OCBRMTQgNDAgMzQgMzggTDYwIDIwIEg5OCBMMTIyIDM4IFExNDYgNDAgMTUyIDUyIFY2MCBaIiBmaWxsPSIjMTU4MDNkIi8+PGNpcmNsZSBjeD0iNTg4IiBjeT0iMTY0IiByPSI3IiBmaWxsPSIjMWUyOTNiIi8+PGNpcmNsZSBjeD0iNjM2IiBjeT0iMTY0IiByPSI3IiBmaWxsPSIjMWUyOTNiIi8+Cjx0ZXh0IHg9IjYxMiIgeT0iMjEyIiBmb250LXNpemU9IjE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFlMjkzYiI+TGEgZmFtaWxpYWxlPC90ZXh0Pgo8dGV4dCB4PSI2MTIiIHk9IjI0MiIgZm9udC1zaXplPSIxNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzFlMjkzYiI+U2VwdCBwbGFjZXMsIHVuIHRvaXQgc29sYWlyZS48L3RleHQ+CjxyZWN0IHg9IjEyIiB5PSIyODQiIHdpZHRoPSI3MzYiIGhlaWdodD0iMzQiIHJ4PSI2IiBmaWxsPSIjMGYxNzJhIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSIzODAiIHk9IjMwNiIgZm9udC1zaXplPSIxNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZiI+THljw6llIEPDqXNhciBCYWdnaW8sIExpbGxlPC90ZXh0Pgo8L3N2Zz4K" alt="">
+  <footer class="diapo-pied"><span>55 min</span><span>1 / 13</span></footer>
+</section>
+<section class="diapo diapo-phase" >
+  
+  <div class="diapo-corps"><h2>Viser les bons éléments</h2></div>
+  <footer class="diapo-pied"><span>Mettre en forme : classes, boîtes et lisibilité</span><span>2 / 13</span></footer>
+  <div class="diapo-progression" style="--p:15.384615384615385%"></div>
+</section>
+<section class="diapo " >
+  <header class="diapo-titre"><h2>Trois sites… ou un seul ?</h2></header>
+  <div class="diapo-corps"><div style="font-size:1.25em">
+<p><strong>Regardez ces trois pages, puis répondez :</strong></p>
+<ol>
+<li>Le <strong>contenu</strong> est-il différent ?</li>
+<li>Combien de <strong>fichiers</strong> a-t-il fallu changer pour passer de l'une à l'autre ?</li>
+</ol>
+</div>
+<p>▶ <a href="https://csszengarden.com">csszengarden.com</a>, trois styles au choix</p>
+</div>
+  <footer class="diapo-pied"><span>Mettre en forme : classes, boîtes et lisibilité</span><span>3 / 13</span></footer>
+  <div class="diapo-progression" style="--p:23.076923076923077%"></div>
+</section>
+<section class="diapo " >
+  <header class="diapo-titre"><h2>Une classe : un nom de groupe</h2></header>
+  <div class="diapo-corps"><p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NjAgMjkwIiBmb250LWZhbWlseT0iQ2FsaWJyaSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiPgo8ZGVmcz48bWFya2VyIGlkPSJvIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAgMCBMMTAgNSBMMCAxMHoiIGZpbGw9IiNlYTU4MGMiLz48L21hcmtlcj48bWFya2VyIGlkPSJ2IiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAgMCBMMTAgNSBMMCAxMHoiIGZpbGw9IiMxNTgwM2QiLz48L21hcmtlcj48bWFya2VyIGlkPSJnIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAgMCBMMTAgNSBMMCAxMHoiIGZpbGw9IiM0NzU1NjkiLz48L21hcmtlcj48L2RlZnM+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI3NjAiIGhlaWdodD0iMjkwIiByeD0iMCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iMjQiIHk9IjM0IiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFlMjkzYiI+SFRNTCA6IGplIGRvbm5lIHVuIG5vbSBkZSBncm91cGU8L3RleHQ+CjxyZWN0IHg9IjIwIiB5PSI0NCIgd2lkdGg9IjM1MCIgaGVpZ2h0PSIxMTIiIHJ4PSI4IiBmaWxsPSIjZjhmYWZjIiBzdHJva2U9IiNjYmQ1ZTEiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSIzNCIgeT0iNzAiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtZmFtaWx5PSJDb25zb2xhcywgbW9ub3NwYWNlIiBmaWxsPSIjMWUyOTNiIiB4bWw6c3BhY2U9InByZXNlcnZlIj4mbHQ7YXJ0aWNsZSBjbGFzcz0iY2FydGUiJmd0O+KApjwvdGV4dD4KPHRleHQgeD0iMzQiIHk9IjEwMiIgZm9udC1zaXplPSIxNSIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLCBtb25vc3BhY2UiIGZpbGw9IiMxZTI5M2IiIHhtbDpzcGFjZT0icHJlc2VydmUiPiZsdDthcnRpY2xlIGNsYXNzPSJjYXJ0ZSB2ZWRldHRlIiZndDvigKY8L3RleHQ+Cjx0ZXh0IHg9IjM0IiB5PSIxMzQiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtZmFtaWx5PSJDb25zb2xhcywgbW9ub3NwYWNlIiBmaWxsPSIjMWUyOTNiIiB4bWw6c3BhY2U9InByZXNlcnZlIj4mbHQ7YXJ0aWNsZSBjbGFzcz0iY2FydGUiJmd0O+KApjwvdGV4dD4KPHRleHQgeD0iMjQiIHk9IjE4NiIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxZTI5M2IiPkNTUyA6IHVuIHBvaW50IGRldmFudCBsZSBub208L3RleHQ+CjxyZWN0IHg9IjIwIiB5PSIxOTYiIHdpZHRoPSIzNTAiIGhlaWdodD0iNzgiIHJ4PSI4IiBmaWxsPSIjZjhmYWZjIiBzdHJva2U9IiNjYmQ1ZTEiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSIzNCIgeT0iMjI0IiBmb250LXNpemU9IjE0LjUiIGZvbnQtZmFtaWx5PSJDb25zb2xhcywgbW9ub3NwYWNlIiBmaWxsPSIjMWUyOTNiIiB4bWw6c3BhY2U9InByZXNlcnZlIj4uY2FydGUgICB7IGJhY2tncm91bmQtY29sb3I6IHdoaXRlOyB9PC90ZXh0Pgo8dGV4dCB4PSIzNCIgeT0iMjU0IiBmb250LXNpemU9IjE0LjUiIGZvbnQtZmFtaWx5PSJDb25zb2xhcywgbW9ub3NwYWNlIiBmaWxsPSIjMWUyOTNiIiB4bWw6c3BhY2U9InByZXNlcnZlIj4udmVkZXR0ZSB7IGJvcmRlcjogNHB4IHNvbGlkIGdvbGQ7IH08L3RleHQ+CjxsaW5lIHgxPSIzODYiIHkxPSIxNjAiIHgyPSI0MzAiIHkyPSIxNjAiIHN0cm9rZT0iI2VhNTgwYyIgc3Ryb2tlLXdpZHRoPSIyLjUiIG1hcmtlci1lbmQ9InVybCgjbykiLz4KPHJlY3QgeD0iNDQ0IiB5PSI5NiIgd2lkdGg9IjkyIiBoZWlnaHQ9IjEyNCIgcng9IjgiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2NiZDVlMSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHJlY3QgeD0iNDU4IiB5PSIxMTIiIHdpZHRoPSI2NCIgaGVpZ2h0PSIzNCIgcng9IjgiIGZpbGw9IiMyNTYzZWIiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjQ5MCIgeT0iMTc2IiBmb250LXNpemU9IjE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFlMjkzYiI+Y2l0YWRpbmU8L3RleHQ+CjxyZWN0IHg9IjU0OCIgeT0iOTYiIHdpZHRoPSI5MiIgaGVpZ2h0PSIxMjQiIHJ4PSI4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNlYWIzMDgiIHN0cm9rZS13aWR0aD0iNiIvPgo8cmVjdCB4PSI1NjIiIHk9IjExMiIgd2lkdGg9IjY0IiBoZWlnaHQ9IjM0IiByeD0iOCIgZmlsbD0iI2RjMjYyNiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iNTk0IiB5PSIxNzYiIGZvbnQtc2l6ZT0iMTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMWUyOTNiIj5zcG9ydGl2ZTwvdGV4dD4KPHJlY3QgeD0iNjUyIiB5PSI5NiIgd2lkdGg9IjkyIiBoZWlnaHQ9IjEyNCIgcng9IjgiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2NiZDVlMSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHJlY3QgeD0iNjY2IiB5PSIxMTIiIHdpZHRoPSI2NCIgaGVpZ2h0PSIzNCIgcng9IjgiIGZpbGw9IiMxNTgwM2QiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjY5OCIgeT0iMTc2IiBmb250LXNpemU9IjE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFlMjkzYiI+ZmFtaWxpYWxlPC90ZXh0Pgo8dGV4dCB4PSI0NDQiIHk9IjcyIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFlMjkzYiI+VHJvaXMgwqsgY2FydGUgwrssIHVuZSBzZXVsZSDCqyB2ZWRldHRlIMK7PC90ZXh0Pgo8dGV4dCB4PSI0NDQiIHk9IjI0OCIgZm9udC1zaXplPSIxNSIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLCBtb25vc3BhY2UiIGZpbGw9IiMxZTI5M2IiIHhtbDpzcGFjZT0icHJlc2VydmUiPmgyICAgICAgICAuY2FydGUgICAgICAgI21lbnU8L3RleHQ+Cjx0ZXh0IHg9IjQ0NCIgeT0iMjcwIiBmb250LXNpemU9IjEzIiBmaWxsPSIjNDc1NTY5Ij51bmUgYmFsaXNlLCB1biBncm91cGUgKGNsYXNzZSksIHVuIHNldWwgw6lsw6ltZW50IChpZCk8L3RleHQ+Cjwvc3ZnPgo=" alt="" width="72%"></p>
+</div>
+  <footer class="diapo-pied"><span>Mettre en forme : classes, boîtes et lisibilité</span><span>4 / 13</span></footer>
+  <div class="diapo-progression" style="--p:30.76923076923077%"></div>
+</section>
+<section class="diapo diapo-activite" >
+  <header class="diapo-titre"><h2><div class="act-bandeau">
+        <span class="act-num">Activité 1</span>
+        <span class="act-modalite">individuel</span>
+        <span class="act-chrono" data-act="1" data-secondes="480" title="Clic ou touche T : démarrer / pause">08:00</span>
+      </div>Qui reçoit quel style ?</h2></header>
+  <div class="diapo-corps"><aside class="objectif"><header>Objectif</header><p><strong>Je vais</strong> prévoir quels éléments changent quand j'écris une règle.</p>
+</aside><div class="grand-code">
+<pre class="hljs langue-css"><code><span class="hljs-selector-tag">h2</span>       { <span class="hljs-attribute">color</span>: navy; }
+<span class="hljs-selector-class">.carte</span>   { <span class="hljs-attribute">background-color</span>: white; }
+<span class="hljs-selector-class">.vedette</span> { <span class="hljs-attribute">border</span>: <span class="hljs-number">4px</span> solid gold; }
+</code></pre>
+</div>
+<p>Citadine : <code>class=&quot;carte&quot;</code> · Sportive : <code>class=&quot;carte vedette&quot;</code> · Familiale : <code>class=&quot;carte&quot;</code></p>
+</div>
+  <footer class="diapo-pied"><span>Mettre en forme : classes, boîtes et lisibilité</span><span>5 / 13</span></footer>
+  <div class="diapo-progression" style="--p:38.46153846153847%"></div>
+</section>
+<section class="diapo diapo-phase" >
+  
+  <div class="diapo-corps"><h2>Tout est une boîte</h2></div>
+  <footer class="diapo-pied"><span>Mettre en forme : classes, boîtes et lisibilité</span><span>6 / 13</span></footer>
+  <div class="diapo-progression" style="--p:46.15384615384615%"></div>
+</section>
+<section class="diapo " >
+  <header class="diapo-titre"><h2>Dedans, le trait, autour</h2></header>
+  <div class="diapo-corps"><p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NjAgMjgwIiBmb250LWZhbWlseT0iQ2FsaWJyaSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiPgo8ZGVmcz48bWFya2VyIGlkPSJvIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAgMCBMMTAgNSBMMCAxMHoiIGZpbGw9IiNlYTU4MGMiLz48L21hcmtlcj48bWFya2VyIGlkPSJ2IiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAgMCBMMTAgNSBMMCAxMHoiIGZpbGw9IiMxNTgwM2QiLz48L21hcmtlcj48bWFya2VyIGlkPSJnIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAgMCBMMTAgNSBMMCAxMHoiIGZpbGw9IiM0NzU1NjkiLz48L21hcmtlcj48L2RlZnM+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI3NjAiIGhlaWdodD0iMjgwIiByeD0iMCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz4KPHJlY3QgeD0iMzAiIHk9IjIwIiB3aWR0aD0iMzMwIiBoZWlnaHQ9IjI0MCIgcng9IjgiIGZpbGw9IiNmZmY3ZWQiIHN0cm9rZT0iI2VhNTgwYyIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSI3IDUiLz4KPHRleHQgeD0iMTk1IiB5PSI0MiIgZm9udC1zaXplPSIxNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiM5YTM0MTIiPm1hcmdpbiA6IGwnZXNwYWNlIGF1dG91cjwvdGV4dD4KPHJlY3QgeD0iNzQiIHk9IjU0IiB3aWR0aD0iMjQyIiBoZWlnaHQ9IjE3MiIgcng9IjgiIGZpbGw9IiNlZmY2ZmYiIHN0cm9rZT0iIzFlMjkzYiIgc3Ryb2tlLXdpZHRoPSI2Ii8+Cjx0ZXh0IHg9IjE5NSIgeT0iODIiIGZvbnQtc2l6ZT0iMTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMWQ0ZWQ4Ij5wYWRkaW5nIDogbCdlc3BhY2UgZGVkYW5zPC90ZXh0Pgo8cmVjdCB4PSIxMTYiIHk9Ijk2IiB3aWR0aD0iMTU4IiBoZWlnaHQ9Ijg4IiByeD0iOCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMTU4MDNkIiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iMTk1IiB5PSIxMzYiIGZvbnQtc2l6ZT0iMTciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMTY2NTM0Ij5sZSBjb250ZW51PC90ZXh0Pgo8dGV4dCB4PSIxOTUiIHk9IjE2MCIgZm9udC1zaXplPSIxNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE2NjUzNCI+dGV4dGUsIGltYWdlPC90ZXh0Pgo8dGV4dCB4PSIxOTUiIHk9IjIxMiIgZm9udC1zaXplPSIxNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxZTI5M2IiPmJvcmRlciA6IGxlIHRyYWl0PC90ZXh0Pgo8cmVjdCB4PSI0MDAiIHk9IjQ0IiB3aWR0aD0iMzM2IiBoZWlnaHQ9IjE4NiIgcng9IjgiIGZpbGw9IiNmOGZhZmMiIHN0cm9rZT0iI2NiZDVlMSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjQxOCIgeT0iNzQiIGZvbnQtc2l6ZT0iMTciIGZvbnQtZmFtaWx5PSJDb25zb2xhcywgbW9ub3NwYWNlIiBmaWxsPSIjMWUyOTNiIiB4bWw6c3BhY2U9InByZXNlcnZlIj4uY2FydGUgezwvdGV4dD4KPHRleHQgeD0iNDE4IiB5PSIxMDEiIGZvbnQtc2l6ZT0iMTciIGZvbnQtZmFtaWx5PSJDb25zb2xhcywgbW9ub3NwYWNlIiBmaWxsPSIjMWUyOTNiIiB4bWw6c3BhY2U9InByZXNlcnZlIj4gIG1hcmdpbjogMTBweDs8L3RleHQ+Cjx0ZXh0IHg9IjQxOCIgeT0iMTI4IiBmb250LXNpemU9IjE3IiBmb250LWZhbWlseT0iQ29uc29sYXMsIG1vbm9zcGFjZSIgZmlsbD0iIzFlMjkzYiIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+ICBib3JkZXI6IDJweCBzb2xpZCBibGFjazs8L3RleHQ+Cjx0ZXh0IHg9IjQxOCIgeT0iMTU1IiBmb250LXNpemU9IjE3IiBmb250LWZhbWlseT0iQ29uc29sYXMsIG1vbm9zcGFjZSIgZmlsbD0iIzFlMjkzYiIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+ICBwYWRkaW5nOiAyMHB4OzwvdGV4dD4KPHRleHQgeD0iNDE4IiB5PSIxODIiIGZvbnQtc2l6ZT0iMTciIGZvbnQtZmFtaWx5PSJDb25zb2xhcywgbW9ub3NwYWNlIiBmaWxsPSIjMWUyOTNiIiB4bWw6c3BhY2U9InByZXNlcnZlIj4gIGJvcmRlci1yYWRpdXM6IDEycHg7PC90ZXh0Pgo8dGV4dCB4PSI0MTgiIHk9IjIwOSIgZm9udC1zaXplPSIxNyIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLCBtb25vc3BhY2UiIGZpbGw9IiMxZTI5M2IiIHhtbDpzcGFjZT0icHJlc2VydmUiPn08L3RleHQ+Cjx0ZXh0IHg9IjQwMCIgeT0iMjU2IiBmb250LXNpemU9IjE1IiBmaWxsPSIjNDc1NTY5Ij5ib3JkZXItcmFkaXVzIGFycm9uZGl0IGxlcyBjb2lucy48L3RleHQ+Cjwvc3ZnPgo=" alt="" width="74%"></p>
+</div>
+  <footer class="diapo-pied"><span>Mettre en forme : classes, boîtes et lisibilité</span><span>7 / 13</span></footer>
+  <div class="diapo-progression" style="--p:53.84615384615385%"></div>
+</section>
+<section class="diapo diapo-activite" >
+  <header class="diapo-titre"><h2><div class="act-bandeau">
+        <span class="act-num">Activité 2</span>
+        <span class="act-modalite">en binôme</span>
+        <span class="act-chrono" data-act="2" data-secondes="600" title="Clic ou touche T : démarrer / pause">10:00</span>
+      </div>Trois cartes</h2></header>
+  <div class="diapo-corps"><aside class="objectif"><header>Objectif</header><p><strong>Vous allez</strong> transformer les trois voitures en cartes.</p>
+</aside><p>Dans <strong>style.css</strong> seulement :</p>
+<ol>
+<li><code>.carte</code> : un fond, un cadre fin, un espace <strong>dedans</strong>, des coins arrondis</li>
+<li><code>.vedette</code> : un cadre plus épais, d'une autre couleur</li>
+<li><strong>▶ Afficher</strong> après <strong>chaque</strong> ligne (Ctrl + Entrée)</li>
+</ol>
+<p>Rien ne change ? Le point, les accolades, le point-virgule.</p>
+</div>
+  <footer class="diapo-pied"><span>Mettre en forme : classes, boîtes et lisibilité</span><span>8 / 13</span></footer>
+  <div class="diapo-progression" style="--p:61.53846153846154%"></div>
+</section>
+<section class="diapo " >
+  <header class="diapo-titre"><h2>Joli, mais est-ce qu'on peut le lire ?</h2></header>
+  <div class="diapo-corps"><div style="display:flex;gap:24px;font-size:1.15em">
+<div style="background:#fde047;color:#fff;padding:22px;flex:1;text-align:center">Inscription avant vendredi</div>
+<div style="background:#1e3a8a;color:#1d4ed8;padding:22px;flex:1;text-align:center">Inscription avant vendredi</div>
+<div style="background:#1e3a8a;color:#fff;padding:22px;flex:1;text-align:center">Inscription avant vendredi</div>
+</div>
+<ul>
+<li>Fond <strong>foncé</strong>, texte <strong>clair</strong> ; ou fond <strong>clair</strong>, texte <strong>foncé</strong>.</li>
+<li>Texte courant : <strong>16 pixels</strong> au moins.</li>
+<li>Deux ou trois couleurs, pas plus.</li>
+</ul>
+</div>
+  <footer class="diapo-pied"><span>Mettre en forme : classes, boîtes et lisibilité</span><span>9 / 13</span></footer>
+  <div class="diapo-progression" style="--p:69.23076923076923%"></div>
+</section>
+<section class="diapo diapo-activite" >
+  <header class="diapo-titre"><h2><div class="act-bandeau">
+        <span class="act-num">Activité 3</span>
+        <span class="act-modalite">en binôme</span>
+        <span class="act-chrono" data-act="3" data-secondes="780" title="Clic ou touche T : démarrer / pause">13:00</span>
+      </div>De la maquette à la page</h2></header>
+  <div class="diapo-corps"><aside class="objectif"><header>Objectif</header><p><strong>Vous allez</strong> reproduire la maquette sans toucher au HTML.</p>
+</aside><p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NjAgMzMwIiBmb250LWZhbWlseT0iQ2FsaWJyaSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiPgo8ZGVmcz48bWFya2VyIGlkPSJvIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAgMCBMMTAgNSBMMCAxMHoiIGZpbGw9IiNlYTU4MGMiLz48L21hcmtlcj48bWFya2VyIGlkPSJ2IiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAgMCBMMTAgNSBMMCAxMHoiIGZpbGw9IiMxNTgwM2QiLz48L21hcmtlcj48bWFya2VyIGlkPSJnIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAgMCBMMTAgNSBMMCAxMHoiIGZpbGw9IiM0NzU1NjkiLz48L21hcmtlcj48L2RlZnM+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI3NjAiIGhlaWdodD0iMzMwIiByeD0iMCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz4KPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iNzQwIiBoZWlnaHQ9IjMxMCIgcng9IjgiIGZpbGw9IiNmMWY1ZjkiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxyZWN0IHg9IjEyIiB5PSIxMiIgd2lkdGg9IjczNiIgaGVpZ2h0PSI1OCIgcng9IjYiIGZpbGw9IiMwZjE3MmEiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjM4MCIgeT0iNDkiIGZvbnQtc2l6ZT0iMjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjZmZmIj5MZSBzYWxvbiBhdXRvIGR1IGx5Y8OpZTwvdGV4dD4KPHRleHQgeD0iMzgwIiB5PSI5OCIgZm9udC1zaXplPSIxNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzFlMjkzYiI+VHJvaXMgcHJvdG90eXBlcyBpbWFnaW7DqXMgcGFyIGxlcyDDqWzDqHZlcyBkZSBTVEkyRC48L3RleHQ+CjxyZWN0IHg9IjQ4IiB5PSIxMTYiIHdpZHRoPSIyMDAiIGhlaWdodD0iMTUwIiByeD0iMTIiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2NiZDVlMSIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk4IDEyNikgc2NhbGUoLjYyKSIgZD0iTTEwIDYwIFY0OCBRMTQgNDAgMzQgMzggTDYwIDIwIEg5OCBMMTIyIDM4IFExNDYgNDAgMTUyIDUyIFY2MCBaIiBmaWxsPSIjMjU2M2ViIi8+PGNpcmNsZSBjeD0iMTI0IiBjeT0iMTY0IiByPSI3IiBmaWxsPSIjMWUyOTNiIi8+PGNpcmNsZSBjeD0iMTcyIiBjeT0iMTY0IiByPSI3IiBmaWxsPSIjMWUyOTNiIi8+Cjx0ZXh0IHg9IjE0OCIgeT0iMjEyIiBmb250LXNpemU9IjE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFlMjkzYiI+TGEgY2l0YWRpbmU8L3RleHQ+Cjx0ZXh0IHg9IjE0OCIgeT0iMjQyIiBmb250LXNpemU9IjE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMWUyOTNiIj7DiWxlY3RyaXF1ZSwgZGV1eCBwbGFjZXMuPC90ZXh0Pgo8cmVjdCB4PSIyODAiIHk9IjExNiIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIxNTAiIHJ4PSIxMiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZWFiMzA4IiBzdHJva2Utd2lkdGg9IjYiLz4KPHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzMwIDEyNikgc2NhbGUoLjYyKSIgZD0iTTEwIDYwIFY0OCBRMTQgNDAgMzQgMzggTDYwIDIwIEg5OCBMMTIyIDM4IFExNDYgNDAgMTUyIDUyIFY2MCBaIiBmaWxsPSIjZGMyNjI2Ii8+PGNpcmNsZSBjeD0iMzU2IiBjeT0iMTY0IiByPSI3IiBmaWxsPSIjMWUyOTNiIi8+PGNpcmNsZSBjeD0iNDA0IiBjeT0iMTY0IiByPSI3IiBmaWxsPSIjMWUyOTNiIi8+Cjx0ZXh0IHg9IjM4MCIgeT0iMjEyIiBmb250LXNpemU9IjE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFlMjkzYiI+TGEgc3BvcnRpdmU8L3RleHQ+Cjx0ZXh0IHg9IjM4MCIgeT0iMjQyIiBmb250LXNpemU9IjE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMWUyOTNiIj5Mw6lnw6hyZSwgdHLDqHMgYmFzc2UuPC90ZXh0Pgo8cmVjdCB4PSI1MTIiIHk9IjExNiIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIxNTAiIHJ4PSIxMiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjY2JkNWUxIiBzdHJva2Utd2lkdGg9IjIiLz4KPHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTYyIDEyNikgc2NhbGUoLjYyKSIgZD0iTTEwIDYwIFY0OCBRMTQgNDAgMzQgMzggTDYwIDIwIEg5OCBMMTIyIDM4IFExNDYgNDAgMTUyIDUyIFY2MCBaIiBmaWxsPSIjMTU4MDNkIi8+PGNpcmNsZSBjeD0iNTg4IiBjeT0iMTY0IiByPSI3IiBmaWxsPSIjMWUyOTNiIi8+PGNpcmNsZSBjeD0iNjM2IiBjeT0iMTY0IiByPSI3IiBmaWxsPSIjMWUyOTNiIi8+Cjx0ZXh0IHg9IjYxMiIgeT0iMjEyIiBmb250LXNpemU9IjE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFlMjkzYiI+TGEgZmFtaWxpYWxlPC90ZXh0Pgo8dGV4dCB4PSI2MTIiIHk9IjI0MiIgZm9udC1zaXplPSIxNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzFlMjkzYiI+U2VwdCBwbGFjZXMsIHVuIHRvaXQgc29sYWlyZS48L3RleHQ+CjxyZWN0IHg9IjEyIiB5PSIyODQiIHdpZHRoPSI3MzYiIGhlaWdodD0iMzQiIHJ4PSI2IiBmaWxsPSIjMGYxNzJhIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSIzODAiIHk9IjMwNiIgZm9udC1zaXplPSIxNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZiI+THljw6llIEPDqXNhciBCYWdnaW8sIExpbGxlPC90ZXh0Pgo8L3N2Zz4K" alt="" width="74%"></p>
+<p>Cartes côte à côte : <code>.galerie { display: flex; gap: 20px; justify-content: center; }</code></p>
+</div>
+  <footer class="diapo-pied"><span>Mettre en forme : classes, boîtes et lisibilité</span><span>10 / 13</span></footer>
+  <div class="diapo-progression" style="--p:76.92307692307693%"></div>
+</section>
+<section class="diapo diapo-phase" >
+  
+  <div class="diapo-corps"><h2>Bilan</h2></div>
+  <footer class="diapo-pied"><span>Mettre en forme : classes, boîtes et lisibilité</span><span>11 / 13</span></footer>
+  <div class="diapo-progression" style="--p:84.61538461538461%"></div>
+</section>
+<section class="diapo diapo-retenir" >
+  <header class="diapo-titre"><h2>À retenir</h2></header>
+  <div class="diapo-corps"><ul>
+<li>Un sélecteur vise une <mark class="trou-rempli">balise</mark> (<code>h2</code>), une <mark class="trou-rempli">classe</mark> (<code>.carte</code>, avec un point) ou un seul élément par son id (<code>#menu</code>).</li>
+<li>Chaque élément est une boîte : <mark class="trou-rempli">padding</mark> (dedans), <mark class="trou-rempli">border</mark> (le trait), <mark class="trou-rempli">margin</mark> (autour).</li>
+<li><code>display: flex;</code> sur la boîte qui contient met ses éléments <mark class="trou-rempli">côte à côte</mark>.</li>
+<li>Une page se lit si le <mark class="trou-rempli">contraste</mark> est fort entre le texte et le fond.</li>
+</ul>
+</div>
+  <footer class="diapo-pied"><span>Mettre en forme : classes, boîtes et lisibilité</span><span>12 / 13</span></footer>
+  <div class="diapo-progression" style="--p:92.3076923076923%"></div>
+</section>
+<section class="diapo diapo-activite" >
+  <header class="diapo-titre"><h2><div class="act-bandeau">
+        <span class="act-num">Activité 4</span>
+        <span class="act-modalite">individuel</span>
+        <span class="act-chrono" data-act="4" data-secondes="420" title="Clic ou touche T : démarrer / pause">07:00</span>
+      </div>Quiz de sortie</h2></header>
+  <div class="diapo-corps"><aside class="objectif"><header>Objectif</header><p><strong>Je vais</strong> vérifier ce que j'ai compris, sans l'atelier.</p>
+</aside><p>Seul, sur la fiche, écran éteint. La fiche se rend à la porte.</p>
+<ol class="act-questions"><li value="4"><p><code>p { color: gray; }</code> et <code>.important { color: red; }</code>. Dans la page : <code>&lt;p class=&quot;important&quot;&gt;Entrée libre&lt;/p&gt;</code>. De quelle couleur est ce texte ? Et les autres paragraphes ?</p>
+</li><li value="5"><p class="ligne">Le texte d'une carte touche le bord de son cadre. Quelle ligne faut-il ajouter à la règle <code>.carte</code> ?</p>
+</li></ol></div>
+  <footer class="diapo-pied"><span>Mettre en forme : classes, boîtes et lisibilité</span><span>13 / 13</span></footer>
+  <div class="diapo-progression" style="--p:100%"></div>
+</section>
+</main>
+<script>
+const d=[...document.querySelectorAll('.diapo')];let i=0;
+const ech=()=>document.documentElement.style.setProperty('--echelle',Math.min(innerWidth/1280,innerHeight/720));
+function voir(n){i=Math.max(0,Math.min(d.length-1,n));d.forEach((x,k)=>x.classList.toggle('active',k===i));try{history.replaceState(null,'',location.href.split('#')[0]+'#'+(i+1));}catch(_){}}
+const minuteurs=new Map();
+function chrono(x){const c0=x.querySelector('.act-chrono');if(!c0)return;
+ const g=[...document.querySelectorAll('.act-chrono[data-act="'+c0.dataset.act+'"]')],c=g[0]||c0,tous=g.length?g:[c0];
+ if(minuteurs.has(c)){clearInterval(minuteurs.get(c));minuteurs.delete(c);tous.forEach(y=>y.classList.remove('en-cours'));return;}
+ let s=c.dataset.reste?+c.dataset.reste:+c.dataset.secondes;tous.forEach(y=>y.classList.add('en-cours'));
+ minuteurs.set(c,setInterval(()=>{s--;c.dataset.reste=s;const a=Math.abs(s);
+  const t=(s<0?'+':'')+String(Math.floor(a/60)).padStart(2,'0')+':'+String(a%60).padStart(2,'0');
+  tous.forEach(y=>{y.textContent=t;y.classList.toggle('bientot',s>0&&s<=60);y.classList.toggle('fini',s<=0);});},1000));}
+addEventListener('resize',ech);ech();voir((parseInt(location.hash.slice(1))||1)-1);
+addEventListener('hashchange',()=>voir((parseInt(location.hash.slice(1))||1)-1));
+addEventListener('keydown',e=>{
+ if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){voir(i+1);e.preventDefault();}
+ else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){voir(i-1);e.preventDefault();}
+ else if(e.key==='Home')voir(0);else if(e.key==='End')voir(d.length-1);
+ else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+ else if(e.key==='t'||e.key==='T')chrono(d[i]);});
+addEventListener('click',e=>{if(e.target.closest('.act-chrono')){chrono(d[i]);return;}voir(e.clientX>innerWidth/3?i+1:i-1);});
+</script>
+</body>
+</html>

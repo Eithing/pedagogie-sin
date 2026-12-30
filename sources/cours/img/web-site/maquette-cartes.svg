@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Calibri, Arial, sans-serif" font-size="15">
+<defs><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#ea580c"/></marker><marker id="v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#15803d"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#475569"/></marker></defs>
+<rect x="0" y="0" width="760" height="330" rx="0" fill="#fff" stroke="none" stroke-width="2"/>
+<rect x="10" y="10" width="740" height="310" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+<rect x="12" y="12" width="736" height="58" rx="6" fill="#0f172a" stroke="none" stroke-width="2"/>
+<text x="380" y="49" font-size="26" text-anchor="middle" font-weight="bold" fill="#fff">Le salon auto du lycée</text>
+<text x="380" y="98" font-size="17" text-anchor="middle" fill="#1e293b">Trois prototypes imaginés par les élèves de STI2D.</text>
+<rect x="48" y="116" width="200" height="150" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<path transform="translate(98 126) scale(.62)" d="M10 60 V48 Q14 40 34 38 L60 20 H98 L122 38 Q146 40 152 52 V60 Z" fill="#2563eb"/><circle cx="124" cy="164" r="7" fill="#1e293b"/><circle cx="172" cy="164" r="7" fill="#1e293b"/>
+<text x="148" y="212" font-size="19" text-anchor="middle" font-weight="bold" fill="#1e293b">La citadine</text>
+<text x="148" y="242" font-size="14" text-anchor="middle" fill="#1e293b">Électrique, deux places.</text>
+<rect x="280" y="116" width="200" height="150" rx="12" fill="#fff" stroke="#eab308" stroke-width="6"/>
+<path transform="translate(330 126) scale(.62)" d="M10 60 V48 Q14 40 34 38 L60 20 H98 L122 38 Q146 40 152 52 V60 Z" fill="#dc2626"/><circle cx="356" cy="164" r="7" fill="#1e293b"/><circle cx="404" cy="164" r="7" fill="#1e293b"/>
+<text x="380" y="212" font-size="19" text-anchor="middle" font-weight="bold" fill="#1e293b">La sportive</text>
+<text x="380" y="242" font-size="14" text-anchor="middle" fill="#1e293b">Légère, très basse.</text>
+<rect x="512" y="116" width="200" height="150" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<path transform="translate(562 126) scale(.62)" d="M10 60 V48 Q14 40 34 38 L60 20 H98 L122 38 Q146 40 152 52 V60 Z" fill="#15803d"/><circle cx="588" cy="164" r="7" fill="#1e293b"/><circle cx="636" cy="164" r="7" fill="#1e293b"/>
+<text x="612" y="212" font-size="19" text-anchor="middle" font-weight="bold" fill="#1e293b">La familiale</text>
+<text x="612" y="242" font-size="14" text-anchor="middle" fill="#1e293b">Sept places, un toit solaire.</text>
+<rect x="12" y="284" width="736" height="34" rx="6" fill="#0f172a" stroke="none" stroke-width="2"/>
+<text x="380" y="306" font-size="15" text-anchor="middle" fill="#fff">Lycée César Baggio, Lille</text>
+</svg>

@@ -7,12 +7,13 @@ pronote:
   - pour: "2nde, TP du 1er demi-groupe (vendredi 4 décembre, 8 h)"
     titre: "S3 Les réseaux sociaux — Séance : Python pas à pas (1), afficher et ranger dans une variable"
     description: "S3, demi-groupe sur Basthon, première séance de Python, une seule notion : afficher avec print, créer une variable, la modifier et la suivre ligne par ligne. Évalué par compétences, noté /20."
-  - pour: "2nde, TP du 2e demi-groupe (vendredi 11 décembre, 8 h)"
+  - pour: "2nde, TP du 2e demi-groupe (vendredi 8 janvier, 8 h)"
     titre: "S3 Les réseaux sociaux — Séance : Python pas à pas (1), afficher et ranger dans une variable"
-    description: "S3, demi-groupe sur Basthon, première séance de Python, une seule notion : afficher avec print, créer une variable, la modifier et la suivre ligne par ligne. Évalué par compétences, noté /20."
+    description: "S3, demi-groupe sur Basthon, première séance de Python, une seule notion : afficher avec print, créer une variable, la modifier et la suivre ligne par ligne. Compétences observées."
 type: cours
 duree: 55 min
 bareme: 20
+note_masquee: true
 illustration: img/python/variable-pas-a-pas.svg
 accroche: "Votre compteur d'abonnés change tout le temps. Pour le gérer, un programme a besoin d'une seule chose : une boîte où ranger un nombre, et le droit de changer ce qu'il y a dedans."
 competences: [PY.1]
@@ -41,6 +42,7 @@ objectifs:
   - Lire le nom d'un message d'erreur pour corriger son programme
 prerequis:
   - Aucun en programmation
+fichiers: [fichiers/python_variables/compteur_abonnes.py, fichiers/python_variables/atelier_python_variables.html]
 preparation:
   - "Vérifier sur un poste du labo que `console.basthon.fr` s'ouvre et exécute `print(12 + 5)`"
   - Imprimer la fiche d'activités (1 par élève)
@@ -49,6 +51,10 @@ preparation:
 
 ::: prof
 **Pourquoi cette séance.** Les élèves n'ont jamais programmé. Le 3 décembre, l'enseignant a demandé d'avancer **une notion à la fois** : « on voit les variables, j'explique ; ensuite les listes, ensuite les conditions… ». Cette séance ne traite **que** de `print` et des variables. Pas de liste, pas de boucle, pas de condition : elles viendront chacune dans leur séance (voir la progression). Le TP « suggestions d'amis » vient à la fin de cette série.
+
+**Groupe 2, vendredi 8 janvier.** Même séance que le groupe 1 le 4 décembre. La fiche n'affiche plus de note : la grille reste dans le dossier prof, à vous de décider ensuite.
+
+**Plan B hors ligne** : si Basthon ne s'ouvre pas, double-clic sur `atelier_python_variables.html` (déposé avec la fiche). Il marche sans Internet, et explique les erreurs en français.
 
 **Rythme** : chaque notion suit le même cycle. **J'explique** au tableau, avec une démonstration en direct sur Basthon (diapo), **ils essaient** sur Basthon et sur la fiche (activité), puis on corrige ensemble en 1 minute avant la notion suivante.
 

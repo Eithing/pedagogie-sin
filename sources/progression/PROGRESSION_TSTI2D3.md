@@ -28,11 +28,11 @@ sequences:
     ressources: [TD_TermSIN_CAN_QualiteAir, EVAL_TermSIN_CAN, AUTO_TermSIN_CAN_CNA_Guide]
   - ref: T2
     semaines: 7
-    etat: en-cours
+    etat: fait
     debut: 2026-11-03
     fin: 2026-12-15
     ressources: [COURS_TermSIN_Lampadaire_Etats, AUTO_TermSIN_Lampadaire_Programme, COURS_TermSIN_Lampadaire_PasAPas, COURS_TermSIN_Conditions_Parking, COURS_TermSIN_Neons_Tuning, AUTO_TermSIN_POO_NanosWorld]
-  - { ref: TW, semaines: 3, note: "D3 : le mardi en TP / TD allégé sur 1 h (une page plutôt qu'un site), **à partir de janvier**, au même rythme que les D2. **À définir** : les pages des D3 vont-elles aussi à la journée portes ouvertes ?" }
+  - { ref: TW, semaines: 3, note: "D3 : le mardi en TP / TD allégé sur 1 h (une page plutôt qu'un site), **à partir de janvier**, un petit site personnel en trois mardis. Chaque mardi met en pratique le cours du vendredi précédent. **À définir** : les pages des D3 vont-elles aussi à la journée portes ouvertes ?", ressources: [TP_TermSIN_Web_D3_Contenu, TP_TermSIN_Web_D3_Pages, TP_TermSIN_Web_D3_Style, SEQUENCE_TermSIN_Web] }
   - { ref: TR, semaines: 2 }
   - { ref: TB, semaines: 2, note: "**À définir** : les D3 n'ont pas de TP de bac ; que faire le mardi pendant ces deux semaines (proposition : étude d'un sujet de bac sur table) ?" }
   - { ref: T4, semaines: 5 }
@@ -95,6 +95,8 @@ journal:
     texte: "Mardi 15 décembre : T2 se prolonge d'une séance avant les vacances, avec « les néons de la voiture » (Wokwi : quatre effets avec elif, un bouton, une sirène), simple et ludique, non notée, qui reprend le elif du crépuscule. Initiation facultative à la programmation objet (Python puis Lua) pour les deux ou trois élèves qui codent déjà en Lua (Garry's Mod, nanos world)."
   - date: 2026-12-15
     texte: "Heure commune du vendredi 18 décembre : premier cours web préparé (HTML, CSS, client / serveur, 55 min, fiche notée /20 par compétences), le même que pour les D1. Fiche de séquence rédigée : 4 cours, et 3 TP allégés les 5, 12 et 19 janvier."
+  - date: 2026-12-30
+    texte: "Séquence web préparée pour la rentrée. Mardi : un site personnel en trois TP d'une heure, écrire une page (5 janvier), relier deux pages (12), mettre en forme et présenter (19) ; chaque mardi réinvestit le cours du vendredi précédent, sans notion nouvelle. Heure commune : cours 2, 3 et 4 les 8, 15 et 22 janvier. Tout est évaluable par compétences, sans note annoncée. T2 est close."
 ---
 
 ## Organisation

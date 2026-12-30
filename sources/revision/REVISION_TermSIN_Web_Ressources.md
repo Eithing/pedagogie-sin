@@ -47,6 +47,10 @@ Une **balise** s'ouvre et se ferme : `<p>` puis `</p>`. Certaines ont un **attri
 | une image | `<img src="plateau.jpg" alt="Un plateau d'échecs">` |
 | un commentaire (non affiché) | `<!-- la liste des activités -->` |
 
+**Les quatre zones de la page** : `<header>` le nom du site, `<nav>` le menu, `<main>` le contenu propre à la page, `<footer>` les auteurs. Tout ce qui s'affiche va dans l'une des quatre.
+
+**Plusieurs pages** : l'accueil s'appelle `index.html`. Noms de fichiers en minuscules, sans accent ni espace. Le même menu dans toutes les pages. Vers un autre site : l'adresse complète, `href="https://…"`.
+
 <div class="saut-page"></div>
 
 **Le squelette d'une page**, à recopier pour commencer :
@@ -99,6 +103,8 @@ h1 {
 | `body` | toute la page |
 | `#menu` | l'élément qui a `id="menu"` (un seul par page) |
 | `.important` | tous les éléments qui ont `class="important"` |
+
+**Une boîte** : `padding` est l'espace **dedans**, `border` le trait, `margin` l'espace **autour**. **Côte à côte** : `display: flex; gap: 20px;` sur la boîte qui contient les éléments. **Lisible** : texte foncé sur fond clair, ou l'inverse.
 
 ## 4. Ma page ne marche pas : la méthode
 

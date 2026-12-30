@@ -1,0 +1,8 @@
+body { margin: 0; font-family: Arial, sans-serif; background-color: whitesmoke; color: #1e293b; }
+header { background-color: #1e1b4b; color: white; padding: 16px; text-align: center; }
+nav { background-color: #4338ca; padding: 12px; text-align: center; }
+nav a { color: white; margin: 0 14px; }
+main { padding: 20px; text-align: center; }
+main ul { display: inline-block; text-align: left; }
+img { width: 280px; }
+footer { background-color: #1e1b4b; color: white; padding: 6px; text-align: center; font-size: 14px; }

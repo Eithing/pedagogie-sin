@@ -1,0 +1,40 @@
+﻿=== 2nde, TP du 1er demi-groupe (vendredi 15 janvier, 8 h) ===
+Titre de la séance :
+S3 Les réseaux sociaux — Séance : Python pas à pas (2), les listes
+
+Description :
+S3, demi-groupe sur poste (Basthon, Python 3), une seule notion : créer une liste, lire un élément par son indice, connaître sa longueur, ajouter, modifier et retirer un élément. Compétences observées.
+
+=== 2nde, TP du 2e demi-groupe (vendredi 22 janvier, 8 h) ===
+Titre de la séance :
+S3 Les réseaux sociaux — Séance : Python pas à pas (2), les listes
+
+Description :
+S3, demi-groupe sur poste (Basthon, Python 3), une seule notion : créer une liste, lire un élément par son indice, connaître sa longueur, ajouter, modifier et retirer un élément. Compétences observées.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : Séance guidée en demi-groupe, travail individuel sur poste informatique (Basthon, ou atelier Python hors ligne). Démarche : prévoir, exécuter, comparer, corriger.
+
+Prérequis :
+- « Python pas à pas (1) » : print et les variables
+
+Objectifs :
+- Créer une liste et lire un élément par son indice
+- Utiliser la longueur d'une liste
+- Ajouter, modifier et retirer un élément
+- Lire un message d'erreur pour corriger son programme
+
+Déroulé :
+- Plusieurs valeurs, une seule boîte : présentation au tableau ; activité « Je prévois, puis je vérifie », individuel
+- Ajouter un ami : présentation au tableau ; activité « La liste de Yanis », individuel
+- Changer et retirer : présentation au tableau ; activité « Demandes d'amis », individuel
+- Quand ça ne marche pas : activité « Trois programmes en panne », individuel ; trace écrite
+
+Compétences et connaissances du programme :
+- PY.1 : Affectations, variables ; séquences ; instructions conditionnelles ; boucles bornées et non bornées ; définitions et appels de fonctions
+
+Évaluation par compétences (niveaux : non acquis, en cours, acquis, maîtrisé) :
+- Lire dans une liste (indice, longueur) (PY.1)
+- Créer et compléter une liste (PY.1)
+- Suivre et modifier une liste (PY.1)
+- Lire un message d'erreur et corriger (PY.1)

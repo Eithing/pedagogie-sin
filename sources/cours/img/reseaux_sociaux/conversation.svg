@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Calibri, Arial, sans-serif" font-size="15">
+<defs><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#ea580c"/></marker><marker id="v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#15803d"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#475569"/></marker></defs>
+<rect x="0" y="0" width="760" height="330" rx="0" fill="#fff" stroke="none" stroke-width="2"/>
+<rect x="20" y="12" width="360" height="306" rx="18" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+<text x="38" y="40" font-size="17" font-weight="bold" fill="#1e293b">Groupe « 2nde » · 28 membres</text>
+<circle cx="50" cy="70" r="14" fill="#e2e8f0"/>
+<text x="50" y="75" font-size="13" text-anchor="middle" font-weight="bold" fill="#1e293b">K.</text>
+<rect x="74" y="54" width="290" height="32" rx="8" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="86" y="75" font-size="15" fill="#1e293b">regardez la photo de Noé en EPS mdr</text>
+<circle cx="50" cy="113" r="14" fill="#e2e8f0"/>
+<text x="50" y="118" font-size="13" text-anchor="middle" font-weight="bold" fill="#1e293b">M.</text>
+<rect x="74" y="97" width="290" height="32" rx="8" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="86" y="118" font-size="15" fill="#1e293b">j'en fais un sticker</text>
+<circle cx="50" cy="156" r="14" fill="#e2e8f0"/>
+<text x="50" y="161" font-size="13" text-anchor="middle" font-weight="bold" fill="#1e293b">L.</text>
+<rect x="74" y="140" width="290" height="32" rx="8" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="86" y="161" font-size="15" fill="#1e293b">(partagé dans 3 groupes)</text>
+<circle cx="50" cy="199" r="14" fill="#bbf7d0"/>
+<text x="50" y="204" font-size="13" text-anchor="middle" font-weight="bold" fill="#1e293b">R.</text>
+<rect x="74" y="183" width="290" height="32" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+<text x="86" y="204" font-size="15" fill="#1e293b">laissez tomber, c'est pas drôle</text>
+<circle cx="50" cy="242" r="14" fill="#e2e8f0"/>
+<text x="50" y="247" font-size="13" text-anchor="middle" font-weight="bold" fill="#1e293b">K.</text>
+<rect x="74" y="226" width="290" height="32" rx="8" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="86" y="247" font-size="15" fill="#1e293b">c'est juste une blague</text>
+<text x="200" y="290" font-size="15" text-anchor="middle" font-weight="bold" fill="#475569">19 personnes ont vu · 11 « j'aime »</text>
+<text x="410" y="42" font-size="20" font-weight="bold" fill="#1e293b">Et Noé ?</text>
+<text x="410" y="76" font-size="16" fill="#1e293b">Lundi, tout le monde a vu la photo.</text>
+<text x="410" y="102" font-size="16" fill="#1e293b">Mardi, des élèves d'autres classes</text>
+<text x="410" y="124" font-size="16" fill="#1e293b">lui en parlent dans le couloir.</text>
+<text x="410" y="150" font-size="16" fill="#1e293b">Le soir, les messages continuent</text>
+<text x="410" y="172" font-size="16" fill="#1e293b">sur son téléphone, chez lui.</text>
+<rect x="410" y="200" width="330" height="100" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+<text x="426" y="228" font-size="17" font-weight="bold" fill="#1e293b">Personne ne pense avoir fait</text>
+<text x="426" y="250" font-size="17" font-weight="bold" fill="#1e293b">quelque chose de grave.</text>
+<text x="426" y="280" font-size="16" fill="#1e293b">Qui a une part de responsabilité ?</text>
+</svg>

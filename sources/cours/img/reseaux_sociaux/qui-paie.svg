@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" font-family="Calibri, Arial, sans-serif" font-size="15">
+<defs><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#ea580c"/></marker><marker id="v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#15803d"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#475569"/></marker></defs>
+<rect x="0" y="0" width="760" height="280" rx="0" fill="#fff" stroke="none" stroke-width="2"/>
+<rect x="20" y="96" width="150" height="80" rx="8" fill="#0d9488" stroke="none" stroke-width="2"/>
+<text x="95" y="130" font-size="20" text-anchor="middle" font-weight="bold" fill="#fff">toi</text>
+<text x="95" y="156" font-size="15" text-anchor="middle" fill="#fff">tu ne paies pas</text>
+<rect x="305" y="96" width="150" height="80" rx="8" fill="#475569" stroke="none" stroke-width="2"/>
+<text x="380" y="130" font-size="20" text-anchor="middle" font-weight="bold" fill="#fff">le réseau</text>
+<text x="380" y="156" font-size="15" text-anchor="middle" fill="#fff">une entreprise</text>
+<rect x="590" y="96" width="150" height="80" rx="8" fill="#ea580c" stroke="none" stroke-width="2"/>
+<text x="665" y="130" font-size="20" text-anchor="middle" font-weight="bold" fill="#fff">l'annonceur</text>
+<text x="665" y="156" font-size="15" text-anchor="middle" fill="#fff">une marque</text>
+<line x1="174" y1="120" x2="301" y2="120" stroke="#ea580c" stroke-width="2.5" marker-end="url(#o)"/>
+<text x="237" y="86" font-size="15" text-anchor="middle" font-weight="bold" fill="#1e293b">ton attention</text>
+<text x="237" y="106" font-size="15" text-anchor="middle" font-weight="bold" fill="#1e293b">et tes données</text>
+<line x1="301" y1="154" x2="174" y2="154" stroke="#15803d" stroke-width="2.5" marker-end="url(#v)"/>
+<text x="237" y="178" font-size="15" text-anchor="middle" fill="#166534">un service</text>
+<text x="237" y="196" font-size="15" text-anchor="middle" fill="#166534">+ des publicités</text>
+<line x1="586" y1="120" x2="459" y2="120" stroke="#ea580c" stroke-width="2.5" marker-end="url(#o)"/>
+<text x="522" y="86" font-size="15" text-anchor="middle" font-weight="bold" fill="#1e293b">de l'argent</text>
+<text x="522" y="106" font-size="15" text-anchor="middle" font-weight="bold" fill="#1e293b">pour cibler</text>
+<line x1="459" y1="154" x2="586" y2="154" stroke="#15803d" stroke-width="2.5" marker-end="url(#v)"/>
+<text x="522" y="178" font-size="15" text-anchor="middle" fill="#166534">des publicités</text>
+<text x="522" y="196" font-size="15" text-anchor="middle" fill="#166534">vues par toi</text>
+<rect x="120" y="222" width="520" height="42" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+<text x="380" y="249" font-size="16" text-anchor="middle" font-weight="bold" fill="#1e293b">Plus tu restes, plus tu vois de publicités, plus le réseau gagne.</text>
+</svg>

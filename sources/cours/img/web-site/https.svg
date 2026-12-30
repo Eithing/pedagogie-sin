@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 210" font-family="Calibri, Arial, sans-serif" font-size="15">
+<defs><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#ea580c"/></marker><marker id="v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#15803d"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#475569"/></marker></defs>
+<rect x="0" y="0" width="760" height="210" rx="0" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="20" y="30" font-size="17" font-weight="bold" fill="#b91c1c">HTTP : en clair</text>
+<rect x="20" y="42" width="110" height="50" rx="8" fill="#2563eb" stroke="none" stroke-width="2"/>
+<text x="75" y="73" font-size="15" text-anchor="middle" font-weight="bold" fill="#fff">client</text>
+<rect x="610" y="42" width="130" height="50" rx="8" fill="#475569" stroke="none" stroke-width="2"/>
+<text x="675" y="73" font-size="15" text-anchor="middle" font-weight="bold" fill="#fff">serveur</text>
+<line x1="134" y1="67" x2="606" y2="67" stroke="#ea580c" stroke-width="2.5" marker-end="url(#o)"/>
+<rect x="250" y="50" width="240" height="34" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+<text x="370" y="73" font-size="14" text-anchor="middle" font-family="Consolas, monospace" fill="#1e293b" xml:space="preserve">mot de passe : soleil59</text>
+<text x="20" y="128" font-size="17" font-weight="bold" fill="#166534">HTTPS : chiffré, et le site prouve son nom</text>
+<rect x="20" y="140" width="110" height="50" rx="8" fill="#2563eb" stroke="none" stroke-width="2"/>
+<text x="75" y="171" font-size="15" text-anchor="middle" font-weight="bold" fill="#fff">client</text>
+<rect x="610" y="140" width="130" height="50" rx="8" fill="#475569" stroke="none" stroke-width="2"/>
+<text x="675" y="171" font-size="15" text-anchor="middle" font-weight="bold" fill="#fff">serveur</text>
+<line x1="134" y1="165" x2="606" y2="165" stroke="#15803d" stroke-width="2.5" marker-end="url(#v)"/>
+<rect x="250" y="148" width="240" height="34" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+<text x="370" y="171" font-size="14" text-anchor="middle" font-family="Consolas, monospace" fill="#1e293b" xml:space="preserve">x8Qv2#kL…9fT0zR</text>
+</svg>

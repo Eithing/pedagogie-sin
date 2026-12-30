@@ -1,0 +1,43 @@
+﻿=== TSTI2D1 (vendredi 8 janvier, 12 h) ===
+Titre de la séance :
+TW Créer un site web pour la journée portes ouvertes — Cours : structure d'une page et organisation d'un site
+
+Description :
+Deuxième séance web : zones d'une page HTML (header, nav, main, footer), nommage des fichiers, liens entre pages, code 404. Mise au point d'un site sur poste, en binôme. Compétences observées.
+
+=== TSTI2D2 + TSTI2D3, heure commune (vendredi 8 janvier, 13 h) ===
+Titre de la séance :
+CW Le web en classe commune — Cours : structure d'une page et organisation d'un site
+
+Description :
+Deuxième séance web, heure commune D2 + D3 : zones d'une page HTML (header, nav, main, footer), nommage des fichiers, liens entre pages, code 404. Mise au point d'un site sur poste, en binôme. Compétences observées.
+
+=== Contenu détaillé (cahier de textes) ===
+Modalités (55 min) : apports courts au tableau, puis travail en binôme sur poste informatique avec un éditeur de site hors ligne ; une fiche par élève.
+
+Prérequis :
+- Cours du 18 décembre : balises de base, lien, image, codes 200 et 404 (rappels dans le dossier ressources)
+
+Objectifs :
+- Reconnaître et écrire les quatre zones d'une page : header, nav, main, footer
+- Nommer et ranger les fichiers d'un site
+- Se servir du journal du serveur (200, 404) pour trouver une erreur
+- Ajouter une page et la relier aux autres
+
+Déroulé :
+- Activation : observer un site réel, repérer ce qui ne change pas d'une page à l'autre
+- Apport : les balises de structure ; activité 1 (individuel) : placer les éléments d'une page dans la bonne zone
+- Apport : le dossier d'un site et le nom des fichiers ; activité 2 (binôme) : trouver et corriger quatre erreurs avec le journal du serveur
+- Activité 3 (binôme) : ajouter une page et la relier au site
+- Trace écrite et quiz de sortie
+
+Compétences et connaissances du programme :
+- CO3.2 : Identifier et caractériser l'agencement matériel et/ou logiciel d'un produit.
+- 2.4.4c : Architecture Client/Serveur.
+- 4.3.5b : Codage dans un langage spécifique. Règles d'écriture (organisation du code, commentaires, documentation, etc.).
+- 4.3.5c : Mise au point.
+
+Évaluation par compétences (niveaux : non acquis, en cours, acquis, maîtrisé) :
+- Repérer les zones d'une page (CO3.2)
+- Trouver et corriger les erreurs d'un site (4.3.5c)
+- Écrire une page structurée et la relier au site (4.3.5b)

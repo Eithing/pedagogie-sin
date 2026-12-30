@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Calibri, Arial, sans-serif" font-size="15">
+<defs><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#ea580c"/></marker><marker id="v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#15803d"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#475569"/></marker></defs>
+<rect x="0" y="0" width="760" height="330" rx="0" fill="#fff" stroke="none" stroke-width="2"/>
+<rect x="20" y="14" width="300" height="302" rx="18" fill="#fff" stroke="#475569" stroke-width="2"/>
+<circle cx="74" cy="64" r="28" fill="#99f6e4"/><circle cx="74" cy="56" r="10" fill="#0d9488"/><path d="M54 84 Q74 62 94 84 Z" fill="#0d9488"/>
+<text x="114" y="58" font-size="20" font-weight="bold" fill="#1e293b">sacha_59</text>
+<text x="114" y="80" font-size="15" fill="#475569">Lille · 15 ans</text>
+<rect x="34" y="104" width="272" height="64" rx="8" fill="#f0fdfa" stroke="#99f6e4" stroke-width="2"/>
+<text x="46" y="128" font-size="15" fill="#1e293b">Photo : « Mon nouveau vélo</text>
+<text x="46" y="150" font-size="15" fill="#1e293b">devant la maison, 12 rue … »</text>
+<rect x="34" y="176" width="272" height="64" rx="8" fill="#f0fdfa" stroke="#99f6e4" stroke-width="2"/>
+<text x="46" y="200" font-size="15" font-weight="bold" fill="#1e293b">Commentaire de Lou :</text>
+<text x="46" y="222" font-size="15" fill="#1e293b">« Sacha à la soirée de samedi ! »</text>
+<rect x="34" y="248" width="272" height="56" rx="8" fill="#f0fdfa" stroke="#99f6e4" stroke-width="2"/>
+<text x="46" y="272" font-size="15" fill="#1e293b">A aimé : 14 vidéos de skate</text>
+<text x="46" y="294" font-size="15" fill="#1e293b">Connexion : 23 h 47</text>
+<text x="350" y="40" font-size="19" font-weight="bold" fill="#1e293b">Trois sortes de traces</text>
+<rect x="350" y="56" width="390" height="76" rx="8" fill="#fff" stroke="#0d9488" stroke-width="2"/>
+<text x="366" y="80" font-size="16.5" font-weight="bold" fill="#0d9488">Ce que Sacha publie</text>
+<text x="366" y="102" font-size="15" fill="#1e293b">photo, texte, âge, ville</text>
+<text x="366" y="122" font-size="14" fill="#475569">volontaire</text>
+<rect x="350" y="144" width="390" height="76" rx="8" fill="#fff" stroke="#ea580c" stroke-width="2"/>
+<text x="366" y="168" font-size="16.5" font-weight="bold" fill="#ea580c">Ce que les autres publient</text>
+<text x="366" y="190" font-size="15" fill="#1e293b">photo où on l'identifie, commentaire</text>
+<text x="366" y="210" font-size="14" fill="#475569">Sacha n'a pas choisi</text>
+<rect x="350" y="232" width="390" height="76" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="2"/>
+<text x="366" y="256" font-size="16.5" font-weight="bold" fill="#7c3aed">Ce que l'application enregistre</text>
+<text x="366" y="278" font-size="15" fill="#1e293b">vidéos regardées, heures, position</text>
+<text x="366" y="298" font-size="14" fill="#475569">Sacha ne le voit pas</text>
+</svg>
